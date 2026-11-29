@@ -370,4 +370,6 @@ const monstersData = [
   { name: 'グジラ・G侵食', aura: '黒', limited: true, limitedLabel: 'コラボ限定', gwImg: null, localImg: '1253.jpg', mon: '獣族', mainMon: 'グジラ', subMon: 'レアモン' },
   { name: 'モスラ', aura: '黄', limited: true, limitedLabel: 'コラボ限定', gwImg: null, localImg: '1453.jpg', mon: '創造', mainMon: 'ヒノトリ', subMon: 'レアモン' },
   { name: 'メカゴジラ', aura: '白', limited: true, limitedLabel: 'コラボ限定', gwImg: null, localImg: '1280.jpg', mon: '獣族', mainMon: 'グジラ', subMon: 'ノーブル' },
+  { name: 'ヴェルデロッサ', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: null, mon: '魔族', mainMon: 'ピクシー', subMon: 'レアモン' },
+  { name: 'レプラコーン', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: null, mon: '魔族', mainMon: 'スエゾー', subMon: 'レアモン' },
 ];
