@@ -4272,7 +4272,7 @@
       "aura": "緑",
       "cardType": "友人",
       "monType": null,
-      "image": "",
+      "image": "assist-cards/c0010-MR.jpg",
       "event2": null,
       "releasedAt": "2026/11/30",
       "accessoryStatus": "unknown",
@@ -4282,12 +4282,12 @@
           "label": "大会ボーナス"
         },
         {
-          "value": "+28%",
-          "label": "大会賞金額"
+          "label": "大会賞金額",
+          "value": "+28%"
         },
         {
-          "value": "+28%",
-          "label": "修行効果"
+          "label": "修行効果",
+          "value": "+28%"
         }
       ],
       "limitBreak": null,
@@ -4303,7 +4303,7 @@
       "aura": "黄",
       "cardType": "ライフ",
       "monType": "魔族",
-      "image": "",
+      "image": "assist-cards/c0011-SSR.jpg",
       "event2": null,
       "releasedAt": "2026/11/30",
       "accessoryStatus": "yes",
@@ -4313,12 +4313,12 @@
           "label": "応援効果"
         },
         {
-          "value": "+30%",
-          "label": "得意率"
+          "label": "得意率",
+          "value": "+30%"
         },
         {
-          "value": "+23",
-          "label": "初期ライフ"
+          "label": "初期ライフ",
+          "value": "+23"
         }
       ],
       "limitBreak": null,

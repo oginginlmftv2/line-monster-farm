@@ -371,6 +371,6 @@ const monstersData = [
   { name: 'モスラ', aura: '黄', limited: true, limitedLabel: 'コラボ限定', gwImg: null, localImg: '1453.jpg', mon: '創造', mainMon: 'ヒノトリ', subMon: 'レアモン' },
   { name: 'メカゴジラ', aura: '白', limited: true, limitedLabel: 'コラボ限定', gwImg: null, localImg: '1280.jpg', mon: '獣族', mainMon: 'グジラ', subMon: 'ノーブル' },
   { name: 'ヴェルデロッサ', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: null, mon: '魔族', mainMon: 'ピクシー', subMon: 'レアモン' },
-  { name: 'レプラコーン', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: null, mon: '魔族', mainMon: 'スエゾー', subMon: 'レアモン' },
+  { name: 'レプラコーン', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: '1554.jpg', mon: '魔族', mainMon: 'スエゾー', subMon: 'レアモン' },
   { name: 'ツリーダマシ', aura: '緑', limited: false, limitedLabel: '', gwImg: null, localImg: '2352.jpg', mon: '怪物', mainMon: 'ワーム', subMon: 'レアモン' },
 ];
