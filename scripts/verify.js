@@ -2210,9 +2210,7 @@ head('22. 能力スコアリング（説明文パーサ）');
     else ok('相性のいいアシスト能力の選び方（イベントのみ・状態変化除外・主血統・技条件・上位5件・発売が新しい順）を固定');
   }
   try {
-    const ORDER = ['基礎データ', '適性データ', '固有技', '種の技', '相性のいいアシスト能力', '評価解説', 'おすすめ編成', '同じ血統のモンスター', '登場ガチャ', '関連リンク'];
-    // 技セクションには固有技のほかに「◯◯のレア度上昇で解放できる技／技能力」があり、固有技と同じ位置に入る（5-10）
-    const orderIndex = title => (/のレア度上昇で解放できる技(?:能力)?$/.test(title) ? ORDER.indexOf('固有技') : ORDER.findIndex(name => (name === '種の技' ? /種の技$/.test(title) : title === name)));
+    // セクションの並びは検査27で見る（P-008-1 で並びを変更）
     const cardDates = new Map(JSON.parse(read('src/data/assist-cards.json')).cards.map(card => [card.cardId, card.releasedAt || '']));
     const bad = [];
     const cardHtml = new Map();
@@ -2221,9 +2219,6 @@ head('22. 能力スコアリング（説明文パーサ）');
       const relative = monster.url.replace(/^\//, '');
       if (!exists(relative)) continue;
       const html = read(relative);
-      const titles = [...html.matchAll(/<h2 class="section-title">([^<]+)<\/h2>/g)].map(match => match[1]);
-      const indexes = titles.map(orderIndex);
-      if (indexes.some(index => index < 0) || indexes.some((index, i) => i > 0 && index < indexes[i - 1])) bad.push(`${monster.id} 並び: ${titles.join('→')}`);
       const section = html.match(/<h2 class="section-title">相性のいいアシスト能力<\/h2>[\s\S]*?<\/ul>/);
       if (!section) continue;
       withSection++;
@@ -2240,8 +2235,8 @@ head('22. 能力スコアリング（説明文パーサ）');
       const dates = [...section[0].matchAll(/cards\/([^"]+)\.html/g)].map(match => cardDates.get(match[1]) || '');
       if (dates.some((date, i) => i > 0 && date > dates[i - 1])) bad.push(`${monster.id} 発売が新しい順でない`);
     }
-    if (bad.length) ng(`モンスター詳細の並び・相性のいいアシスト能力が仕様と不一致 ${bad.length}件: ${bad.slice(0, 5).join(' / ')}`);
-    else ok(`モンスター詳細のセクションの並びが仕様どおり。相性のいいアシスト能力 ${withSection}体（各5件以下・番号なし・発売が新しい順・効果の本文なし・能力名のアンカーあり）`);
+    if (bad.length) ng(`モンスター詳細の相性のいいアシスト能力が仕様と不一致 ${bad.length}件: ${bad.slice(0, 5).join(' / ')}`);
+    else ok(`モンスター詳細の相性のいいアシスト能力 ${withSection}体（各5件以下・番号なし・発売が新しい順・効果の本文なし・能力名のアンカーあり）`);
   } catch (error) { ng(`相性のいいアシスト能力の検査に失敗: ${error.message}`); }
   // 基礎データのある体だけ、能力ごとの一文と導入文をその体の素質・間合いから書く（build-spec 5-12・2026-09-28）
   if (!exists('scripts/test-ability-fit-note.js')) ng('相性のいいアシスト能力の一文のテストがない');
@@ -2521,6 +2516,59 @@ else {
     if (/\.innerHTML\s*=/.test(html)) ng('秘伝効果一覧の JS が innerHTML で表を作っている（JS は並べ替え・絞り込みだけ）');
     else ok('秘伝効果一覧の JS は表を作らない（並べ替え・絞り込みだけ）');
   } catch (error) { ng(`秘伝効果一覧の検査に失敗: ${error.message}`); }
+}
+
+// ---------------------------------------------------------------- 27
+// 詳細ページの節の順番（P-008-1・build-spec 5-2）。その体だけの中身（評価解説）を上へ、
+// ほかのページと共通の部分（相性のいいアシスト能力・種の技・同じ血統）を下へ置く。解説あり・なしの両方を見る
+head('27. モンスター詳細ページの h2 の順番');
+{
+  const ORDER = [
+    ['基礎データ', title => title === '基礎データ'],
+    ['評価解説', title => title === '評価解説'],
+    ['おすすめ編成', title => title === 'おすすめ編成'],
+    ['適性データ', title => title === '適性データ'],
+    ['固有技', title => title === '固有技'],
+    ['<名前>のレア度上昇で解放できる技', title => title.endsWith('のレア度上昇で解放できる技')],
+    ['<名前>のレア度上昇で解放できる技能力', title => title.endsWith('のレア度上昇で解放できる技能力')],
+    ['相性のいいアシスト能力', title => title === '相性のいいアシスト能力'],
+    ['<血統>種の技', title => title.endsWith('種の技')],
+    ['同じ血統のモンスター', title => title === '同じ血統のモンスター'],
+    ['登場ガチャ', title => title === '登場ガチャ'],
+    ['関連リンク', title => title === '関連リンク'],
+  ];
+  const files = [];
+  if (exists('monsters')) {
+    for (const mon of fs.readdirSync(path.join(REPO, 'monsters'), { withFileTypes: true })) {
+      if (!mon.isDirectory()) continue;
+      for (const blood of fs.readdirSync(path.join(REPO, 'monsters', mon.name), { withFileTypes: true })) {
+        if (!blood.isDirectory()) continue;
+        for (const name of fs.readdirSync(path.join(REPO, 'monsters', mon.name, blood.name))) {
+          if (/^\d{4}\.html$/.test(name)) files.push(`monsters/${mon.name}/${blood.name}/${name}`);
+        }
+      }
+    }
+  }
+  if (!files.length) sk('モンスター詳細ページがない');
+  else {
+    const bad = [];
+    let withExpl = 0, withoutExpl = 0;
+    for (const file of files) {
+      const titles = [...read(file).matchAll(/<h2 class="section-title">([^<]*)<\/h2>/g)].map(match => match[1].trim());
+      const ranks = titles.map(title => ORDER.findIndex(([, test]) => test(title)));
+      const unknown = titles.filter((title, index) => ranks[index] < 0);
+      const outOfOrder = ranks.some((rank, index) => index > 0 && rank <= ranks[index - 1]);
+      if (unknown.length || outOfOrder || titles[titles.length - 1] !== '関連リンク') {
+        bad.push(`${file}（${titles.join(' → ')}）`);
+        continue;
+      }
+      if (titles.includes('評価解説')) withExpl++; else withoutExpl++;
+    }
+    if (bad.length) ng(`詳細ページの h2 が決めた順番（${ORDER.map(([label]) => label).join(' → ')}）になっていない ${bad.length}件: ${bad.slice(0, 3).join(' / ')}`);
+    else ok(`詳細ページ ${files.length}件の h2 が決めた順番どおり（評価解説あり ${withExpl}件・なし ${withoutExpl}件）`);
+    if (!withExpl || !withoutExpl) ng(`解説あり・なしの両方を検査できていない（あり ${withExpl}件・なし ${withoutExpl}件）`);
+    else ok('解説あり・なしの両方の詳細ページを検査した');
+  }
 }
 
 // ---------------------------------------------------------------- 結果

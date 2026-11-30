@@ -1477,7 +1477,7 @@ function renderSkillSummaryRow(skill, context) {
 
 function renderMonsterSkillSections(monster, context) {
   const bloodPage = context.bloodPageByBlood.get(monster.blood);
-  if (!bloodPage) return '';
+  if (!bloodPage) return { own: '', blood: '' };
   const { unique, unlocks, abilityUnlocks } = skillsForMonster(monster, context);
   const bloodHref = './';
   const uniqueSection = unique.length
@@ -1549,7 +1549,8 @@ ${abilityUnlocks.map(({ skill, link }) => {
       <a class="menu-link menu-link--go" href="${bloodHref}">${renderBloodLinkIcon(context, monster.bloodSlug, ROOT_PREFIX)}<span>${escapeHtml(monster.blood)}種の技一覧<span class="nowrap">（${formatBloodSkillCount(bloodPage)}）</span></span></a>
     </div>
   </div>`;
-  return `${uniqueSection}${unlockSection}${abilityUnlockSection}${bloodLink}`;
+  // 種の技は血統共通なので、詳細ページの下（同じ血統のモンスターの前）へ分けて置く（P-008-1）
+  return { own: `${uniqueSection}${unlockSection}${abilityUnlockSection}`, blood: bloodLink };
 }
 
 function renderBasicsRankList(entries) {
@@ -1591,7 +1592,7 @@ ${ratings.map(rating => `      <div class="basics-rating-card">
  */
 function renderMonsterBasics(monster, context) {
   const entry = context.basicsById.get(monster.id);
-  if (!entry) return '';
+  if (!entry) return { basic: '', aptitude: '' };
   const basicBlocks = [];
 
   if (entry.talent) {
@@ -1661,7 +1662,8 @@ ${traitRows.join('\n')}
     <p class="basics-note">適性評価は当サイト独自の指標です。${basics.STRONG_MIN_RANK}以上は育成でSに届く適性、${basics.WEAK_MAX_RANK}以下はSに届きにくい適性として、高いランクを少し重く見て5.0満点で算出しています。</p>
   </div>`
     : '';
-  return `${basicSection}${aptitudeSection}`;
+  // 評価解説を基礎データと適性データの間に挟むため、2つに分けて返す（P-008-1）
+  return { basic: basicSection, aptitude: aptitudeSection };
 }
 
 /**
@@ -1832,7 +1834,7 @@ function renderDetail(entry, context) {
     </div>
   </div>
 
-${basicsSection}${skillSections}${abilitySection}${explanation}${formations}
+${basicsSection.basic}${explanation}${formations}${basicsSection.aptitude}${skillSections.own}${abilitySection}${skillSections.blood}
 
   <div class="section-box">
     <div class="section-header">
