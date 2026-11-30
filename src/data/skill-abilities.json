@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 770
+    "abilities": 774
   },
   "abilities": [
     {
@@ -9472,6 +9472,59 @@
         "bf-0026"
       ],
       "sortOrder": 770,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0771",
+      "name": "スーパーノヴァ",
+      "version": 1,
+      "baseName": "スーパーノヴァ",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・相手に[暗闇Lv5]付与＜20秒＞＜1回＞\n・[エーテル]1個につき技ダメージ性能＜+5＞＜最大+15＞\n・自身に[エーテル]＜2個＞付与",
+      "tags": [],
+      "buffs": [
+        "bf-0020",
+        "bf-0024"
+      ],
+      "sortOrder": 771,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0772",
+      "name": "連撃：スーパーノヴァ",
+      "version": 1,
+      "baseName": "連撃：スーパーノヴァ",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・ダメージ＜10%＞の追撃を＜8回＞与える\n・[エーテル]1個につきダメージ＜10%＞の追撃を＜1回＞与える＜最大3回＞",
+      "tags": [],
+      "buffs": [
+        "bf-0020"
+      ],
+      "sortOrder": 772,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0773",
+      "name": "ぜつめつは",
+      "version": 1,
+      "baseName": "ぜつめつは",
+      "level": null,
+      "description": "対象技発動時、相手に次の効果＜20秒＞＜1回＞\n・攻撃ステータス＜-10%＞\n・[有利]相手の移動速度＜-3＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 773,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0774",
+      "name": "連撃：ぜつめつは",
+      "version": 1,
+      "baseName": "連撃：ぜつめつは",
+      "level": null,
+      "description": "対象技命中時、ダメージ＜20%＞の追撃を＜5回＞与える",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 774,
       "status": "verified"
     }
   ]
