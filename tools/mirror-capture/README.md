@@ -10,6 +10,7 @@ MacのiPhoneミラーリングに映したゲーム画面を、ショートカ�
 | `mirror-winid.swift` | ミラーリング窓のウィンドウIDを出す |
 | `launcher-main.swift` | LMFShot.app / LMFMode.app の本体（スクリプトを呼ぶだけ） |
 | `install.sh` | 上を `~/Pictures/lmf-capture/` へ入れ、`~/Applications/LMFMode.app` を作る |
+| `zukancap.py` | モンスター図鑑の自動撮影（右の矢印を押しては撮る）。下の「図鑑の自動撮影」 |
 
 正はこのフォルダ。実行時はworktreeが消えても動くよう、`install.sh` がリポジトリの外へコピーする。
 **ここを直したら `install.sh` を実行し直す。**
@@ -28,6 +29,7 @@ MacのiPhoneミラーリングに映したゲーム画面を、ショートカ�
   unique-skills/ 専用技（モンスター詳細の技タブ。1体ぶんずつ撮る）
   abilities/    アシスト能力（スキル assist-ability-capture が読む）
   effects/      アシスト効果（スキル assist-effect-capture が読む）
+  zukan/        モンスター図鑑（スキル monster-zukan-capture が読む。zukancap.py の出力先も同じ）
   unsorted/     モードが未設定・不明のときの保存先
 ```
 
@@ -56,6 +58,59 @@ MacのiPhoneミラーリングに映したゲーム画面を、ショートカ�
   モードが `hiden` 以外だと「撮影失敗」と今のモードを出して止まる
 - ミラーリング窓が見つからず画面全体を撮ったときは、通知と `shot.log`（`win=none`）に出る
 - Claudeは作業が終わってもモードを勝手に戻さず、戻すか聞く（撮影の途中かもしれないため）
+
+## 図鑑の自動撮影（zukancap.py）
+
+ゲームの「モンスター図鑑」を1体目から順に撮る。撮る → **右の矢印だけ**を押す → 名前が変わったら撮る、を繰り返し、
+1体目（撮影済みの名前）に戻る・押しても同じ名前のまま・`--max` に達する、のどれかで止まる。
+読み取りはスキル `monster-zukan-capture`（図鑑の文章・絆レベル・育成回数・累計賞金額）。ここは撮るところまで。
+
+押すのは右の矢印（ミラーリング画像の `ARROW_BOX` の中）だけ。3D・称号・通常・アクセサリ・戻る・下のメニューは押さない。
+スマホの操作は技の自動撮影と同じく相性検証の道具（`~/claude/lmf-aisho/bin/ctl.sh`・常駐の `LMFCtl.app`）を借りる。
+**`LMFCtl.app` は作り直さない。** 文字認識は `tools/skill-autocapture/jocr`（無ければ初回にビルドする）。
+
+### 撮る前に（相性検証チームとスマホを取り合わない）
+
+撮影は**相性検証チームがスマホを使っていない時間だけ**。必ず次の順で始める。
+
+1. 相性検証の監督員（`~/claude/lmf-aisho/ops/` の体制。セッションは責任者に聞く）へ、図鑑を撮りたい時間と見込み
+   （1体およそ5秒、所持数ぶん）を伝え、空いているか確かめる。夜の撮影の前後・night.sh が動いている間は頼まない
+2. 監督員に `ops/phone-ok` を `stop` にしてもらう（`zukancap.py` は phone-ok が相性検証の撮影を許している間は動かない）
+3. phone.lock を取る（`zukancap.py` は「図鑑」の文字が無いと動かない）
+
+   ```bash
+   printf '図鑑の自動撮影（責任者立ち会い）\t%s\n' "$(date '+%Y-%m-%d %H:%M')" > ~/claude/lmf-aisho/ops/phone.lock
+   ```
+
+4. 撮影モードを zukan にする：`~/Pictures/lmf-capture/bin/lmf-mode zukan --by claude`
+5. ゲーム画面を「モンスター図鑑」の**1体目**にする（責任者がスマホかミラーリングで開く）
+
+終わったら phone.lock を消し、監督員に終わったことと phone-ok を戻してよいことを伝える。
+
+### 回す
+
+```bash
+# まず試しに3体（座標のずれを見る。初回は必ずこれから）
+~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/zukancap.py --max 3
+# 全体
+~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/zukancap.py
+```
+
+出力は `~/Pictures/lmf-capture/zukan/<開始日時>-NNN.png` と `manifest-<開始日時>.tsv`（名前・文章・育成記録の文字認識。目安で、正は画像）。
+
+**矢印の座標は、責任者のスマホのスクショ（1206×2622）を 2/3 倍してミラーリング画像へ当てはめた見積もり**（2026-11-30）。
+初回の試し撮りで1枚目の画像を開き、右の矢印が `ARROW_BOX`（740,620〜815,720px）の中にあるか実測して、ずれていれば直す。
+
+### ドライラン（スマホに触らない）
+
+フォルダの画像を名前順に「押すたびに出る画面」とみなして、画面の判定・名前の読み取り・止まる条件だけを確かめる。何も保存しない。
+スマホのスクショもミラーリング画像の座標へ縮めて読める。
+
+```bash
+~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/zukancap.py --dry-run <画像フォルダ>
+```
+
+2026-11-30、責任者のスクショ（スエコ→ミーア→スエコ）で「撮影済みのスエコに戻った」、（スエコ→ミーア）で「ミーアのまま」で止まることを確かめた。
 
 ## ショートカット
 

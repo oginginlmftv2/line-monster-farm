@@ -6,7 +6,7 @@
 > **返答は必ず日本語で書くこと。**途中経過の一言・確認の質問・表・書き出すファイル・コミットメッセージ・PR本文も日本語。
 > コード中の識別子とコマンドはそのままでよい。
 
-**最終更新：2026-11-26（スエゾー種8技・ワーム種2技の強化を版として追記し技870件。基礎データ368体）**
+**最終更新：2026-11-30（モンスター図鑑の節を新設し2体を登録。技870件・基礎データ368体）**
 
 Git・ブランチ・PR・マージの管理者向け手順は`docs/admin-development.md`を参照してください。
 
@@ -50,6 +50,7 @@ GAS管理画面で保存・画像アップロード
 |---|---:|
 | 血統ページ | 34（キュービ・イルミネ・ゴースト・キジン・アーク・グジラ・ディノ・メタルナー・ガリ・ピクシー・ドラゴン・ケンタウロス・ヘンガー・ゴーレム・デュラハン・アローヘッド・ライガー・ハム・ゲル・ニャー・ヒノトリ・スエゾー・モッチー・ジョーカー・ネンドロ・ウンディーネ・プラント・モノリス・ワーム・ナーガ・カワズモー・ユグドラシル・シンリュウ・ザン。技870件・共通571／専用299） |
 | 基礎データ登録 | 368体（素質367 / 地形368 / 間合い368） |
+| 図鑑登録 | 2体（育成記録あり2） |
 | sitemap手書きURL | 25（`build.js`の`existingBlocks.length !== 25`と一致させる） |
 
 モンスター総数・インデックス対象・noindex・カードURL数・sitemap合計は**表に書きません**。
@@ -329,6 +330,26 @@ IDは入力しません。画像は採番されたIDをファイル名にして�
 
 ---
 
+## ⚠️ モンスター図鑑（図鑑の文章・運営者の育成記録）の追加
+
+ゲーム内「モンスター図鑑」の文章と、運営者が育てた記録（絆レベル・育成回数・累計賞金額）を、
+詳細ページの「基礎データ」の次の節「モンスター図鑑」に出します。CMS対象外で、基礎データと同じくリポジトリのTSVで管理します。
+
+1. スクショを添付するか、撮影モード `zukan` で撮り、スキル `monster-zukan-capture` で読む（「フォルダの図鑑を読んで」）
+   - まとめて撮るときは自動撮影 `tools/mirror-capture/zukancap.py`（右の矢印だけを押して1体ずつ撮る）。
+     **スマホは相性検証チームと共有なので、相性値検証チームの監督員に空き時間を確かめてから**（`tools/mirror-capture/README.md`「図鑑の自動撮影」）
+   - 名前→IDの照合と、血統・モン類・オーラの突き合わせに通った体だけ転記する
+2. `src/data/_source/monster-zukan.tsv` へ1体1行で追記（文章は全文そのまま。改行は `\n`）
+   - 未所持の体は、文章だけを他の人から受け取って入れてよい（育成記録は空欄、`provider` にその人の名前）
+3. `node scripts/import-monster-zukan-tsv.js` → FAIL 0 で `src/data/monster-zukan.json` が書き直される（JSONは直接編集しない）
+4. `node build.js` → `node scripts/test-monster-zukan.js` → `node scripts/verify.js`（検査28）がFAIL 0
+5. 上の「現在の実数」の図鑑登録数と「最終更新」を同じPRで更新
+
+図鑑の文章は書き換え・要約・言い換えをしません（引用として全文を載せ、出典を付ける）。
+図鑑の登録はインデックス条件を変えません。仕様は`docs/build-spec.md` 5-14。
+
+---
+
 ## ⚠️ プレイ日記追加時の注意
 
 日記は1記事＝1ページです。`diary.html`へ本文全文を追記しません。
@@ -383,6 +404,7 @@ IDは入力しません。画像は採番されたIDをファイル名にして�
 
 - `src/data/monster-skills.json`、`src/data/skill-abilities.json`（技DB。現在は手入力）
 - `src/data/monster-basics.json`、`src/data/_source/monster-basics-*.tsv`（基礎データ。TSVから生成）
+- `src/data/monster-zukan.json`、`src/data/_source/monster-zukan.tsv`（モンスター図鑑。TSVから生成）
 - `cards/cards-data.js`、`src/data/assist-aptitudes.json`、`reroll.html`
 - `src/data/hiden-kouka.json`（秘伝効果一覧の表。`node build.js` が `ikusei/hiden-kouka.html` の表を書き出す。表を手で直さない）
 - `index.html`のピックアップ・日記プレビュー・更新履歴
@@ -419,8 +441,8 @@ IDは入力しません。画像は採番されたIDをファイル名にして�
 - 生成入力へ影響する変更では`node build.js`を実行する
 - すべての変更で`node scripts/verify.js`を実行し、FAIL 0を確認する
 - 公開コンテンツを更新した場合は`index.html`の更新履歴へ追記する
-  （例外：基礎データ・技の登録・更新（スキル `monster-basics-capture`・`monster-skill-capture`）は掲載しない）
-- 血統ページ数・技件数・基礎データ登録数・sitemap手書きURL数が変わる変更では、
+  （例外：基礎データ・技・図鑑の登録・更新（スキル `monster-basics-capture`・`monster-skill-capture`・`monster-zukan-capture`）は掲載しない）
+- 血統ページ数・技件数・基礎データ登録数・図鑑登録数・sitemap手書きURL数が変わる変更では、
   このファイルの「現在の実数」と「最終更新」を同じPRで更新する
 - 全ファイルの更新完了前に「完了」と報告しない
 - GitHub Pagesは`main`を直接配信するため、PRマージ＝本番公開

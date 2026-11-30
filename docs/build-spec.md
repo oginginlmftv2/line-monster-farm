@@ -27,6 +27,8 @@
   モン類ページ・血統ページ（5-9）で使う。`monsters/` 以下のリンクを末尾スラッシュの形にそろえた。
 - 2026-10-14 改訂（P-004 b）：taxonomy.json をCMS管理へ移し（3-3）、`updatedAt`（最終更新日）と
   `cardGroups`（掲載するアシストカード）を追加。モン類ページに「運営者のひとこと」と「<モン類>のアシストカード」を出す（5-3）。
+- 2026-11-30 改訂（P-008-2）：詳細ページの基礎データの次に「モンスター図鑑」（図鑑の文章の全文引用と運営者の育成記録）を新設（5-2・5-14）。
+  入力に `src/data/monster-zukan.json`（TSVから生成）を追加（1章）。インデックス条件（3-1）は変えない。
 仕様に書かれていない挙動を追加しないこと。判断が必要な箇所は実装せず報告すること。
 
 ---
@@ -61,6 +63,7 @@
 | `cards/cards-data.js` | 旧fragment URL用の互換データ。既存91件は保持し、CMS追加カードの正にはしない（`dist`/`terrain`は参照しない） | 91 |
 | `src/data/assist-aptitudes.json` | `assist.html`の距離・地形filter用（手入力の上書き。無ければCMSのイベント2から読む） | 41 |
 | `src/data/monster-basics.json` | 素質・特徴・地形適性・間合い適性（任意。TSVから生成。5-11） | 動的（2026-09-17: 6） |
+| `src/data/monster-zukan.json` | ゲーム内「モンスター図鑑」の文章と運営者の育成記録（任意。`src/data/_source/monster-zukan.tsv` から生成。5-14） | 動的（2026-11-30: 2） |
 | `style.css` | 既存スタイル。共通の `page-breadcrumb` を定義 | – |
 
 ### 入力の整合性チェック（起動時に実行し、違反があれば即失敗）
@@ -364,10 +367,12 @@ h1: <名前>
 （2026-11-30 に並びを変更・P-008-1。その体だけの中身を上へ、ほかのページと共通の部分を下へ）
 基礎データ（5-11。登録がある体だけ）
 
+モンスター図鑑（5-14。図鑑データがある体だけ。P-008-2）
+  図鑑の文章の全文引用（blockquote）と出典、運営者の育成記録（記録がある体だけ）
+
 評価解説
   explanation を 4-3 のルールで整形して出力
-  explanation が無い場合はセクション自体を出力しない（基礎データの次は適性データ）
-  将来「図鑑の引用」「運営者の育成記録」を足すときもこの位置に置く
+  explanation が無い場合はセクション自体を出力しない（図鑑・基礎データの次は適性データ）
 
 おすすめ編成（formations がある場合のみ。評価解説の直後）
   タイトル / カード5枚（assist-cards/<ID>.<ext> の画像と名前） / レンタル1枚
@@ -394,6 +399,7 @@ h1: <名前>
 ```
 
 節の並び（h2 の順番）は `scripts/verify.js` 検査27が全詳細ページ（解説あり・なしの両方）で検査する。
+モンスター図鑑の節の有無と引用の中身は検査28が見る（5-14）。
 
 - `<title>`: `<名前>（<血統>・<モン類>）| LINEモンスターファーム徹底攻略`
 - `description`: 解説の冒頭から100字前後を抜き出し、改行を除去して1行にする。
@@ -824,6 +830,27 @@ for f in img/blood/*.png; do s=$(basename "$f" .png); sips -s format jpeg -s for
 
 `scripts/verify.js` 検査24が、monsters.html・モン類ページの枠と全血統の一致、`#blood-` アンカー、
 血統ページの見出しアイコン、style.css の節、`monsters/` 以下の末尾スラッシュ形のリンクを検査する。
+
+### 5-14. モンスター詳細の「モンスター図鑑」（2026-11-30・P-008-2）
+
+ゲーム内「モンスター図鑑」の文章（1体60〜80字ほど）と、運営者が実際に育てた記録（絆レベル・育成回数・累計賞金額）を
+詳細ページに載せる。図鑑の文章は他サイトに無く、育成記録は運営者だけが持つ一次データ。
+
+- 置き場所：基礎データ（5-11）の次、評価解説の前（5-2）。図鑑データの無い体は節ごと出さない
+- 入力：`src/data/_source/monster-zukan.tsv`（1体1行。列は `id name text bondLevel raiseCount totalPrize capturedAt provider`）
+  → `node scripts/import-monster-zukan-tsv.js` → `src/data/monster-zukan.json`。JSONは手で編集しない。
+  規則は `src/lib/monster-zukan.js`（id と name が `monster-ids.json` と一致・文章は空でなくHTMLを含まない・
+  育成記録は3つとも埋めるか全部空・育成記録は provider が「運営者」の体だけ・同じ体は1行）
+- 文章：ゲームの表示のまま全文を `<blockquote>` で引用し、改行も `<br>` でそのまま残す。書き換え・要約・言い換えをしない。
+  TSVでは改行を `\n` と書く。すぐ下に出典「出典：LINE：モンスターファーム ゲーム内『モンスター図鑑』より」。
+  運営者以外から文章の提供を受けた体（未所持の体）は、出典の後ろに「（図鑑の文章の提供：<provider>さん）」
+- 運営者の育成記録（h3）：絆レベル（`Lv.50（MAX）`。TSVの `bondLevel` は `50` か `50MAX`）・育成回数（`26回`）・
+  累計賞金額（`629,336`。単位は画面に無いので付けない）と「<capturedAt>時点」。記録の無い体は段ごと出さない
+- 見た目：既存のクラス（`.basics-block`・`.basics-title`・`.basics-summary`・`.basics-note`・`.expl-body`）だけを使い、CSSは足さない
+- インデックス条件（3-1）・noindex・sitemap・広告の扱いは変えない
+- 検査：`scripts/verify.js` 検査28（JSONとTSVの一致、図鑑データのある体だけに節があること、引用が全文一致すること、
+  出典・撮影日・育成記録の段の有無）。検査27が節の順番を見る。規則の単体テストは `node scripts/test-monster-zukan.js`
+- 撮影：`tools/mirror-capture/` の撮影モード `zukan` と自動撮影 `zukancap.py`。読み取りはスキル `monster-zukan-capture`
 
 ### 5-4. sitemap.xml の再生成
 

@@ -6,6 +6,7 @@ const { buildAssistPages } = require('./scripts/build-assist-pages');
 const { renderHidenKoukaPage } = require('./src/lib/hiden-kouka');
 const { LMFDB_CARD_MAP_FILE, renderLmfdbCardMap } = require('./scripts/lmfdb-card-map');
 const basics = require('./src/lib/monster-basics');
+const zukan = require('./src/lib/monster-zukan');
 const sitemapLastmod = require('./src/lib/sitemap-lastmod');
 const abilityParser = require('./src/lib/ability-parser');
 const { computeAbilityScores, createScorer: createAbilityScorer } = require('./src/lib/ability-score');
@@ -197,6 +198,9 @@ function loadInputs() {
   // 基礎データ（素質・特徴・適性）は任意入力。無ければセクションを出さずにビルドを通す。
   const basicsPath = path.join(REPO, 'src/data/monster-basics.json');
   const basicsJson = fs.existsSync(basicsPath) ? readJson('src/data/monster-basics.json') : null;
+  // モンスター図鑑（図鑑の文章・運営者の育成記録）も任意入力。無ければ節を出さない（P-008-2・5-14）
+  const zukanPath = path.join(REPO, 'src/data/monster-zukan.json');
+  const zukanJson = fs.existsSync(zukanPath) ? readJson('src/data/monster-zukan.json') : null;
 
   const monsters = idsJson.monsters;
   const editorial = Object.values(editorialJson.monsters);
@@ -260,6 +264,7 @@ function loadInputs() {
     skillBuffsJson,
     skillIcons,
     basicsJson,
+    zukanJson,
     sitemap: fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8'),
     runtimeById,
     monsterById,
@@ -991,6 +996,7 @@ function createBuildContext(inputs, eligibleMonTypes, eligibleBloods) {
   });
   const basicsList = (inputs.basicsJson && inputs.basicsJson.monsters) || [];
   const basicsById = new Map(basicsList.map(entry => [entry.id, entry]));
+  const zukanById = new Map(((inputs.zukanJson && inputs.zukanJson.monsters) || []).map(entry => [entry.id, entry]));
   return {
     ...inputs,
     eligibleMonSlugs,
@@ -998,6 +1004,7 @@ function createBuildContext(inputs, eligibleMonTypes, eligibleBloods) {
     eligibleBloods,
     bloodPageByBlood,
     basicsById,
+    zukanById,
     skillsByBlood,
     abilityById,
     buffById,
@@ -1667,6 +1674,44 @@ ${traitRows.join('\n')}
 }
 
 /**
+ * モンスター図鑑（build-spec 5-14・P-008-2）。ゲーム内「モンスター図鑑」の文章を全文そのまま引用し、
+ * 運営者が実際に育てた記録（絆レベル・育成回数・累計賞金額）を撮影日つきで添える。
+ * 図鑑データの無い体は節ごと出さない。育成記録の無い体（文章だけ提供を受けた体）は記録の段を出さない。
+ */
+function renderMonsterZukan(monster, context) {
+  const entry = context.zukanById.get(monster.id);
+  if (!entry) return '';
+  const lines = entry.text.split('\n').map(line => escapeHtml(line)).join('<br>\n        ');
+  const provided = entry.provider && entry.provider !== zukan.OWNER
+    ? `（図鑑の文章の提供：${escapeHtml(entry.provider)}さん）`
+    : '';
+  const record = entry.record
+    ? `
+    <div class="basics-block">
+      <h3 class="basics-title">運営者の育成記録</h3>
+      <dl class="basics-summary">
+        <div><dt>絆レベル</dt><dd>${escapeHtml(zukan.formatBond(entry.record))}</dd></div>
+        <div><dt>育成回数</dt><dd>${escapeHtml(zukan.formatNumber(entry.record.raiseCount))}回</dd></div>
+        <div><dt>累計賞金額</dt><dd>${escapeHtml(zukan.formatNumber(entry.record.totalPrize))}</dd></div>
+      </dl>
+      <p class="basics-note">${escapeHtml(entry.capturedAt)}時点。運営者が${escapeHtml(monster.name)}を実際に育てた記録で、ゲーム内のモンスター図鑑に表示される値です。</p>
+    </div>`
+    : '';
+  return `
+  <div class="section-box">
+    <div class="section-header">
+      <h2 class="section-title">モンスター図鑑</h2>
+    </div>
+    <div class="basics-block expl-body">
+      <blockquote>
+        ${lines}
+      </blockquote>
+      <p class="basics-note">出典：LINE：モンスターファーム ゲーム内『モンスター図鑑』より${provided}</p>
+    </div>${record}
+  </div>`;
+}
+
+/**
  * 相性のいいアシスト能力（build-spec 5-12・P15-4b）。選び方は src/lib/ability-recommend.js、
  * 方針は docs/ability-scoring-design.md 5-3。点と順位は出さず、選んだ能力を発売が新しい順に並べる。
  */
@@ -1784,6 +1829,7 @@ function renderDetail(entry, context) {
     : '';
   const related = relatedMonsters(monster, context);
   const basicsSection = renderMonsterBasics(monster, context);
+  const zukanSection = renderMonsterZukan(monster, context);
   const skillSections = renderMonsterSkillSections(monster, context);
   const abilities = renderMonsterAbilities(monster, context);
   const abilitySection = abilities.html;
@@ -1834,7 +1880,7 @@ function renderDetail(entry, context) {
     </div>
   </div>
 
-${basicsSection.basic}${explanation}${formations}${basicsSection.aptitude}${skillSections.own}${abilitySection}${skillSections.blood}
+${basicsSection.basic}${zukanSection}${explanation}${formations}${basicsSection.aptitude}${skillSections.own}${abilitySection}${skillSections.blood}
 
   <div class="section-box">
     <div class="section-header">

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "note": "ゲーム内「モンスター図鑑」の文章（全文・原文のまま）と運営者の育成記録。手で編集せず src/data/_source/monster-zukan.tsv を直して scripts/import-monster-zukan-tsv.js を実行する。",
+  "monsters": [
+    {
+      "id": "0115",
+      "name": "スエコ",
+      "text": "マコツ博士によって発見され\n名付けられたが名前の由来は不明\n頭の上には、スエコの超能力によって\nプリズムが浮かんでいる",
+      "capturedAt": "2026-11-15",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 26,
+        "totalPrize": 629336
+      }
+    },
+    {
+      "id": "0155",
+      "name": "ミーア",
+      "text": "明るくさわやかな性格で、アイドル性が高く\n多くのブリーダーが憧れるモンスター\n着ている服は自らデザインしたとか",
+      "capturedAt": "2026-11-15",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 19,
+        "totalPrize": 556278
+      }
+    }
+  ]
+}
