@@ -75,8 +75,9 @@ function createScorer(rubric) {
         if (/個につき/.test(t)) lv *= 3;
         return { kind: 'state', lv };
       }
-      // 1発のダメージを0にする。完全回避と同じく決定打1回ぶん（攻守比を掛ける）
-      case '被ダメ無効': return { kind: 'event', lv: C.decisive * C.defense, decisive: true };
+      // 「最初の技に被ダメ無効」はメインダメージだけを0にする。被ダメカットと同じくガッツダメージは受け、相手の命中時能力も発動するので完全回避より弱い。
+      // 連撃・追撃は通るので、メインダメが1発のダメージに占める割合（100÷(100+追撃の比率)）を掛ける（極彩色の守護者・管理者確認 2026-11-30）
+      case '被ダメ無効': return { kind: 'event', lv: C.decisive * C.damageCut * C.defense * 100 / (100 + B.followupShareOfMain), decisive: true };
       // 相手の被ダメ軽減率 R の v% を無効にする → 与ダメ ×(1-R(1-v))/(1-R)。R は opponentReduction（仮置き）
       case '軽減無視': { const R = C.opponentReduction / 100, p = (v || 0) / 100; return { kind: 'state', lv: pctToLv(((1 - R * (1 - p)) / (1 - R) - 1) * 100) }; }
       // 相手の最大ライフ X% の継続ダメージ。1試合で相手のライフ100%を削る前提で、試合の総ダメージの X% と見る（仮置き）

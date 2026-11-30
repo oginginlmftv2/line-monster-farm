@@ -754,8 +754,8 @@
     },
     {
       "id": "1101",
-      "baseline": 1247,
-      "current": 1247,
+      "baseline": 1313,
+      "current": 1313,
       "indexable": true
     },
     {
@@ -766,8 +766,8 @@
     },
     {
       "id": "1106",
-      "baseline": 1189,
-      "current": 1189,
+      "baseline": 1210,
+      "current": 1210,
       "indexable": true
     },
     {
@@ -778,8 +778,8 @@
     },
     {
       "id": "1111",
-      "baseline": 960,
-      "current": 960,
+      "baseline": 1059,
+      "current": 1059,
       "indexable": true
     },
     {
@@ -796,38 +796,38 @@
     },
     {
       "id": "1121",
-      "baseline": 1009,
-      "current": 1009,
+      "baseline": 1079,
+      "current": 1079,
       "indexable": true
     },
     {
       "id": "1124",
-      "baseline": 1073,
-      "current": 1073,
+      "baseline": 1150,
+      "current": 1150,
       "indexable": true
     },
     {
       "id": "1150",
-      "baseline": 1250,
-      "current": 3098,
+      "baseline": 1256,
+      "current": 3104,
       "indexable": true
     },
     {
       "id": "1151",
-      "baseline": 1287,
-      "current": 1287,
+      "baseline": 1294,
+      "current": 1294,
       "indexable": true
     },
     {
       "id": "1152",
-      "baseline": 1129,
-      "current": 1129,
+      "baseline": 1183,
+      "current": 1183,
       "indexable": true
     },
     {
       "id": "1180",
-      "baseline": 1128,
-      "current": 2020,
+      "baseline": 1210,
+      "current": 2102,
       "indexable": true
     },
     {
@@ -964,8 +964,8 @@
     },
     {
       "id": "1402",
-      "baseline": 1171,
-      "current": 1171,
+      "baseline": 1175,
+      "current": 1175,
       "indexable": true
     },
     {
@@ -976,8 +976,8 @@
     },
     {
       "id": "1414",
-      "baseline": 1278,
-      "current": 1278,
+      "baseline": 1349,
+      "current": 1349,
       "indexable": true
     },
     {
@@ -988,8 +988,8 @@
     },
     {
       "id": "1432",
-      "baseline": 1325,
-      "current": 1325,
+      "baseline": 1404,
+      "current": 1404,
       "indexable": true
     },
     {
@@ -1000,14 +1000,14 @@
     },
     {
       "id": "1451",
-      "baseline": 1452,
-      "current": 1452,
+      "baseline": 1440,
+      "current": 1440,
       "indexable": true
     },
     {
       "id": "1452",
-      "baseline": 1402,
-      "current": 1402,
+      "baseline": 1511,
+      "current": 1511,
       "indexable": true
     },
     {
@@ -1918,8 +1918,8 @@
     },
     {
       "id": "2701",
-      "baseline": 1432,
-      "current": 1432,
+      "baseline": 1519,
+      "current": 1519,
       "indexable": true
     },
     {
@@ -1930,14 +1930,14 @@
     },
     {
       "id": "2721",
-      "baseline": 1347,
-      "current": 1347,
+      "baseline": 1352,
+      "current": 1352,
       "indexable": true
     },
     {
       "id": "2727",
-      "baseline": 1368,
-      "current": 1368,
+      "baseline": 1416,
+      "current": 1416,
       "indexable": true
     },
     {
@@ -1960,8 +1960,8 @@
     },
     {
       "id": "2813",
-      "baseline": 1407,
-      "current": 1407,
+      "baseline": 1427,
+      "current": 1427,
       "indexable": true
     },
     {
@@ -1972,32 +1972,32 @@
     },
     {
       "id": "2827",
-      "baseline": 1393,
-      "current": 1393,
+      "baseline": 1436,
+      "current": 1436,
       "indexable": true
     },
     {
       "id": "2828",
-      "baseline": 1293,
-      "current": 1293,
+      "baseline": 1325,
+      "current": 1325,
       "indexable": true
     },
     {
       "id": "2850",
-      "baseline": 1384,
-      "current": 1384,
+      "baseline": 1359,
+      "current": 1359,
       "indexable": true
     },
     {
       "id": "2851",
-      "baseline": 1357,
-      "current": 3096,
+      "baseline": 1437,
+      "current": 3176,
       "indexable": true
     },
     {
       "id": "2852",
-      "baseline": 1215,
-      "current": 2643,
+      "baseline": 1311,
+      "current": 2739,
       "indexable": true
     },
     {
@@ -2206,26 +2206,26 @@
     },
     {
       "id": "3406",
-      "baseline": 1188,
-      "current": 2419,
+      "baseline": 1135,
+      "current": 2366,
       "indexable": true
     },
     {
       "id": "3408",
-      "baseline": 1196,
-      "current": 2353,
+      "baseline": 1200,
+      "current": 2357,
       "indexable": true
     },
     {
       "id": "3434",
-      "baseline": 1133,
-      "current": 3643,
+      "baseline": 1209,
+      "current": 3719,
       "indexable": true
     },
     {
       "id": "3490",
-      "baseline": 1011,
-      "current": 2997,
+      "baseline": 1017,
+      "current": 3003,
       "indexable": true
     }
   ]
