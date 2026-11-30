@@ -6,9 +6,9 @@
   "generatedAt": null,
   "counts": {
     "cards": 104,
-    "cardsWithEffects": 101,
-    "cardsDraft": 3,
-    "effects": 1108
+    "cardsWithEffects": 103,
+    "cardsDraft": 1,
+    "effects": 1134
   },
   "cards": {
     "g1-MR-serafina": {
@@ -11029,12 +11029,298 @@
       ]
     },
     "c0010-MR": {
-      "status": "draft",
-      "effects": []
+      "status": "verified",
+      "effects": [
+        {
+          "effectId": "c0010-MR-e01",
+          "name": "オーラ名声解放 +10",
+          "description": "育成対象とオーラが一致したとき、ステータス、人気度、忠誠度の上限アップ（重複不可）",
+          "unlockRank": "無凸",
+          "sortOrder": 1,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "auraMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0010-MR-e02",
+          "name": "オーラトレ集合率アップⅡ +20%",
+          "description": "育成対象とオーラが一致したとき、トレーニングに出現するキャラが集まりやすくなる。カードキャラの集まりやすさ上昇（重複不可）",
+          "unlockRank": "無凸",
+          "sortOrder": 2,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "auraMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0010-MR-e03",
+          "name": "オーラモン類Lvブースト +2",
+          "description": "育成対象とオーラが一致したとき、モン類レベルの上限アップし、一緒にトレーニングしたときモン類経験値の獲得量アップ+10%（重複不可）",
+          "unlockRank": "無凸",
+          "sortOrder": 3,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "auraMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0010-MR-e04",
+          "name": "トレーニング出現率アップ +15%",
+          "description": "トレーニングに出現する確率アップ",
+          "unlockRank": "無凸",
+          "sortOrder": 4,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0010-MR-e05",
+          "name": "ステ変換抽選回数アップ +1",
+          "description": "ステータス変換イベントで再抽選回数アップ（重複不可）",
+          "unlockRank": "無凸",
+          "sortOrder": 5,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0010-MR-e06",
+          "name": "トレ効果アップ +8%",
+          "description": "一緒にトレーニングしたとき、基礎ステータスの上昇量アップ",
+          "unlockRank": "無凸",
+          "sortOrder": 6,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0010-MR-e07",
+          "name": "フォースボーナスⅡ +2",
+          "description": "ライフ、命中の素質アップ+2%\n一緒にトレーニングしたとき、ライフ、命中の上昇量アップ+2",
+          "unlockRank": "1凸",
+          "sortOrder": 7,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0010-MR-e08",
+          "name": "修行チャンス",
+          "description": "このアシスト効果を解放した状態で、アシストキャラとあそぶを行った時、ようす[革新パワー]を付与（重複不可）",
+          "unlockRank": "1凸",
+          "sortOrder": 8,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0010-MR-e09",
+          "name": "トレーニング出現率アップ +15%",
+          "description": "トレーニングに出現する確率アップ",
+          "unlockRank": "2凸",
+          "sortOrder": 9,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0010-MR-e10",
+          "name": "逆境トレレベルアップ",
+          "description": "成長ピークおよびピークの前後4ターン以外で一緒にトレーニングした時、トレレベル+1。ようす[元気]または[効率化]中はさらに+1（重複不可）",
+          "unlockRank": "2凸",
+          "sortOrder": 10,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0010-MR-e11",
+          "name": "ステ変換抽選回数アップ +1",
+          "description": "ステータス変換イベントで再抽選回数アップ（重複不可）",
+          "unlockRank": "3凸",
+          "sortOrder": 11,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0010-MR-e12",
+          "name": "オーラトレ集合率アップⅡ +20%",
+          "description": "育成対象とオーラが一致したとき、トレーニングに出現するキャラが集まりやすくなる。カードキャラの集まりやすさ上昇（重複不可）",
+          "unlockRank": "3凸",
+          "sortOrder": 12,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "auraMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0010-MR-e13",
+          "name": "オーラモン類Lvブースト +2",
+          "description": "育成対象とオーラが一致したとき、モン類レベルの上限アップし、一緒にトレーニングしたときモン類経験値の獲得量アップ+10%（重複不可）",
+          "unlockRank": "4凸",
+          "sortOrder": 13,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "auraMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0010-MR-e14",
+          "name": "トレ効果アップ +6%",
+          "description": "一緒にトレーニングしたとき、基礎ステータスの上昇量アップ",
+          "unlockRank": "4凸",
+          "sortOrder": 14,
+          "conditional": 0,
+          "conditions": null
+        }
+      ]
     },
     "c0011-SSR": {
-      "status": "draft",
-      "effects": []
+      "status": "verified",
+      "effects": [
+        {
+          "effectId": "c0011-SSR-e01",
+          "name": "モン類上限解放 +60",
+          "description": "育成対象とモン類が一致したとき、すべての基礎ステータスを上限アップ",
+          "unlockRank": "無凸",
+          "sortOrder": 1,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "monTypeMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0011-SSR-e02",
+          "name": "オーラスキルアップ",
+          "description": "育成対象とオーラが一致し、修行によって技が強化された時、獲得する技能力が1段階アップ（重複不可）",
+          "unlockRank": "無凸",
+          "sortOrder": 2,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "auraMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0011-SSR-e03",
+          "name": "修行効果アップ +8%",
+          "description": "修行したとき、基礎ステータスの上昇量アップ",
+          "unlockRank": "無凸",
+          "sortOrder": 3,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0011-SSR-e04",
+          "name": "大成功率アップ +11",
+          "description": "一緒にトレーニングしたとき、大成功の確率アップ",
+          "unlockRank": "無凸",
+          "sortOrder": 4,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0011-SSR-e05",
+          "name": "ライフ上限アップ +180",
+          "description": "ライフの基礎ステータスを上限アップ",
+          "unlockRank": "無凸",
+          "sortOrder": 5,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0011-SSR-e06",
+          "name": "ライフアップⅡ +3",
+          "description": "ライフの素質アップ+3%\n一緒にトレーニングしたとき、ライフの上昇量アップ+3",
+          "unlockRank": "1凸",
+          "sortOrder": 6,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0011-SSR-e07",
+          "name": "モン類強化 +4",
+          "description": "育成対象とモン類が一致したとき、モン類レベル上限アップ（同効果内で最大Lv5まで）",
+          "unlockRank": "1凸",
+          "sortOrder": 7,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "monTypeMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0011-SSR-e08",
+          "name": "トレ効果アップ + +8%",
+          "description": "一緒にトレーニングしたとき、基礎ステータスの上昇量アップ+8%と失敗率ダウン-8%",
+          "unlockRank": "2凸",
+          "sortOrder": 8,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0011-SSR-e09",
+          "name": "オーラEXトレパワーアップ +50%",
+          "description": "育成対象とオーラが一致したとき、トレーニング時のEXトレパワー上昇量アップ（重複不可）",
+          "unlockRank": "2凸",
+          "sortOrder": 9,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "auraMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0011-SSR-e10",
+          "name": "オーラ超ワイルド",
+          "description": "育成対象とオーラが一致した時、修行時のノラモン遭遇確率+50%アップとノラモン勝率アップ\nさらに、ボスモン遭遇率が上昇し、ノラモンに勝利時一度だけボスモンが確定で出現（重複不可）",
+          "unlockRank": "3凸",
+          "sortOrder": 10,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "auraMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "c0011-SSR-e11",
+          "name": "大成功率アップ +9",
+          "description": "一緒にトレーニングしたとき、大成功の確率アップ",
+          "unlockRank": "3凸",
+          "sortOrder": 11,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "c0011-SSR-e12",
+          "name": "トレ効果アップ +11%",
+          "description": "一緒にトレーニングしたとき、基礎ステータスの上昇量アップ",
+          "unlockRank": "4凸",
+          "sortOrder": 12,
+          "conditional": 0,
+          "conditions": null
+        }
+      ]
     }
   }
 }
