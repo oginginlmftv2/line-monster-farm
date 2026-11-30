@@ -2519,12 +2519,13 @@ else {
 }
 
 // ---------------------------------------------------------------- 27
-// 詳細ページの節の順番（P-008-1・build-spec 5-2）。その体だけの中身（評価解説）を上へ、
+// 詳細ページの節の順番（P-008-1・P-008-2・build-spec 5-2）。その体だけの中身（モンスター図鑑・評価解説）を上へ、
 // ほかのページと共通の部分（相性のいいアシスト能力・種の技・同じ血統）を下へ置く。解説あり・なしの両方を見る
 head('27. モンスター詳細ページの h2 の順番');
 {
   const ORDER = [
     ['基礎データ', title => title === '基礎データ'],
+    ['モンスター図鑑', title => title === 'モンスター図鑑'],
     ['評価解説', title => title === '評価解説'],
     ['おすすめ編成', title => title === 'おすすめ編成'],
     ['適性データ', title => title === '適性データ'],
@@ -2568,6 +2569,58 @@ head('27. モンスター詳細ページの h2 の順番');
     else ok(`詳細ページ ${files.length}件の h2 が決めた順番どおり（評価解説あり ${withExpl}件・なし ${withoutExpl}件）`);
     if (!withExpl || !withoutExpl) ng(`解説あり・なしの両方を検査できていない（あり ${withExpl}件・なし ${withoutExpl}件）`);
     else ok('解説あり・なしの両方の詳細ページを検査した');
+  }
+}
+
+// ---------------------------------------------------------------- 28
+// モンスター図鑑（P-008-2・build-spec 5-14）。JSONはTSVから生成し、手で編集しない。
+// 図鑑データのある体のページにだけ節があり、文章が全文そのまま引用され、出典が付いていること
+head('28. モンスター図鑑（図鑑の文章・運営者の育成記録）');
+{
+  const ZUKAN_DB = 'src/data/monster-zukan.json';
+  if (!exists(ZUKAN_DB)) {
+    sk(`${ZUKAN_DB} が無い（任意入力。無ければ節を出さない）`);
+  } else {
+    let db = null;
+    try { db = JSON.parse(read(ZUKAN_DB)); } catch (error) { ng(`${ZUKAN_DB} が読めない: ${error.message}`); }
+    if (db) {
+      try {
+        const rebuilt = require('./import-monster-zukan-tsv').rebuild();
+        if (rebuilt.errors.length) ng(`図鑑TSVの検査FAIL ${rebuilt.errors.length}件: ${rebuilt.errors.slice(0, 5).join(' / ')}`);
+        else if (JSON.stringify(rebuilt.db) !== JSON.stringify(db)) ng(`${ZUKAN_DB} がTSVと一致しない（scripts/import-monster-zukan-tsv.js を実行すること）`);
+        else ok(`図鑑DB ${db.monsters.length}体は src/data/_source/monster-zukan.tsv と一致`);
+      } catch (error) { ng(`図鑑TSVの再生成に失敗: ${error.message}`); }
+
+      const ids = JSON.parse(read('src/data/monster-ids.json'));
+      const byId = new Map(db.monsters.map(entry => [entry.id, entry]));
+      const escape = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const bad = [];
+      let withSection = 0, withoutSection = 0;
+      for (const monster of ids.monsters) {
+        const file = monster.url.replace(/^\//, '');
+        if (!exists(file)) continue;
+        const html = read(file);
+        const has = html.includes('<h2 class="section-title">モンスター図鑑</h2>');
+        const entry = byId.get(monster.id);
+        if (!entry) {
+          if (has) bad.push(`${file}: 図鑑データが無いのに節がある`);
+          else withoutSection++;
+          continue;
+        }
+        if (!has) { bad.push(`${file}: 図鑑データがあるのに節が無い`); continue; }
+        withSection++;
+        const quote = (html.match(/<blockquote>([\s\S]*?)<\/blockquote>/) || [])[1] || '';
+        const quoted = quote.split(/<br>/).map(line => line.trim()).join('\n');
+        if (quoted !== entry.text.split('\n').map(escape).join('\n')) bad.push(`${file}: 引用が図鑑の文章と一致しない`);
+        if (!html.includes('出典：LINE：モンスターファーム ゲーム内『モンスター図鑑』より')) bad.push(`${file}: 出典が無い`);
+        const hasRecord = html.includes('<h3 class="basics-title">運営者の育成記録</h3>');
+        if (Boolean(entry.record) !== hasRecord) bad.push(`${file}: 育成記録の段の有無がデータと合わない`);
+        if (entry.record && !html.includes(`${entry.capturedAt}時点`)) bad.push(`${file}: 育成記録に撮影日（${entry.capturedAt}時点）が無い`);
+      }
+      if (bad.length) ng(`モンスター図鑑の節の検査FAIL ${bad.length}件: ${bad.slice(0, 5).join(' / ')}`);
+      else ok(`図鑑データのある ${withSection}体に節があり、無い ${withoutSection}体には無い（引用は全文一致・出典あり）`);
+      if (!withSection) ng('図鑑の節があるページを1件も検査できていない');
+    }
   }
 }
 
