@@ -1,7 +1,7 @@
 {
   "generatedFrom": "CMS spreadsheet via GAS",
-  "exportedAt": "2026-11-30T06:09:01Z",
-  "count": 370,
+  "exportedAt": "2026-11-30T06:31:39Z",
+  "count": 371,
   "monsters": [
     {
       "id": "1922",
@@ -1852,6 +1852,11 @@
       "id": "1554",
       "name": "レプラコーン",
       "arrayIndex": 369
+    },
+    {
+      "id": "2352",
+      "name": "ツリーダマシ",
+      "arrayIndex": 370
     }
   ]
 }
