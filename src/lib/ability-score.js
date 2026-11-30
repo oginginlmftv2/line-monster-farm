@@ -79,7 +79,10 @@ function createScorer(rubric) {
       // 連撃・追撃は通るので、メインダメが1発のダメージに占める割合（100÷(100+追撃の比率)）を掛ける（極彩色の守護者・管理者確認 2026-11-30）
       case '被ダメ無効': return { kind: 'event', lv: C.decisive * C.damageCut * C.defense * 100 / (100 + B.followupShareOfMain), decisive: true };
       // 相手の被ダメ軽減率 R の v% を無効にする → 与ダメ ×(1-R(1-v))/(1-R)。R は opponentReduction（仮置き）
-      case '軽減無視': { const R = C.opponentReduction / 100, p = (v || 0) / 100; return { kind: 'state', lv: pctToLv(((1 - R * (1 - p)) / (1 - R) - 1) * 100) }; }
+      case '軽減無視': { const R = C.opponentReduction / 100, p = (v || 0) / 100; const lv = pctToLv(((1 - R * (1 - p)) / (1 - R) - 1) * 100);
+        // 有利のときだけでも、軽減を重ねて耐える相手に刺さるので、[有利]の割引を軽くする（stance有利→advantageForReductionIgnore。管理者確認 2026-11-30）
+        const adv = (line.conditions.stance || []).includes('有利') ? C.reductionIgnoreAdvantage / MOD.stance['有利'] : 1;
+        return { kind: 'state', lv: lv * adv }; }
       // 相手の最大ライフ X% の継続ダメージ。1試合で相手のライフ100%を削る前提で、試合の総ダメージの X% と見る（仮置き）
       case '継続ダメージ': return { kind: 'event', lv: pctToLv((v || 0) * C.dotLifeToDamage) };
       case '相手被ダメ上昇': return { kind: 'state', lv: e.unit === 'Lv' ? v : pctToLv(v || 0) };

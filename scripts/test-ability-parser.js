@@ -239,4 +239,19 @@ const atoms = line => line.effects.map(e => e.atom);
   assert.deepStrictEqual(roar.lines[2].conditions.opponentShield, ['相手シールド展開中']);
 }
 
+// --- クリスマスタフェス（2026-11-30）：被ダメ無効・軽減無視・継続ダメージ・モン類LvNごと・「、[有利]時は」
+{
+  const kyoku = parse('極彩色の守護者 II', '[創造][前半]技を受けたとき、次の効果<br>・[序盤]相手が命中させた最初の技に被ダメ無効＜１回＞<br>・[自身黄]追撃被ダメ軽減＜２０％＞、[有利]時は追撃被ダメ軽減＜５０％＞');
+  assert.deepStrictEqual(kyoku.lines.slice(1).map(l => [atoms(l).join(), (l.conditions.stance || []).join(), l.residual]), [['被ダメ無効', '', ''], ['被ダメ低下', '', ''], ['被ダメ低下', '有利', '']]);
+  const sora = parse('空飛ぶ配達員 II', '・[有利]相手のダメ軽減と追撃ダメ軽減効果を＜５０％＞無視');
+  assert.deepStrictEqual(sora.lines.map(l => [atoms(l).join(), l.effects[0].value]), [['軽減無視', 50]]);
+  const yugen = parse('幽玄なる鱗翅 II', '・相手に＜２秒＞ごとに最大ライフ＜２％＞の継続ダメージ＜６秒＞');
+  assert.deepStrictEqual(yugen.lines.map(l => [atoms(l).join(), l.effects[0].value]), [['継続ダメージ', 6]]);
+  const kiyo = parse('キヨシアディション II', '[後半][魔族]自身のモン類Lv4ごとに次の効果<br>・命中ステータス＜＋６０＞＜最大＋４８０＞');
+  assert.deepStrictEqual(kiyo.lines[0].conditions.monLevelPer, ['自身のモン類Lv4ごとに']);
+  assert.deepStrictEqual([atoms(kiyo.lines[1]).join(), kiyo.lines[1].capPt, kiyo.lines[1].residual], ['ステ上昇', 480, '']);
+  const kiryu = parse('３式機龍〈改〉 II', '・[前半]被ダメブロック＜２０％＞、被ガッツダメと被クリティカル率＜－３５％＞');
+  assert.deepStrictEqual(atoms(kiryu.lines[0]).sort(), ['クリ無効', 'ガッツダメ低下', '被ダメブロック'].sort());
+}
+
 console.log('test-ability-parser: OK');
