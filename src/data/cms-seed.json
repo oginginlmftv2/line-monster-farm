@@ -3660,8 +3660,8 @@
       "createdAt": "",
       "updatedAt": "",
       "releasedAt": "",
-      "baseline": 1014,
-      "current": 1014,
+      "baseline": 1040,
+      "current": 1040,
       "indexable": true
     },
     {
@@ -4510,8 +4510,8 @@
       "createdAt": "",
       "updatedAt": "",
       "releasedAt": "",
-      "baseline": 1210,
-      "current": 1210,
+      "baseline": 1235,
+      "current": 1235,
       "indexable": true
     },
     {
@@ -4687,8 +4687,8 @@
       "createdAt": "2026-11-15",
       "updatedAt": "2026-11-15",
       "releasedAt": "2026-11-14",
-      "baseline": 1428,
-      "current": 1987,
+      "baseline": 1461,
+      "current": 2020,
       "indexable": true
     },
     {
