@@ -11,3 +11,4 @@ name	life	power	wisdom	accuracy	evasion	defense	gutsRecovery	moveSpeed	growthTyp
 ツノマル	-5	0	10	10	5	0	C	D	早熟	ややヨイ	小さい	E	D	D	B	E	D	C	D	D	2026-10-06
 ピンキー	0	0	10	10	0	0	B	D	早熟	ややワル	小さい	D	C	E	E	E	C	D	E	G	2026-10-06
 スエゾー	-5	5	10	10	0	0	C	F	早熟	ワル	小さい	C	C	E	G	E	E	C	E	F	2026-10-06
+レプラコーン	-5	0	15	5	0	5	B	C	早熟	ワル	小さい	B	D	F	B	E	D	C	B	D	2026-11-30
