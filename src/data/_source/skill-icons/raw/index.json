@@ -4010,5 +4010,17 @@
     "dim": true,
     "framed": false,
     "added_at": "2026-11-30"
+  },
+  "sk-0836": {
+    "name": "プレゼントレイ",
+    "blood": "ピクシー",
+    "source": "74a697e5-image.png",
+    "cell": [
+      2,
+      1
+    ],
+    "dim": false,
+    "framed": true,
+    "added_at": "2026-11-30"
   }
 }
