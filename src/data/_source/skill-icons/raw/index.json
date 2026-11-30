@@ -4022,5 +4022,17 @@
     "dim": false,
     "framed": true,
     "added_at": "2026-11-30"
+  },
+  "sk-0837": {
+    "name": "贈り物",
+    "blood": "スエゾー",
+    "source": "29bbcd92-image.png",
+    "cell": [
+      1,
+      3
+    ],
+    "dim": false,
+    "framed": true,
+    "added_at": "2026-11-30"
   }
 }

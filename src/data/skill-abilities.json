@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 777
+    "abilities": 778
   },
   "abilities": [
     {
@@ -9563,6 +9563,18 @@
         "bf-0020"
       ],
       "sortOrder": 777,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0778",
+      "name": "贈り物",
+      "version": 1,
+      "baseName": "贈り物",
+      "level": null,
+      "description": "対象技発動時、相手に次の効果＜20秒＞＜1回＞\n・意味不明発生率＜+25%＞\n・命中率＜-20%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 778,
       "status": "verified"
     }
   ]
