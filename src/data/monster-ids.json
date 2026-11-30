@@ -85,7 +85,7 @@
   "ノーブル": 80,
   "ロード種": 90
  },
- "count": 370,
+ "count": 371,
  "monsters": [
   {
    "id": "0101",
@@ -5406,6 +5406,25 @@
    "localImg": "S__93200610_0.jpg",
    "url": "/monsters/kaibutsu/worm/2351.html",
    "image": "img/monster/2351.jpg"
+  },
+  {
+   "id": "2352",
+   "sortOrder": 2352,
+   "isNew": true,
+   "name": "ツリーダマシ",
+   "arrayIndex": 370,
+   "mon": "怪物",
+   "monSlug": "kaibutsu",
+   "blood": "ワーム",
+   "bloodSlug": "worm",
+   "subBlood": "レアモン",
+   "aura": "緑",
+   "limited": false,
+   "limitedLabel": "",
+   "gwImg": null,
+   "localImg": "2352.jpg",
+   "url": "/monsters/kaibutsu/worm/2352.html",
+   "image": "img/monster/2352.jpg"
   },
   {
    "id": "2405",

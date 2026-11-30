@@ -1,7 +1,7 @@
 {
   "note": "build.js が生成。管理画面（GAS）の初期データ用。手で編集しない",
   "threshold": 1000,
-  "count": 370,
+  "count": 371,
   "monsters": [
     {
       "id": "0101",
@@ -7602,8 +7602,8 @@
       "createdAt": "2026-04-30",
       "updatedAt": "2026-04-30",
       "releasedAt": "2025-05-31",
-      "baseline": 1307,
-      "current": 1591,
+      "baseline": 1324,
+      "current": 1608,
       "indexable": true
     },
     {
@@ -7627,9 +7627,34 @@
       "createdAt": "2026-04-30",
       "updatedAt": "2026-04-30",
       "releasedAt": "",
-      "baseline": 1187,
-      "current": 1476,
+      "baseline": 1204,
+      "current": 1493,
       "indexable": true
+    },
+    {
+      "id": "2352",
+      "arrayIndex": 370,
+      "name": "ツリーダマシ",
+      "aura": "緑",
+      "mon": "怪物",
+      "mainBlood": "ワーム",
+      "subBlood": "レアモン",
+      "limited": false,
+      "limitedLabel": "",
+      "image": "2352.jpg",
+      "imageSource": "localImg",
+      "gwImg": null,
+      "url": "/monsters/kaibutsu/worm/2352.html",
+      "explanation": "",
+      "formations": [],
+      "author": "",
+      "contributors": [],
+      "createdAt": "",
+      "updatedAt": "",
+      "releasedAt": "",
+      "baseline": 547,
+      "current": 547,
+      "indexable": false
     },
     {
       "id": "2405",
