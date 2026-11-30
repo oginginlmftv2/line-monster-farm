@@ -237,6 +237,38 @@
       "rerollPriority": false,
       "status": "published",
       "publishedAt": "2026-11-20"
+    },
+    {
+      "gachaId": "20261130-1",
+      "name": "クリスマススタフェス",
+      "gachaType": "スタフェス",
+      "image": "gacha-banner/20261130-1.jpg",
+      "startAt": "2026-11-30T15:00+09:00",
+      "endAt": "2026-12-31T14:59+09:00",
+      "explanation": "",
+      "pickupMonsters": [
+        {
+          "id": "0156",
+          "rate": null
+        },
+        {
+          "id": "1554",
+          "rate": null
+        }
+      ],
+      "pickupCards": [
+        {
+          "cardId": "c0010-MR",
+          "rate": null
+        },
+        {
+          "cardId": "c0011-SSR",
+          "rate": null
+        }
+      ],
+      "rerollPriority": true,
+      "status": "published",
+      "publishedAt": "2026-11-30"
     }
   ]
 }
