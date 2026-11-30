@@ -1,7 +1,7 @@
 {
   "note": "build.js が生成。管理画面（GAS）の初期データ用。手で編集しない",
   "threshold": 1000,
-  "count": 368,
+  "count": 370,
   "monsters": [
     {
       "id": "0101",
@@ -485,8 +485,8 @@
       "createdAt": "",
       "updatedAt": "",
       "releasedAt": "",
-      "baseline": 1482,
-      "current": 1482,
+      "baseline": 1477,
+      "current": 1477,
       "indexable": true
     },
     {
@@ -510,9 +510,34 @@
       "createdAt": "",
       "updatedAt": "",
       "releasedAt": "",
-      "baseline": 1290,
-      "current": 1290,
+      "baseline": 1294,
+      "current": 1294,
       "indexable": true
+    },
+    {
+      "id": "0156",
+      "arrayIndex": 368,
+      "name": "ヴェルデロッサ",
+      "aura": "緑",
+      "mon": "魔族",
+      "mainBlood": "ピクシー",
+      "subBlood": "レアモン",
+      "limited": true,
+      "limitedLabel": "冬限定",
+      "image": null,
+      "imageSource": null,
+      "gwImg": null,
+      "url": "/monsters/mazoku/pixie/0156.html",
+      "explanation": "",
+      "formations": [],
+      "author": "ソラシド",
+      "contributors": [],
+      "createdAt": "",
+      "updatedAt": "2026-11-30",
+      "releasedAt": "2026-11-30",
+      "baseline": 663,
+      "current": 663,
+      "indexable": false
     },
     {
       "id": "0180",
@@ -547,8 +572,8 @@
       "createdAt": "2026-04-30",
       "updatedAt": "2026-04-30",
       "releasedAt": "2025-10-25",
-      "baseline": 1424,
-      "current": 2343,
+      "baseline": 1427,
+      "current": 2346,
       "indexable": true
     },
     {
@@ -572,8 +597,8 @@
       "createdAt": "2026-10-21",
       "updatedAt": "2026-10-21",
       "releasedAt": "2026-04-30",
-      "baseline": 1052,
-      "current": 2598,
+      "baseline": 1059,
+      "current": 2605,
       "indexable": true
     },
     {
@@ -4935,8 +4960,8 @@
       "createdAt": "",
       "updatedAt": "",
       "releasedAt": "",
-      "baseline": 1421,
-      "current": 1421,
+      "baseline": 1441,
+      "current": 1441,
       "indexable": true
     },
     {
@@ -4960,9 +4985,34 @@
       "createdAt": "",
       "updatedAt": "2026-08-31",
       "releasedAt": "2026-08-31",
-      "baseline": 1334,
-      "current": 1334,
+      "baseline": 1354,
+      "current": 1354,
       "indexable": true
+    },
+    {
+      "id": "1554",
+      "arrayIndex": 369,
+      "name": "レプラコーン",
+      "aura": "緑",
+      "mon": "魔族",
+      "mainBlood": "スエゾー",
+      "subBlood": "レアモン",
+      "limited": true,
+      "limitedLabel": "冬限定",
+      "image": null,
+      "imageSource": null,
+      "gwImg": null,
+      "url": "/monsters/mazoku/suezo/1554.html",
+      "explanation": "",
+      "formations": [],
+      "author": "ソラシド",
+      "contributors": [],
+      "createdAt": "",
+      "updatedAt": "2026-11-30",
+      "releasedAt": "2026-11-30",
+      "baseline": 625,
+      "current": 625,
+      "indexable": false
     },
     {
       "id": "1602",

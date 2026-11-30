@@ -367,5 +367,7 @@ window.LMF_REDIRECT_MAP = {
   "364": "genrei/plant/2152.html",
   "365": "kemono/gujira/1253.html",
   "366": "souzou/hinotori/1453.html",
-  "367": "kemono/gujira/1280.html"
+  "367": "kemono/gujira/1280.html",
+  "368": "mazoku/pixie/0156.html",
+  "369": "mazoku/suezo/1554.html"
 };
