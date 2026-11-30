@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "skills": 876,
+    "skills": 877,
     "bloods": 34
   },
   "skills": [
@@ -31430,6 +31430,58 @@
       "status": "verified"
     },
     {
+      "skillId": "sk-0470",
+      "name": "歌う",
+      "version": 2,
+      "blood": "スエゾー",
+      "range": "遠",
+      "rank": 4,
+      "moveTo": null,
+      "aura": "黄",
+      "skillType": "かしこさ",
+      "guts": 30,
+      "damage": "C",
+      "accuracy": "C",
+      "gutsDown": "S",
+      "critical": "G",
+      "abilities": [
+        {
+          "abilityId": "sab-0141",
+          "unlock": null
+        },
+        {
+          "abilityId": "sab-0332",
+          "unlock": null
+        },
+        {
+          "abilityId": "sab-0068",
+          "unlock": {
+            "monsterId": "1514",
+            "level": 6
+          }
+        },
+        {
+          "abilityId": "sab-0069",
+          "unlock": {
+            "monsterId": "1514",
+            "level": 10
+          }
+        }
+      ],
+      "icon": null,
+      "unique": false,
+      "owners": [],
+      "unlockedBy": [
+        {
+          "monsterId": "1514",
+          "rarity": 5
+        }
+      ],
+      "note": "",
+      "sortOrder": 781,
+      "status": "verified"
+    },
+    {
       "skillId": "sk-0475",
       "name": "アクアウェイブ",
       "version": 1,
@@ -31468,7 +31520,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 781,
+      "sortOrder": 782,
       "status": "verified"
     },
     {
@@ -31506,7 +31558,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 782,
+      "sortOrder": 783,
       "status": "verified"
     },
     {
@@ -31548,7 +31600,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 783,
+      "sortOrder": 784,
       "status": "verified"
     },
     {
@@ -31586,7 +31638,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 784,
+      "sortOrder": 785,
       "status": "verified"
     },
     {
@@ -31624,7 +31676,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 785,
+      "sortOrder": 786,
       "status": "verified"
     },
     {
@@ -31662,7 +31714,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 786,
+      "sortOrder": 787,
       "status": "verified"
     },
     {
@@ -31708,7 +31760,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 787,
+      "sortOrder": 788,
       "status": "verified"
     },
     {
@@ -31768,7 +31820,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 788,
+      "sortOrder": 789,
       "status": "verified"
     },
     {
@@ -31810,7 +31862,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 789,
+      "sortOrder": 790,
       "status": "verified"
     },
     {
@@ -31852,7 +31904,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 790,
+      "sortOrder": 791,
       "status": "verified"
     },
     {
@@ -31900,7 +31952,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 791,
+      "sortOrder": 792,
       "status": "verified"
     },
     {
@@ -31956,7 +32008,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 792,
+      "sortOrder": 793,
       "status": "verified"
     },
     {
@@ -32008,7 +32060,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 793,
+      "sortOrder": 794,
       "status": "verified"
     },
     {
@@ -32046,7 +32098,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 794,
+      "sortOrder": 795,
       "status": "verified"
     },
     {
@@ -32098,7 +32150,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 795,
+      "sortOrder": 796,
       "status": "verified"
     },
     {
@@ -32136,7 +32188,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 796,
+      "sortOrder": 797,
       "status": "verified"
     },
     {
@@ -32188,7 +32240,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 797,
+      "sortOrder": 798,
       "status": "verified"
     },
     {
@@ -32223,7 +32275,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 798,
+      "sortOrder": 799,
       "status": "verified"
     },
     {
@@ -32258,7 +32310,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 799,
+      "sortOrder": 800,
       "status": "verified"
     },
     {
@@ -32293,7 +32345,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 800,
+      "sortOrder": 801,
       "status": "verified"
     },
     {
@@ -32328,7 +32380,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 801,
+      "sortOrder": 802,
       "status": "verified"
     },
     {
@@ -32363,7 +32415,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 802,
+      "sortOrder": 803,
       "status": "verified"
     },
     {
@@ -32398,7 +32450,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 803,
+      "sortOrder": 804,
       "status": "verified"
     },
     {
@@ -32434,7 +32486,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 804,
+      "sortOrder": 805,
       "status": "verified"
     },
     {
@@ -32469,7 +32521,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 805,
+      "sortOrder": 806,
       "status": "verified"
     },
     {
@@ -32504,7 +32556,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 806,
+      "sortOrder": 807,
       "status": "verified"
     },
     {
@@ -32539,7 +32591,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 807,
+      "sortOrder": 808,
       "status": "verified"
     },
     {
@@ -32570,7 +32622,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 808,
+      "sortOrder": 809,
       "status": "verified"
     },
     {
@@ -32601,7 +32653,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 809,
+      "sortOrder": 810,
       "status": "verified"
     },
     {
@@ -32627,7 +32679,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 810,
+      "sortOrder": 811,
       "status": "verified"
     },
     {
@@ -32669,7 +32721,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 811,
+      "sortOrder": 812,
       "status": "verified"
     },
     {
@@ -32698,7 +32750,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 812,
+      "sortOrder": 813,
       "status": "verified"
     },
     {
@@ -32731,7 +32783,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 813,
+      "sortOrder": 814,
       "status": "verified"
     },
     {
@@ -32764,7 +32816,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 814,
+      "sortOrder": 815,
       "status": "verified"
     },
     {
@@ -32798,7 +32850,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 815,
+      "sortOrder": 816,
       "status": "verified"
     },
     {
@@ -32844,7 +32896,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 816,
+      "sortOrder": 817,
       "status": "verified"
     },
     {
@@ -32878,7 +32930,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 817,
+      "sortOrder": 818,
       "status": "verified"
     },
     {
@@ -32934,7 +32986,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 818,
+      "sortOrder": 819,
       "status": "verified"
     },
     {
@@ -32972,7 +33024,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 819,
+      "sortOrder": 820,
       "status": "verified"
     },
     {
@@ -33006,7 +33058,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 820,
+      "sortOrder": 821,
       "status": "verified"
     },
     {
@@ -33044,7 +33096,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 821,
+      "sortOrder": 822,
       "status": "verified"
     },
     {
@@ -33082,7 +33134,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 822,
+      "sortOrder": 823,
       "status": "verified"
     },
     {
@@ -33134,7 +33186,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 823,
+      "sortOrder": 824,
       "status": "verified"
     },
     {
@@ -33172,7 +33224,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 824,
+      "sortOrder": 825,
       "status": "verified"
     },
     {
@@ -33210,7 +33262,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 825,
+      "sortOrder": 826,
       "status": "verified"
     },
     {
@@ -33262,7 +33314,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 826,
+      "sortOrder": 827,
       "status": "verified"
     },
     {
@@ -33297,7 +33349,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 827,
+      "sortOrder": 828,
       "status": "verified"
     },
     {
@@ -33332,7 +33384,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 828,
+      "sortOrder": 829,
       "status": "verified"
     },
     {
@@ -33378,7 +33430,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 829,
+      "sortOrder": 830,
       "status": "verified"
     },
     {
@@ -33424,7 +33476,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 830,
+      "sortOrder": 831,
       "status": "verified"
     },
     {
@@ -33476,7 +33528,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 831,
+      "sortOrder": 832,
       "status": "verified"
     },
     {
@@ -33507,7 +33559,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 832,
+      "sortOrder": 833,
       "status": "verified"
     },
     {
@@ -33545,7 +33597,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 833,
+      "sortOrder": 834,
       "status": "verified"
     },
     {
@@ -33574,7 +33626,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 834,
+      "sortOrder": 835,
       "status": "verified"
     },
     {
@@ -33608,7 +33660,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 835,
+      "sortOrder": 836,
       "status": "verified"
     },
     {
@@ -33637,7 +33689,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 836,
+      "sortOrder": 837,
       "status": "verified"
     },
     {
@@ -33675,7 +33727,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 837,
+      "sortOrder": 838,
       "status": "verified"
     },
     {
@@ -33723,7 +33775,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 838,
+      "sortOrder": 839,
       "status": "verified"
     },
     {
@@ -33761,7 +33813,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 839,
+      "sortOrder": 840,
       "status": "verified"
     },
     {
@@ -33803,7 +33855,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 840,
+      "sortOrder": 841,
       "status": "verified"
     },
     {
@@ -33841,7 +33893,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 841,
+      "sortOrder": 842,
       "status": "verified"
     },
     {
@@ -33891,7 +33943,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 842,
+      "sortOrder": 843,
       "status": "verified"
     },
     {
@@ -33943,7 +33995,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 843,
+      "sortOrder": 844,
       "status": "verified"
     },
     {
@@ -33995,7 +34047,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 844,
+      "sortOrder": 845,
       "status": "verified"
     },
     {
@@ -34047,7 +34099,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 845,
+      "sortOrder": 846,
       "status": "verified"
     },
     {
@@ -34085,7 +34137,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 846,
+      "sortOrder": 847,
       "status": "verified"
     },
     {
@@ -34123,7 +34175,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 847,
+      "sortOrder": 848,
       "status": "verified"
     },
     {
@@ -34161,7 +34213,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 848,
+      "sortOrder": 849,
       "status": "verified"
     },
     {
@@ -34213,7 +34265,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 849,
+      "sortOrder": 850,
       "status": "verified"
     },
     {
@@ -34265,7 +34317,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 850,
+      "sortOrder": 851,
       "status": "verified"
     },
     {
@@ -34296,7 +34348,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 851,
+      "sortOrder": 852,
       "status": "verified"
     },
     {
@@ -34327,7 +34379,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 852,
+      "sortOrder": 853,
       "status": "verified"
     },
     {
@@ -34359,7 +34411,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 853,
+      "sortOrder": 854,
       "status": "verified"
     },
     {
@@ -34394,7 +34446,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 854,
+      "sortOrder": 855,
       "status": "verified"
     },
     {
@@ -34425,7 +34477,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 855,
+      "sortOrder": 856,
       "status": "verified"
     },
     {
@@ -34460,7 +34512,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 856,
+      "sortOrder": 857,
       "status": "verified"
     },
     {
@@ -34495,7 +34547,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 857,
+      "sortOrder": 858,
       "status": "verified"
     },
     {
@@ -34530,7 +34582,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 858,
+      "sortOrder": 859,
       "status": "verified"
     },
     {
@@ -34565,7 +34617,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 859,
+      "sortOrder": 860,
       "status": "verified"
     },
     {
@@ -34591,7 +34643,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 860,
+      "sortOrder": 861,
       "status": "verified"
     },
     {
@@ -34626,7 +34678,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 861,
+      "sortOrder": 862,
       "status": "verified"
     },
     {
@@ -34657,7 +34709,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 862,
+      "sortOrder": 863,
       "status": "verified"
     },
     {
@@ -34691,7 +34743,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 863,
+      "sortOrder": 864,
       "status": "verified"
     },
     {
@@ -34725,7 +34777,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 864,
+      "sortOrder": 865,
       "status": "verified"
     },
     {
@@ -34759,7 +34811,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 865,
+      "sortOrder": 866,
       "status": "verified"
     },
     {
@@ -34797,7 +34849,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 866,
+      "sortOrder": 867,
       "status": "verified"
     },
     {
@@ -34835,7 +34887,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 867,
+      "sortOrder": 868,
       "status": "verified"
     },
     {
@@ -34873,7 +34925,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 868,
+      "sortOrder": 869,
       "status": "verified"
     },
     {
@@ -34925,7 +34977,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 869,
+      "sortOrder": 870,
       "status": "verified"
     },
     {
@@ -34977,7 +35029,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 870,
+      "sortOrder": 871,
       "status": "verified"
     },
     {
@@ -35029,7 +35081,7 @@
         }
       ],
       "note": "",
-      "sortOrder": 871,
+      "sortOrder": 872,
       "status": "verified"
     },
     {
@@ -35064,7 +35116,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 872,
+      "sortOrder": 873,
       "status": "verified"
     },
     {
@@ -35113,7 +35165,7 @@
       ],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 873,
+      "sortOrder": 874,
       "status": "verified"
     },
     {
@@ -35142,7 +35194,7 @@
       "owners": [],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 874,
+      "sortOrder": 875,
       "status": "verified"
     },
     {
@@ -35175,7 +35227,7 @@
       "owners": [],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 875,
+      "sortOrder": 876,
       "status": "verified"
     },
     {
@@ -35208,7 +35260,7 @@
       "owners": [],
       "unlockedBy": [],
       "note": "",
-      "sortOrder": 876,
+      "sortOrder": 877,
       "status": "verified"
     }
   ]
