@@ -1,7 +1,7 @@
 {
   "note": "build.js が生成。sitemap.xml の lastmod（可視テキストが最後に変わった日・JST）と可視テキストのハッシュ。手で編集しない（build-spec 5-4）",
   "urls": {
-    "/": {"lastmod":"2026-11-30","hash":"63bbc59c06e6b2e3"},
+    "/": {"lastmod":"2026-11-30","hash":"02bcedf34638e860"},
     "/monsters.html": {"lastmod":"2026-11-30","hash":"247c9a36863ace6b"},
     "/assist.html": {"lastmod":"2026-11-30","hash":"ad049c825a627fab"},
     "/ikusei/sogo.html": {"lastmod":"2026-10-20","hash":"6a1c95bc04077e6c"},
@@ -9,7 +9,7 @@
     "/ikusei/lord-of-masters.html": {"lastmod":"2026-10-20","hash":"aad717bfeb82e3d6"},
     "/ikusei/solomon.html": {"lastmod":"2026-10-20","hash":"dd94f465119ddabb"},
     "/ikusei/hiden.html": {"lastmod":"2026-10-20","hash":"1f3b3ee36989de14"},
-    "/reroll.html": {"lastmod":"2026-11-30","hash":"a63b7125ec0ea8f9"},
+    "/reroll.html": {"lastmod":"2026-11-30","hash":"469f85ce10519f60"},
     "/tips.html": {"lastmod":"2026-10-20","hash":"33739bb8b2fc40d8"},
     "/beginner.html": {"lastmod":"2026-10-20","hash":"375a3ef671f63119"},
     "/newbie.html": {"lastmod":"2026-10-20","hash":"cea7edd31aa3684a"},
@@ -508,6 +508,8 @@
     "/cards/c0007-MR.html": {"lastmod":"2026-11-01","hash":"e3b7147a8477573a"},
     "/cards/c0008-SSR.html": {"lastmod":"2026-11-15","hash":"c07b52131a1d3d58"},
     "/cards/c0009-SSR.html": {"lastmod":"2026-11-15","hash":"a5d194945b9b4a39"},
+    "/cards/c0010-MR.html": {"lastmod":"2026-11-30","hash":"b945b581cfba688c"},
+    "/cards/c0011-SSR.html": {"lastmod":"2026-11-30","hash":"e0a5344afaf08ff8"},
     "/gacha/": {"lastmod":"2026-11-30","hash":"fe7c9eec60f24d5b"}
   }
 }
