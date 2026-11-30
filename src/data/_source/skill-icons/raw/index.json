@@ -4034,5 +4034,17 @@
     "dim": false,
     "framed": true,
     "added_at": "2026-11-30"
+  },
+  "sk-0838": {
+    "name": "ツリーダイブ",
+    "blood": "ワーム",
+    "source": "48b15bd2-image.png",
+    "cell": [
+      2,
+      1
+    ],
+    "dim": false,
+    "framed": true,
+    "added_at": "2026-11-30"
   }
 }
