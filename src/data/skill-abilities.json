@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 776
+    "abilities": 778
   },
   "abilities": [
     {
@@ -9549,6 +9549,32 @@
       "tags": [],
       "buffs": [],
       "sortOrder": 776,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0777",
+      "name": "プレゼントレイ",
+      "version": 1,
+      "baseName": "プレゼントレイ",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・[エーテル]を＜1個＞付与\n・[有利]時、[エーテル]を＜1個＞付与",
+      "tags": [],
+      "buffs": [
+        "bf-0020"
+      ],
+      "sortOrder": 777,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0778",
+      "name": "贈り物",
+      "version": 1,
+      "baseName": "贈り物",
+      "level": null,
+      "description": "対象技発動時、相手に次の効果＜20秒＞＜1回＞\n・意味不明発生率＜+25%＞\n・命中率＜-20%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 778,
       "status": "verified"
     }
   ]

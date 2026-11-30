@@ -4010,5 +4010,41 @@
     "dim": true,
     "framed": false,
     "added_at": "2026-11-30"
+  },
+  "sk-0836": {
+    "name": "プレゼントレイ",
+    "blood": "ピクシー",
+    "source": "74a697e5-image.png",
+    "cell": [
+      2,
+      1
+    ],
+    "dim": false,
+    "framed": true,
+    "added_at": "2026-11-30"
+  },
+  "sk-0837": {
+    "name": "贈り物",
+    "blood": "スエゾー",
+    "source": "29bbcd92-image.png",
+    "cell": [
+      1,
+      3
+    ],
+    "dim": false,
+    "framed": true,
+    "added_at": "2026-11-30"
+  },
+  "sk-0838": {
+    "name": "ツリーダイブ",
+    "blood": "ワーム",
+    "source": "48b15bd2-image.png",
+    "cell": [
+      2,
+      1
+    ],
+    "dim": false,
+    "framed": true,
+    "added_at": "2026-11-30"
   }
 }
