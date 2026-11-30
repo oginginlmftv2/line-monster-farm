@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 774
+    "abilities": 776
   },
   "abilities": [
     {
@@ -9525,6 +9525,30 @@
       "tags": [],
       "buffs": [],
       "sortOrder": 774,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0775",
+      "name": "Tサマーソルト",
+      "version": 1,
+      "baseName": "Tサマーソルト",
+      "level": null,
+      "description": "対象技命中後、自身が次に受ける技に次の効果＜1回＞\n・追撃回数を＜最大3回まで＞に減少する\n・被ダメブロック＜20%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 775,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0776",
+      "name": "連撃：Tサマーソルト",
+      "version": 1,
+      "baseName": "連撃：Tサマーソルト",
+      "level": null,
+      "description": "対象技命中時、ダメージ＜30%＞の追撃を＜3回＞与える",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 776,
       "status": "verified"
     }
   ]
