@@ -592,6 +592,37 @@
       "capturedAt": "2026-10-05"
     },
     {
+      "id": "0156",
+      "name": "ヴェルデロッサ",
+      "talent": {
+        "life": 10,
+        "power": -5,
+        "wisdom": 10,
+        "accuracy": 0,
+        "evasion": 5,
+        "defense": 0
+      },
+      "gutsRecovery": "A",
+      "moveSpeed": "A",
+      "growthType": "早熟",
+      "goodEvil": "ややワル",
+      "size": "小さい",
+      "terrain": {
+        "砂漠": "E",
+        "森林": "B",
+        "海岸": "D",
+        "雪山": "B",
+        "火山": "F"
+      },
+      "range": {
+        "far": "C",
+        "mid": "D",
+        "near": "B",
+        "zero": "D"
+      },
+      "capturedAt": "2026-11-30"
+    },
+    {
       "id": "0180",
       "name": "グレイスウィッチ",
       "talent": {
