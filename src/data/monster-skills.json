@@ -26425,6 +26425,10 @@
         {
           "monsterId": "0155",
           "rarity": 2
+        },
+        {
+          "monsterId": "0156",
+          "rarity": 2
         }
       ],
       "note": "",
@@ -26629,6 +26633,10 @@
         {
           "monsterId": "0151",
           "rarity": 4
+        },
+        {
+          "monsterId": "0156",
+          "rarity": 4
         }
       ],
       "note": "",
@@ -26786,6 +26794,18 @@
         },
         {
           "monsterId": "0180",
+          "rarity": 5
+        },
+        {
+          "monsterId": "0111",
+          "rarity": 5
+        },
+        {
+          "monsterId": "0117",
+          "rarity": 5
+        },
+        {
+          "monsterId": "0121",
           "rarity": 5
         }
       ],
@@ -30307,6 +30327,10 @@
         {
           "monsterId": "1509",
           "rarity": 2
+        },
+        {
+          "monsterId": "1554",
+          "rarity": 2
         }
       ],
       "note": "",
@@ -31180,6 +31204,10 @@
         {
           "monsterId": "1552",
           "rarity": 5
+        },
+        {
+          "monsterId": "1521",
+          "rarity": 5
         }
       ],
       "note": "",
@@ -31307,6 +31335,10 @@
       "unlockedBy": [
         {
           "monsterId": "1551",
+          "rarity": 5
+        },
+        {
+          "monsterId": "1554",
           "rarity": 5
         }
       ],
