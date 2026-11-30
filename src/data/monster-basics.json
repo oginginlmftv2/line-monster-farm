@@ -8675,6 +8675,37 @@
       "capturedAt": "2026-09-28"
     },
     {
+      "id": "2352",
+      "name": "ツリーダマシ",
+      "talent": {
+        "life": 0,
+        "power": 5,
+        "wisdom": 0,
+        "accuracy": 15,
+        "evasion": 5,
+        "defense": -5
+      },
+      "gutsRecovery": "B",
+      "moveSpeed": "D",
+      "growthType": "早熟",
+      "goodEvil": "ふつう",
+      "size": "小さい",
+      "terrain": {
+        "砂漠": "F",
+        "森林": "C",
+        "海岸": "C",
+        "雪山": "B",
+        "火山": "F"
+      },
+      "range": {
+        "far": "D",
+        "mid": "D",
+        "near": "D",
+        "zero": "B"
+      },
+      "capturedAt": "2026-11-30"
+    },
+    {
       "id": "2405",
       "name": "トライデント",
       "talent": {
