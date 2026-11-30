@@ -510,6 +510,16 @@
       "sourceName": "メカゴジラ",
       "rarity": "SSR",
       "cardId": "c0009-SSR"
+    },
+    {
+      "sourceName": "ベルデ",
+      "rarity": "MR",
+      "cardId": "c0010-MR"
+    },
+    {
+      "sourceName": "キヨシ",
+      "rarity": "MR",
+      "cardId": "c0011-MR"
     }
   ]
 }
