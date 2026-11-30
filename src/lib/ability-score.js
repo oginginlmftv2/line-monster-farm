@@ -75,6 +75,12 @@ function createScorer(rubric) {
         if (/個につき/.test(t)) lv *= 3;
         return { kind: 'state', lv };
       }
+      // 1発のダメージを0にする。完全回避と同じく決定打1回ぶん（攻守比を掛ける）
+      case '被ダメ無効': return { kind: 'event', lv: C.decisive * C.defense, decisive: true };
+      // 相手の被ダメ軽減率 R の v% を無効にする → 与ダメ ×(1-R(1-v))/(1-R)。R は opponentReduction（仮置き）
+      case '軽減無視': { const R = C.opponentReduction / 100, p = (v || 0) / 100; return { kind: 'state', lv: pctToLv(((1 - R * (1 - p)) / (1 - R) - 1) * 100) }; }
+      // 相手の最大ライフ X% の継続ダメージ。1試合で相手のライフ100%を削る前提で、試合の総ダメージの X% と見る（仮置き）
+      case '継続ダメージ': return { kind: 'event', lv: pctToLv((v || 0) * C.dotLifeToDamage) };
       case '相手被ダメ上昇': return { kind: 'state', lv: e.unit === 'Lv' ? v : pctToLv(v || 0) };
       case '自身ステ低下': return { kind: 'state', lv: -statsToLv(e.stats && e.stats.length ? e.stats : ['攻撃'], v || 0), penalty: true };
       case '自身被ダメ上昇': return { kind: 'state', lv: -pctToLv(v || 0) * 0.5, penalty: true };
@@ -118,7 +124,10 @@ function createScorer(rubric) {
       case 'ステ上昇': {
         // 「人気度と忠誠度の合計値X%を加算」は合計100とみなして実数X（管理者確認）
         const pt = /人気度と忠誠度/.test(t) ? v : (e.unit === 'pt' ? v : null);
-        const pct = pt != null ? (pt / B.statBase * 100) : e.unit === 'Lv' ? v * d : (v != null ? v : C.largeUp);
+        let pct = pt != null ? (pt / B.statBase * 100) : e.unit === 'Lv' ? v * d : (v != null ? v : C.largeUp);
+        // 「モン類Lv4ごとに<+60><最大+480>」はモン類Lv10と見込んで 10÷4 段ぶん。上限は <最大+N>（キヨシアディション・コスモスマキシマ）
+        const perLv = String((line.conditions.monLevelPer || [])[0] || '').match(/Lv(\d+)/);
+        if (perLv && pt != null) { const total = Math.min(pt * C.monLevelAssumed / Number(perLv[1]), line.capPt || Infinity); pct = total / B.statBase * 100; }
         const stats = e.stats && e.stats.length ? e.stats : ['攻撃'];
         return { kind: 'state', lv: statsToLv(stats, pct) };
       }
