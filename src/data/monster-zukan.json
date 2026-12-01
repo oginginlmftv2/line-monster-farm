@@ -3,10 +3,75 @@
   "note": "ゲーム内「モンスター図鑑」の文章（全文・原文のまま）と運営者の育成記録。手で編集せず src/data/_source/monster-zukan.tsv を直して scripts/import-monster-zukan-tsv.js を実行する。",
   "monsters": [
     {
+      "id": "0101",
+      "name": "ピクシー",
+      "text": "かわいい見た目に愛らしい仕草を持つモンスター\nわがままな性格だが、ときおり見せる素直さに\n心を奪われる男性ブリーダーが続出している",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 1279698
+      }
+    },
+    {
+      "id": "0102",
+      "name": "ダイナ",
+      "text": "伝説の血を引くモンスター\nプライドが高く態度もでかい\nとてもきれい好きでお風呂によく入り、\n特に熱々の温泉が好きなようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 62,
+        "totalPrize": 1945771
+      }
+    },
+    {
+      "id": "0103",
+      "name": "ユニコ",
+      "text": "頭に小さな一本ヅノを生やしたモンスター\n人に似た姿だが、両脚はケモノのような\n体毛でおおわれている\n正義感が強く、非常に真面目な性格である",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 1554685
+      }
+    },
+    {
+      "id": "0109",
+      "name": "ミント",
+      "text": "犬のように忠誠心が高いモンスター\nブリーダーにもよくなつくため愛好家は多い\nふさふさのしっぽがとても魅力的だが、さわると嫌がられる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 15,
+        "totalPrize": 1975792
+      }
+    },
+    {
+      "id": "0111",
+      "name": "エンジェル",
+      "text": "もっとも慈悲深く優しいモンスター\n争いがあると、おごそかに場を収めようとするが、\n説得したり叱ったりは苦手なようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 37,
+        "totalPrize": 5546343
+      }
+    },
+    {
       "id": "0115",
       "name": "スエコ",
       "text": "マコツ博士によって発見され\n名付けられたが名前の由来は不明\n頭の上には、スエコの超能力によって\nプリズムが浮かんでいる",
-      "capturedAt": "2026-11-15",
+      "capturedAt": "2026-12-01",
       "provider": "運営者",
       "record": {
         "bondLevel": 50,
@@ -16,16 +81,4527 @@
       }
     },
     {
+      "id": "0117",
+      "name": "リリム",
+      "text": "男性ブリーダーに夢の中でイタズラする\nという伝承もある小悪魔モンスター\nいつもはおとなしいが怒ると怖いらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 39,
+        "totalPrize": 4097184
+      }
+    },
+    {
+      "id": "0120",
+      "name": "マーキュリー",
+      "text": "ウンディーネの血を引くモンスターは心優しいことが\n多いのだが、マーキュリーは結構おてんば\n透き通るような羽と尻尾がチャームポイント",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 410312
+      }
+    },
+    {
+      "id": "0121",
+      "name": "リーフ",
+      "text": "人の形にとても近いモンスター\nなんと光合成だけでほとんどの栄養をまかなえるという\nだが食べることも大好きなのだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 645300
+      }
+    },
+    {
+      "id": "0123",
+      "name": "ナハトファルター",
+      "text": "美しい羽根を持つ夜行性のモンスター\n遠い国の言葉で「ナハトファルター」とは\n「夜のチョウ」を意味する言葉らしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 29,
+        "totalPrize": 2520729
+      }
+    },
+    {
+      "id": "0124",
+      "name": "ラベンダーキール",
+      "text": "全身から女性らしさを放つモンスター\n男性から生命力を奪うといわれているにもかかわらず、\n育てたがるブリーダーが多くて困る",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 7,
+        "totalPrize": 843717
+      }
+    },
+    {
+      "id": "0126",
+      "name": "カチョウフウゲツ",
+      "text": "おしとやかな雰囲気を持つモンスター\nだが、そんな自分に男性が魅了されるのを見て\n楽しんでいる。実はやんちゃな性格",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 19,
+        "totalPrize": 2606705
+      }
+    },
+    {
+      "id": "0150",
+      "name": "ミリム・リゾート",
+      "text": "おてんばなミリムが、夏の装いとなって発見された\n普段以上のはしゃぎっぷりで\nバトルも遊びも全力で楽しんでいる様子",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 13,
+        "totalPrize": 1329090
+      }
+    },
+    {
+      "id": "0151",
+      "name": "シラヌイ",
+      "text": "東の国で独自の進化を遂げた、ピクシー種\n魔法も武術も一流の、実力派モンスターだが\n道具を使う必要が薄かったせいか、かなり不器用",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 11,
+        "totalPrize": 1745590
+      }
+    },
+    {
+      "id": "0152",
+      "name": "ミリム",
+      "text": "好奇心が強くおてんばな性格\n一説には、別世界の魔王の力が宿っているとされており\nかわいい外見に油断すると、痛い目を見るだろう",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 372132
+      }
+    },
+    {
+      "id": "0153",
+      "name": "ピクシーオリジン",
+      "text": "ピクシーではあるはずだが、やや姿が異なる\nなぜだか、このモンスターに対して\n無性になつかしさを覚えるブリーダーが多いらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 23,
+        "totalPrize": 2168768
+      }
+    },
+    {
+      "id": "0154",
+      "name": "ウィッチ",
+      "text": "にぎやかな夜を彩るため、特別な衣装をまとっている。\n誰彼構わず誘わくしては、お菓子をねだるようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 49,
+        "totalPrize": 3528796
+      }
+    },
+    {
       "id": "0155",
       "name": "ミーア",
       "text": "明るくさわやかな性格で、アイドル性が高く\n多くのブリーダーが憧れるモンスター\n着ている服は自らデザインしたとか",
-      "capturedAt": "2026-11-15",
+      "capturedAt": "2026-12-01",
       "provider": "運営者",
       "record": {
         "bondLevel": 50,
         "bondMax": true,
         "raiseCount": 19,
         "totalPrize": 556278
+      }
+    },
+    {
+      "id": "0180",
+      "name": "グレイスウィッチ",
+      "text": "ウィッチの中でも特に優秀な個体は\nグレイスウィッチと呼ばれている\n高貴な雰囲気に、格下の敵は圧倒されてしまうらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 356,
+        "totalPrize": 24906353
+      }
+    },
+    {
+      "id": "0190",
+      "name": "ティターニア",
+      "text": "王者の才覚を宿したピクシー種\n自分の分身を生み出して敵を攻撃する『王魔彗覇』は\nナルシストなティターニアが編み出した、お気に入りの技",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 114,
+        "totalPrize": 10424129
+      }
+    },
+    {
+      "id": "0201",
+      "name": "アテナ",
+      "text": "かしこさと力強さを兼ね備えたモンスター\n自身の見た目にこだわりがあるようだが、\nその美しさについては賛否両論なんだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 684535
+      }
+    },
+    {
+      "id": "0202",
+      "name": "ドラゴン",
+      "text": "非常に有名な伝説のモンスター\nプライドが高く凶暴なため、\nベテランのブリーダーでも\n育成には手を焼かされるらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 429328
+      }
+    },
+    {
+      "id": "0204",
+      "name": "テクノドラゴン",
+      "text": "すでに失われた古代の技術によって作られたモンスター\nその技巧を再現しようと日々科学者たちが\n躍起になっているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 1487406
+      }
+    },
+    {
+      "id": "0205",
+      "name": "ジハード",
+      "text": "岩のように厚いウロコにおおわれたモンスター\n元々強力なドラゴン種の中でも、\n抜きんでた破壊力を持つとされている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 24,
+        "totalPrize": 1280548
+      }
+    },
+    {
+      "id": "0208",
+      "name": "クラスター",
+      "text": "切れ味の鋭いハサミ状の手を持っている\n争いは好まないが、もっとも強いのは自分だと\n考えており自信家な一面があるようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 750547
+      }
+    },
+    {
+      "id": "0209",
+      "name": "クレバス",
+      "text": "ともすれば威圧感のある見た目だが、\nブリーダーに対して忠実なモンスター\n巨体に似合わぬ素早さを備えている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 67,
+        "totalPrize": 1438940
+      }
+    },
+    {
+      "id": "0217",
+      "name": "ディアボロス",
+      "text": "ジョーカーによってあの世からよみがえった\n骨だけで構成されたおぞましい姿をしており、\n見た者は大人でも泣き出してしまうという",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 11,
+        "totalPrize": 693654
+      }
+    },
+    {
+      "id": "0222",
+      "name": "ラグナロックス",
+      "text": "かつて世界を滅ぼしかけたとされる、\n最強最悪のドラゴンを再現したモンスター\n見る者を震えあがらせる風格をまとっている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 1055171
+      }
+    },
+    {
+      "id": "0227",
+      "name": "ギドラス",
+      "text": "メタルナーの力を引き継いでいる、ドラゴン種\n「水をエネルギーに変えられる」というスゴイ生態は\n現在でも多くの科学者の研究テーマになっている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 443839
+      }
+    },
+    {
+      "id": "0250",
+      "name": "ボルシャック",
+      "text": "勝舞の切り札、赤オーラの勇ましいドラゴン種\nその怒りに触れた都市は、消滅したと言われている\n必殺技は、全てを焼き尽くす『B・ファイアー』",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 25,
+        "totalPrize": 2328170
+      }
+    },
+    {
+      "id": "0251",
+      "name": "ムー",
+      "text": "人間よりも高い知能を持つとされているが\n実態はナゾに包まれている\n一説には邪悪な存在ともいわれているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 1325940
+      }
+    },
+    {
+      "id": "0252",
+      "name": "ヴェルドラ",
+      "text": "「暴風竜」の名で知られる竜種に似た姿をしている\n見た目に反し意外とお調子者で親しみやすい性格\nメタルナーの「ある技」に強く共感しているようだが…",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 1,
+        "totalPrize": 154425
+      }
+    },
+    {
+      "id": "0253",
+      "name": "紅蓮弐式",
+      "text": "輻射波動と呼ばれる武器によく似た右腕を持つモンスター\n威圧感のある見た目に違わず、\n戦場ではとても頼りがいがあるのだという",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 249543
+      }
+    },
+    {
+      "id": "0254",
+      "name": "紅蓮可翔式",
+      "text": "砲撃攻撃ができる右腕を持つモンスター\n見た目通り体が大きく重量はあるが素早く動くことが\n可能であり、高い戦闘能力を誇っている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 38,
+        "totalPrize": 3961827
+      }
+    },
+    {
+      "id": "0302",
+      "name": "サバット",
+      "text": "正義感の強いところは変わっていないが、\nドラゴンの血を引くからかプライドが高い\n人間から指図されることを嫌っている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 440342
+      }
+    },
+    {
+      "id": "0303",
+      "name": "ケンタウロス",
+      "text": "知的で誇り高い、正義感にあふれたモンスター\n戦闘では手にしたヤリを自在にあやつって\n相手をあしらうなど非常に芸達者なようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 867658
+      }
+    },
+    {
+      "id": "0304",
+      "name": "デュランダル",
+      "text": "現代技術のすべてを生かして作られたモンスター\nかつて不滅とうたわれた、伝説のモンスターを\n再現したとされている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 22,
+        "totalPrize": 2361061
+      }
+    },
+    {
+      "id": "0305",
+      "name": "イースター",
+      "text": "全身をゴツゴツした硬い皮フがおおっていて\nはた目には石像のように見えるモンスター\nまじめな性格だが、無類の酒好きだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 19,
+        "bondMax": false,
+        "raiseCount": 6,
+        "totalPrize": 359398
+      }
+    },
+    {
+      "id": "0308",
+      "name": "アンタレス",
+      "text": "活動範囲を広げるために合体したモンスター\n水陸両用といえば聞こえはいいが、\n実際はどっちつかずといわれているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 30,
+        "totalPrize": 1014822
+      }
+    },
+    {
+      "id": "0309",
+      "name": "シリウス",
+      "text": "群れるのを嫌っており、周りに対して\nそっけない態度をとることが多い\nしかし、仲間と認めた相手には\n優しい一面を見せるようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 571456
+      }
+    },
+    {
+      "id": "0317",
+      "name": "デルピエロ",
+      "text": "ジョーカーによって作られたモンスター\nケンタウロスの正義感が残っているのか、\n自身を生み出した主人を憎んでいる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 1392187
+      }
+    },
+    {
+      "id": "0350",
+      "name": "ヤブサメ",
+      "text": "礼儀正しい、ケンタウロス種のモンスター\nヤブサメの繰り出す『破魔矢』を受けたモンスターは\n不思議と厳かな気持ちになってしまうとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 1248309
+      }
+    },
+    {
+      "id": "0351",
+      "name": "オーディーン",
+      "text": "『ヤリの神』として各地であがめられており\nまるで手足のようにヤリを操る\nその姿は多くのケンタウロス種のあこがれであるようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 426972
+      }
+    },
+    {
+      "id": "0352",
+      "name": "スナイプ",
+      "text": "正義感の強いケンタウロスの中では\n異質な雰囲気をまとう荒くれ者\n悪さを働くのには何か事情があるのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 42,
+        "totalPrize": 647818
+      }
+    },
+    {
+      "id": "0353",
+      "name": "ゴッドエンペラー",
+      "text": "とある博士が造り上げた、究極のメダロット\n規格外の破壊能力を持ち\n圧倒的な力の奔流で、敵対者を制圧する",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 57,
+        "totalPrize": 2092602
+      }
+    },
+    {
+      "id": "0402",
+      "name": "ガーラント",
+      "text": "ヘンガーの究極系といわれるドラゴンモデル\n外装にドラゴンのウロコを使用しており\n防御性能に優れる。IMa地方でのみ出土する",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 856890
+      }
+    },
+    {
+      "id": "0404",
+      "name": "ヘンガー",
+      "text": "古代から研究されてきたカラクリモンスターの完成形\nモンスターの魂が宿っているが、\n過去の記憶はほとんどないらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 15,
+        "totalPrize": 1096869
+      }
+    },
+    {
+      "id": "0405",
+      "name": "ガイアー",
+      "text": "外装は石が集まったような見た目だが、\n実際は塗装処理である\nゴーレム種の魂が宿っており、\n繰り出すパンチは強烈",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 3,
+        "totalPrize": 340079
+      }
+    },
+    {
+      "id": "0406",
+      "name": "オメガレックス",
+      "text": "合体の派生はディノ種だが、\nロードランナーという別大陸の種族でも誕生することから\n両種が近い存在だと証明したモンスター",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 32,
+        "totalPrize": 2696122
+      }
+    },
+    {
+      "id": "0409",
+      "name": "ライカンスロイド",
+      "text": "ライガー種を研究して生み出された特注モデル\n一説では、同じライガー種を研究した結果\n空中戦用になった別種も存在するらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 28,
+        "totalPrize": 1837886
+      }
+    },
+    {
+      "id": "0417",
+      "name": "エンドブリンガー",
+      "text": "ジョーカーが魂を吹き込み誕生したカラクリモンスター\n足の先にも刃があり、自らも傷つけないよう\n細心の注意を払っているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 40,
+        "totalPrize": 858814
+      }
+    },
+    {
+      "id": "0422",
+      "name": "ダークヘンガー",
+      "text": "黒く光るヘンガー。黒は古代では悪を示す色だが、\n近年はそこがカッコいいと若者ブリーダーに人気\n年配者には分からない価値観だ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 1428670
+      }
+    },
+    {
+      "id": "0430",
+      "name": "ラクシャーガ",
+      "text": "暴れん坊のキジン種の魂を宿した、ヘンガー種\nバトルは大好きだが、正義の心はしっかり残っているので\n比較的育てやすいモンスターだと言われている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 414523
+      }
+    },
+    {
+      "id": "0450",
+      "name": "アルカディアス",
+      "text": "白凰の切り札で、変形をしない特殊なヘンガー\n全てを封じる力を持っていると言われている\n必殺技は、純白の光で敵を滅ぼす『A・スパーク』",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 37,
+        "totalPrize": 2282711
+      }
+    },
+    {
+      "id": "0451",
+      "name": "ランスロット・A",
+      "text": "特殊な技術により生み出されたモンスター\n両手剣で戦う姿は勇ましく、子どもたちにも大人気なのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 191,
+        "totalPrize": 20257212
+      }
+    },
+    {
+      "id": "0452",
+      "name": "ランスロット",
+      "text": "騎士のような凛々しさを感じさせるモンスター\n戦場では、堂々とした立ち姿に恥じぬ\n戦いぶりを見せてくれるだろう",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 30,
+        "totalPrize": 2924661
+      }
+    },
+    {
+      "id": "0502",
+      "name": "タイラント",
+      "text": "一撃必殺を得意とするモンスター\n容赦のない戦いぶりとプライドの高さから\n「暴君」の意味を持つ名を付けられたとされる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 13,
+        "totalPrize": 957715
+      }
+    },
+    {
+      "id": "0505",
+      "name": "ゴーレム",
+      "text": "一撃の破壊力であれば右に出る者はいない\n優しい性格のため、むやみに力を振るうことはないが\n悪には容しゃがないようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 930
+      }
+    },
+    {
+      "id": "0508",
+      "name": "ダゴン",
+      "text": "アローヘッドの血を引くことで、\n強固な殻を得て水中でも活動できるようになった\nその代わりに陸上で素早く動くことはできない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "0511",
+      "name": "アメンホテプ",
+      "text": "美しい見た目をしており\n貴族に飼われることの多いモンスター\n意外にも手先が器用で、細かい作業もお手の物",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 69,
+        "totalPrize": 1705829
+      }
+    },
+    {
+      "id": "0517",
+      "name": "アンゴルモア",
+      "text": "ゴーレムの体をジョーカーの魂が乗っ取っている\n不気味な仮面をつけていて、\nその内面をうかがい知ることはできない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 15,
+        "totalPrize": 1548749
+      }
+    },
+    {
+      "id": "0521",
+      "name": "エコロガーデアン",
+      "text": "大地の守り神として各地でまつられている\nとにかく自然を愛しており、\n環境を破壊する者には裁きのてっついを下すようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 705353
+      }
+    },
+    {
+      "id": "0524",
+      "name": "マーブルガイ",
+      "text": "温和なゴーレムの中では珍しく凶暴な性格\n戦いとなると加減ができなくなるのか、\n相手が再起不能になるまで痛めつけることもある",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 7,
+        "totalPrize": 511050
+      }
+    },
+    {
+      "id": "0525",
+      "name": "フロッグロック",
+      "text": "礼儀を重んじる、まじめなモンスター\n堂々とした立ち振る舞いで、\n歴戦の闘士のようなかんろくを感じさせる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 27,
+        "totalPrize": 451656
+      }
+    },
+    {
+      "id": "0550",
+      "name": "シュタイン",
+      "text": "天才科学者によって強化されたと言われる、ゴーレム種\nゴツくて怖い見た目をしているが\nとても高い知性を持っているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 11,
+        "totalPrize": 1212737
+      }
+    },
+    {
+      "id": "0551",
+      "name": "巨人(エレン)",
+      "text": "巨人化したエレンとそっくりな姿をしている\n向こう見ずな一面があり、ブリーダーによっては\nまったくウマが合わないこともあるのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 38,
+        "totalPrize": 2521501
+      }
+    },
+    {
+      "id": "0553",
+      "name": "ニューボトル",
+      "text": "どことなく大人の雰囲気を感じさせるモンスター\n個性的な見た目をしており、\n古代では酒場の宣伝に用いられたといわれている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 21,
+        "totalPrize": 2881845
+      }
+    },
+    {
+      "id": "0554",
+      "name": "シュシュポッポ",
+      "text": "ボディが蒸気エネルギーで動くゴーレム種\n機関車にも変形でき、正義感が強くて\n子どもからの人気が非常に高い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 29,
+        "totalPrize": 1460000
+      }
+    },
+    {
+      "id": "0602",
+      "name": "ベビードラゴン",
+      "text": "ドラゴンと同じく炎をはけるようになった\n翼が生えているが、小さすぎるせいで\n飛ぶことはできないようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 13,
+        "totalPrize": 1447347
+      }
+    },
+    {
+      "id": "0604",
+      "name": "ディノテクノ",
+      "text": "機械の体を持ったディノ種\n動き回るのが大好きなのだが、まれに熱中し過ぎて\n体の部品が飛び出てしまうことがあるのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 43,
+        "totalPrize": 789676
+      }
+    },
+    {
+      "id": "0606",
+      "name": "ディノ",
+      "text": "現代によみがえった太古のモンスター\n鋭いツメや牙を使って戦うのが得意\n知能も高く育てやすいとされている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 7,
+        "totalPrize": 740622
+      }
+    },
+    {
+      "id": "0608",
+      "name": "クラブディノ",
+      "text": "すべすべした甲らをまとったおかげで\n水中を自在に泳ぐことができるようになった\n手がハサミ状になっているので握手は厳禁",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 38,
+        "totalPrize": 823648
+      }
+    },
+    {
+      "id": "0617",
+      "name": "メテオライト",
+      "text": "ジョーカーの血を引くことで凶暴さが増したモンスター\n不気味な仮面をつけているため表情が読めず、\nコミュニケーションを取るのは至難のわざだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 651696
+      }
+    },
+    {
+      "id": "0621",
+      "name": "アロハノサウルス",
+      "text": "全身に花の模様がある、おしゃれ好きなモンスター\nその華やかな見た目から女性人気が高い\n南国を思い出す雨が大好き",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 44,
+        "bondMax": false,
+        "raiseCount": 15,
+        "totalPrize": 363444
+      }
+    },
+    {
+      "id": "0622",
+      "name": "ブラックディノ",
+      "text": "黒くて恐ろしい外見だったために、\n人々から悪い心を持つとされて避けられてきた\nその影響で人間不信になってしまったようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 8,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 153242
+      }
+    },
+    {
+      "id": "0623",
+      "name": "カッチュウサウル",
+      "text": "ヨロイのように固い皮フを持つことから\n名前が付けられたとされている\nお腹だけはやわらかく、人に見せるのを嫌うようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 11,
+        "bondMax": false,
+        "raiseCount": 4,
+        "totalPrize": 207220
+      }
+    },
+    {
+      "id": "0624",
+      "name": "ティラノパープル",
+      "text": "ディノとナーガの凶暴さを合わせ持つモンスター\n力が強く頼もしいが、わがままな性格で\n人を困らせることも多いようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 46,
+        "totalPrize": 1289524
+      }
+    },
+    {
+      "id": "0650",
+      "name": "ルドルファス",
+      "text": "寒い地方で、独特な進化を遂げたディノ種\n体毛はフサフサで、雪の中の食べ物を\n掘り出すために、大きなツノを獲得した",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 29,
+        "totalPrize": 2094846
+      }
+    },
+    {
+      "id": "0651",
+      "name": "マミーレックス",
+      "text": "ブリーダーの手によって\n大切に葬られたディノが、復活した姿\n生前、可愛がられていたからなのか、かなり人懐っこい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 705315
+      }
+    },
+    {
+      "id": "0701",
+      "name": "レジーナ",
+      "text": "比較的スリムな形をした女性用のヨロイ\n古代の戦いに女性が参加していたことを\n証明する歴史的な資料とされている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 448701
+      }
+    },
+    {
+      "id": "0702",
+      "name": "ベスビオス",
+      "text": "有名な騎士がまとっていたとされるヨロイ\nドラゴンをあしらったカブトがついており、\n見た者が萎縮するほどの威圧感なのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 82,
+        "totalPrize": 3533487
+      }
+    },
+    {
+      "id": "0707",
+      "name": "デュラハン",
+      "text": "古代の騎士たちが\n装備していたとされるヨロイがモンスター化したもの\nプライドが高く、戦い好きだといわれている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 16,
+        "totalPrize": 934058
+      }
+    },
+    {
+      "id": "0709",
+      "name": "グレイシア",
+      "text": "ライガーを模したカブトのついているヨロイ\n軽量化されており強度は低いが、\nその勇姿は相手を震え上がらせる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 45,
+        "totalPrize": 2025001
+      }
+    },
+    {
+      "id": "0750",
+      "name": "タクティクス",
+      "text": "ケンタウロスのような頭部が特徴的な、デュラハン種\n意外と頭脳派で、とあるボードゲームが\nとんでもなく得意らしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 53,
+        "totalPrize": 2367611
+      }
+    },
+    {
+      "id": "0751",
+      "name": "麻倉葉",
+      "text": "いつも気ままに草原などで、ぽつんと自然に身を任せている\nのんびりした印象を受けるが、戦いの場では勘が鋭く機敏\n頭部にあるアクセサリーは音を奏でる耳当てらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 24,
+        "totalPrize": 1253726
+      }
+    },
+    {
+      "id": "0752",
+      "name": "麻倉葉(武装)",
+      "text": "黒い特殊な服をまとい、人を避けるように毎日を過ごす\n温厚であるが、友好的な存在を傷つけるものを許さない\n時折、近くに人魂のようなものが見えるとか…？",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 45,
+        "totalPrize": 1991543
+      }
+    },
+    {
+      "id": "0753",
+      "name": "ショーグン",
+      "text": "東方の国から発見される、\n頑丈さと見た目の美しさを兼ね備えたヨロイ\n装飾品としてもその筋のマニアから人気があるのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 66,
+        "totalPrize": 5086278
+      }
+    },
+    {
+      "id": "0754",
+      "name": "コクシムソウ",
+      "text": "\"ほかに並ぶ者はいない\"という意味の\n名前を持ったヨロイ\n完全な姿を保ったモノは希少なのだそうだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 1005804
+      }
+    },
+    {
+      "id": "0804",
+      "name": "レマクラスト",
+      "text": "とある技術者によって作られた、\nヘンガーの原型ともいえるカラクリ人形\n能力が高く、育てやすいといわれている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 14,
+        "totalPrize": 561948
+      }
+    },
+    {
+      "id": "0805",
+      "name": "プライヤロックス",
+      "text": "岩のように硬質化した皮フが全身をおおっている\n夜行性で、昼間は熱さをしのぐために\n地面の中にもぐっているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 1,
+        "totalPrize": 128115
+      }
+    },
+    {
+      "id": "0808",
+      "name": "アローヘッド",
+      "text": "赤くて硬い甲らを持つモンスター\n水中での動きなら誰にも負けないが、\n水中大会はなく活躍の機会に恵まれていないようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 8,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 321486
+      }
+    },
+    {
+      "id": "0815",
+      "name": "マスタードアロー",
+      "text": "遠くからでも目を引く全身黄色のモンスター\nあまりに大きな瞳のため、\n水中から上がると涙がこぼれるが\n別に悲しいわけではない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 11,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 306131
+      }
+    },
+    {
+      "id": "0817",
+      "name": "セルケト",
+      "text": "プライドが高く孤高の存在と知られている\nその性格があらわれているのか、\n全身から無数のトゲが生えており誰も近寄らせない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 1635450
+      }
+    },
+    {
+      "id": "0820",
+      "name": "アクアマリン",
+      "text": "透き通った体を持つモンスター\n頭部のカラだけは質感が異なり、宝石のように輝いている\n観賞用に飼う人も多いようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 14,
+        "totalPrize": 1868472
+      }
+    },
+    {
+      "id": "0850",
+      "name": "ヒュプノス",
+      "text": "緑色の目が光るとき、見ている者は\n眠気に誘われてしまうと言われており、船乗りたちは\n海でヒュプノスに出くわすことを恐れている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 877428
+      }
+    },
+    {
+      "id": "0851",
+      "name": "スピナー",
+      "text": "陸での暮らしに嫌気がさして逃げ出したモンスター\n逃亡前にどのような生活をしていたのかは\nナゾに包まれている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 61,
+        "totalPrize": 304526
+      }
+    },
+    {
+      "id": "0852",
+      "name": "スモーピオン",
+      "text": "カラの一部がマゲのようにも見える\n向上心が高く熱心なモンスターで、\nウワサではよくはり手の練習をしているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 63,
+        "totalPrize": 1449173
+      }
+    },
+    {
+      "id": "0906",
+      "name": "デトナレックス",
+      "text": "バランスのいい強さを持つモンスター\nしかし全身緑色の四足歩行という存在感が異質なためか、\n人気はあまりないらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 7,
+        "totalPrize": 584526
+      }
+    },
+    {
+      "id": "0909",
+      "name": "ライガー",
+      "text": "主人に対する忠誠心が高く、よくなつく\n古くから人間のよきパートナーで、\nブリーダーでなくても飼うことができるモンスターだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "0910",
+      "name": "ハムライガー",
+      "text": "愛らしい顔つきで、小さな子供にも人気\n見た目とうらはらに意外と体格がよく、\nじゃれて追い回されるとちょっと怖い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "0911",
+      "name": "バロン",
+      "text": "金色の立派なたてがみを持つモンスター\n自身もたてがみの美しさには、絶対的な誇りを持っている\n成分は黄金とそっくりだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 34,
+        "totalPrize": 1220176
+      }
+    },
+    {
+      "id": "0919",
+      "name": "アクアストライク",
+      "text": "清涼感あふれるボディは、見た目に涼しげで\n走り抜けたあとは冷風が吹く\n寒い日はあまり走り回らないでほしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 19,
+        "totalPrize": 2482113
+      }
+    },
+    {
+      "id": "0921",
+      "name": "エコノキックス",
+      "text": "南方で人気のあるモンスター\n南方のモンスターは見た目が派手なことが多い\nエコノキックスはこれでも地味なほうだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "0923",
+      "name": "ヤクトハウンド",
+      "text": "４つの目が怖くて子供が泣いてしまうため、\nライガー種の中では珍しく人気がない\n子供好きのヤクトハウンドには皮肉な話である",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 39,
+        "totalPrize": 2499720
+      }
+    },
+    {
+      "id": "0924",
+      "name": "ケルベロス",
+      "text": "凶暴で冷酷な上にプライドが高いため、\n扱いが非常に難しい。優秀なブリーダーしか\n育成することを許されていない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 18,
+        "totalPrize": 2465402
+      }
+    },
+    {
+      "id": "0928",
+      "name": "スコール",
+      "text": "「スコールが歩いた場所には、植物が生い茂る」\nという昔話が、各地に存在している\nバトルでは、強力な技で大地の力を呼び起こす",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 84,
+        "totalPrize": 1555344
+      }
+    },
+    {
+      "id": "0930",
+      "name": "ヤシャガミ",
+      "text": "燃えるような荒々しい姿のライガー種\nするどい瞳には、どんな相手にも立ち向かおうとする\n強い闘志が秘められているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 49,
+        "totalPrize": 1908983
+      }
+    },
+    {
+      "id": "0950",
+      "name": "ボルメテウス",
+      "text": "召喚時の衝撃か、ライガー種としてMF世界に転移してきた\n全ての守りを焼き尽くすと言われている\n必殺技は、５つの砲門から白き炎を打ち出す『Ｂ・Ｗ・Ｆ』",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 56,
+        "totalPrize": 8349349
+      }
+    },
+    {
+      "id": "0951",
+      "name": "メカお父さん",
+      "text": "ヘンガーと同じく、古代の遺跡から出土する\nモンスターだとウワサされている\nライガーと同じような技を使うが、どこか違うようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 150,
+        "totalPrize": 19827475
+      }
+    },
+    {
+      "id": "0990",
+      "name": "ヴァナルガンド",
+      "text": "『ロード』と呼ばれる、王者の才覚を宿したライガー種\n非常に誇り高く、高い実力を持つブリーダーでなければ\n主人と認めないと言われている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 120,
+        "totalPrize": 9668221
+      }
+    },
+    {
+      "id": "1001",
+      "name": "ヴァージアハピ",
+      "text": "髪の毛の手入れを欠かさない、ハム種のモンスター\nおしゃれだが、恥ずかしがり屋で\nお腹がたるんでくると、ちょっと気にしてしまう",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 38,
+        "bondMax": false,
+        "raiseCount": 10,
+        "totalPrize": 317054
+      }
+    },
+    {
+      "id": "1006",
+      "name": "ウロコウサギ",
+      "text": "ウロコの恩恵も得られず防御面は弱点だったりする\nディノ系から得たのはジャンプの高さで、\nバトルではあまり役に立たない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 59534
+      }
+    },
+    {
+      "id": "1010",
+      "name": "ハム",
+      "text": "ハム種は祖先によって格闘のスタイルが変わる\nIMa地域のハムは気を操り、やわらかい動作で\n相手の急所を突くスタイルのようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 1821780
+      }
+    },
+    {
+      "id": "1011",
+      "name": "ハムオウジ",
+      "text": "プライドは高いが素直な性格。恥ずかしがり屋な一面も\n神の血が混ざっており、ほかのハム系モンスターに\n一目おかれている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 28,
+        "totalPrize": 2072492
+      }
+    },
+    {
+      "id": "1015",
+      "name": "クロスフォーアイ",
+      "text": "目が４つあるので、バツグンの動体視力で\n獲物の動きを捉えるが、\n素早い動きに反応するのは苦手なようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 11,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 215129
+      }
+    },
+    {
+      "id": "1019",
+      "name": "ブルーフレア",
+      "text": "涼し気なボディは、\nハム系のかわいさと相まって夏はみんなに大人気\nでも冬は誰も近寄ってこないのが寂しいようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 7,
+        "totalPrize": 476122
+      }
+    },
+    {
+      "id": "1021",
+      "name": "ハムリーフ",
+      "text": "素直でおだやかな性格。正義感も強く、\n正義の血がさわぐと背中のハッパ模様が白く浮き上がる\nしかし特別な効果は何もない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 26,
+        "bondMax": false,
+        "raiseCount": 10,
+        "totalPrize": 906065
+      }
+    },
+    {
+      "id": "1022",
+      "name": "ダークハム",
+      "text": "悪そうな外見だが\n人の役に立ちたいとは思っている\n強さだけを求めすぎたあまり、悪の道に進んでしまったのだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 459147
+      }
+    },
+    {
+      "id": "1023",
+      "name": "トルクレンチ",
+      "text": "強さ的には際立った特徴はないが、\n眉毛で存在感をカバーしている\nその眉毛に恥じないようにりりしい行動を心がけている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 29,
+        "totalPrize": 4054924
+      }
+    },
+    {
+      "id": "1050",
+      "name": "マミー",
+      "text": "ケガしたハムに包帯を巻いたら、なんとマミーに大変身\nお気に入りの前髪メッシュを毎日チェックしているうちに\n嫌がっていた包帯姿も、まんざらではなくなってきたらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 650408
+      }
+    },
+    {
+      "id": "1051",
+      "name": "サンタ",
+      "text": "子どもたちに贈り物をするモンスター\n大きな耳でみんなの欲しいプレゼントを聞き分ける\n手に持っている大きな布袋は少し臭うらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 46,
+        "totalPrize": 1586810
+      }
+    },
+    {
+      "id": "1101",
+      "name": "ピクセル",
+      "text": "ピクシー系の守護神として、日々周囲を見守っている\n非常にかしこく、困ったときの知恵袋として\n頼りにされているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 2494638
+      }
+    },
+    {
+      "id": "1104",
+      "name": "エクスマキナ",
+      "text": "ガリの神性と、ヘンガーの真面目さを併せ持った\n物静かなモンスター\nときに厳しく、ときに優しく人間を導くと言われる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 38,
+        "totalPrize": 2886470
+      }
+    },
+    {
+      "id": "1106",
+      "name": "レクサス",
+      "text": "ディノ系とロードランナー系の守護神\n暴れん坊で知られる彼らをまとめるために、\n陰で苦労しているとのウワサもあるようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 14,
+        "bondMax": false,
+        "raiseCount": 6,
+        "totalPrize": 217976
+      }
+    },
+    {
+      "id": "1110",
+      "name": "ガリオン",
+      "text": "仮面から無数の毛が生えており、\n人によっては不気味に感じるらしい\nハム系の守護神として、日々指導をつけているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "1111",
+      "name": "ガリ",
+      "text": "ガリ種の中で一番神に近いとされている\nその割には結構おちゃめな行動も多く、\n親しみやすい性格をしているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "1115",
+      "name": "ヒトツメオウジ",
+      "text": "スエゾー系の守護神で、一つ目の仮面をつけている\nこの一つ目はあくまで模様のため、\nどんなに目を回そうとしてもムダである",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 46,
+        "totalPrize": 444718
+      }
+    },
+    {
+      "id": "1119",
+      "name": "アクアリウス",
+      "text": "ゲル系の守護神\n身に着けているマントは火や水にも強い特別製で、\nなぜか真ん中だけが半透明になっている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 13,
+        "totalPrize": 343918
+      }
+    },
+    {
+      "id": "1121",
+      "name": "カラフルマスク",
+      "text": "名前にも付けられているほど、色鮮やかな見た目をしている\nプラント系の守護神であり、平和を好むモンスターのようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 605567
+      }
+    },
+    {
+      "id": "1124",
+      "name": "シオンカメン",
+      "text": "ナーガ系の守護神。好戦的な性格だが、\n長い年月の中で落ち着きを身に付けており、\n自分より小さな者たちには優しいようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 1017679
+      }
+    },
+    {
+      "id": "1150",
+      "name": "オシリス",
+      "text": "ガリ種の中でも、特に物静かな雰囲気を感じさせる\n砂漠地方では、死と再生を司る神様として\n人々からとても尊敬されていたらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 841119
+      }
+    },
+    {
+      "id": "1151",
+      "name": "ハオ",
+      "text": "優しく笑うような表情とは裏腹に、性格はとても残忍\n時折、相手の心を見透かすかのような態度をとる\n冗談でも見下したり、軽んじてはならない…",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 36,
+        "totalPrize": 1326592
+      }
+    },
+    {
+      "id": "1152",
+      "name": "ハレハレ",
+      "text": "心を照らしてくれるような明るい表情のモンスター\n慈愛の心を持っており、\nモンスターたちの悩みを解決して回っているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 3,
+        "totalPrize": 290879
+      }
+    },
+    {
+      "id": "1201",
+      "name": "ピンクグジラ",
+      "text": "美しさに自信を持っているが、\nどうもカンチガイしているような行動も\nときおり見られる。女性ブリーダーには人気が高い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 35,
+        "totalPrize": 2105992
+      }
+    },
+    {
+      "id": "1202",
+      "name": "コイノボリ",
+      "text": "全身の模様は誰もが魅了されるほど美しい\nとある地方では年に一度このモンスターが\n活躍する行事があり、子供に人気なようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 23,
+        "totalPrize": 669191
+      }
+    },
+    {
+      "id": "1208",
+      "name": "レッドアーマー",
+      "text": "甲らのせいで関節が動かしにくい\nどか食いすると甲らが体をしめ付けてきついので、\n少しずつ、つねに何かを食べている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 1193693
+      }
+    },
+    {
+      "id": "1209",
+      "name": "グジコーン",
+      "text": "立派なツノを持つ。その気になれば\nツノの一撃で巨大船も沈められるとか\nバトルでツノを武器にできれば最強だったかもしれない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 14,
+        "totalPrize": 1878132
+      }
+    },
+    {
+      "id": "1212",
+      "name": "グジラ",
+      "text": "最大級のモンスター\n育成するには広い厩舎が必要で大飯食らい、かつ巨体の\nメリットがほぼないため育成するブリーダーは少ない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 434017
+      }
+    },
+    {
+      "id": "1250",
+      "name": "グジラキング",
+      "text": "グジラ種の中の王\n太古の眠りについていたが、大地震によって目覚めた\n額の十字傷は大地震によるケガとのウワサもある",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 16,
+        "totalPrize": 2223253
+      }
+    },
+    {
+      "id": "1251",
+      "name": "グジラウス",
+      "text": "大きな体と立派でモフモフなヒゲが特徴的\n空飛ぶソリに乗ってプレゼントを配るため\nその姿を見ようと、外へ飛び出す子どもが多いらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 16,
+        "totalPrize": 944947
+      }
+    },
+    {
+      "id": "1252",
+      "name": "オカシラ",
+      "text": "お腹の袋に、お菓子を詰め込んでいるグジラ種\n『オカシラ』という名前になったのは、お菓子を配るのが\n好きだからとも、親分肌だからとも言われている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 475574
+      }
+    },
+    {
+      "id": "1253",
+      "name": "グジラ・G侵食",
+      "text": "『G細胞』と呼ばれる、異世界の怪獣の遺伝子に\n身体を侵食されているグジラ\n怪獣の力の一端を、その身に宿している",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 13,
+        "totalPrize": 1408978
+      }
+    },
+    {
+      "id": "1280",
+      "name": "メカゴジラ",
+      "text": "怪獣に対抗するために人類が開発した、機械兵器\n普段は命令に対して忠実だが、過去には怪獣としての\n本能が目覚め、暴走したという記録も残っている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 64,
+        "totalPrize": 1925399
+      }
+    },
+    {
+      "id": "1290",
+      "name": "ゴジラ",
+      "text": "異世界で誕生したと言われる、巨大不明生物\n体内の特殊物質を融合させて放つ『滅びの光』は\nあらゆる物質を消滅させる破壊力を持つ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 45,
+        "totalPrize": 3056226
+      }
+    },
+    {
+      "id": "1301",
+      "name": "ママニャー",
+      "text": "ピクシーがニャーの体を借りた姿\n本来の自分の見た目に愛着があったようで、\n姿が変わった後もピクシー系の特徴が残っている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 1951903
+      }
+    },
+    {
+      "id": "1309",
+      "name": "ワン",
+      "text": "ニャーに似ているが、あくまでもライガー系の\nモンスターであり、素早い身のこなしが自慢のようだ\nタテ回転を苦手としている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 3,
+        "totalPrize": 156645
+      }
+    },
+    {
+      "id": "1310",
+      "name": "ミミニャー",
+      "text": "長いミミを持つ愛くるしいモンスター\nハムの血を引いているからなのか、\nニャー系の中では一番力持ちのようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 1337539
+      }
+    },
+    {
+      "id": "1313",
+      "name": "ニャー",
+      "text": "ニャーニャー人形にあこがれを持つ\nモンスターの魂が宿っている\n自分のことを人気者だと思っているようで、\nあざとい仕草が多い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 1127140
+      }
+    },
+    {
+      "id": "1326",
+      "name": "イナリ",
+      "text": "遠い地域では神の使いとしてまつられている\n妖術を使えるように勉強中らしいが、\nきまぐれな性格なので長続きはしないようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 787370
+      }
+    },
+    {
+      "id": "1350",
+      "name": "ニャースター",
+      "text": "自分のかわいさに絶対の自信を持っている\n春にはニャー種の仲間たちを集めて\nナゾの儀式を開くと言われている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 27,
+        "totalPrize": 2438031
+      }
+    },
+    {
+      "id": "1351",
+      "name": "メリーベア",
+      "text": "人やモンスターにプレゼントを配るのが大好きだが\nその中身がばくだんのため、毎回大惨事になっている\nメリーベアには楽しげに見えているのかもしれないが",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 33,
+        "totalPrize": 2820168
+      }
+    },
+    {
+      "id": "1352",
+      "name": "メタビー",
+      "text": "正式名称『メタルビートル』と呼ばれるメダロット\nバランスのいい性能で、射撃攻撃が最も得意\n必殺技の『一斉射撃』は、強烈な破壊力を誇る",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 724236
+      }
+    },
+    {
+      "id": "1354",
+      "name": "モチビー",
+      "text": "メタビーのパーツが、モッチー風のデザインに変化した姿\n「異世界への転移によって、メダロットの基本構造にも\n変化が起きとるのか…？」と、某博士は推測している",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 21,
+        "totalPrize": 764777
+      }
+    },
+    {
+      "id": "1380",
+      "name": "ニャハト",
+      "text": "超一級の潜伏能力と戦闘能力を持つ、ノーブルなニャー種\n「主人から深い愛情を注がれたニャースターが\nニャハトに生まれ変わる」という昔話が、各地にある",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 78,
+        "totalPrize": 3344075
+      }
+    },
+    {
+      "id": "1402",
+      "name": "ワイバーン・炎",
+      "text": "学者の中にはドラゴン系に近いと言うものもいる\n気性が荒く、伝承では人々を襲う\n恐ろしい存在として語られてきた",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 73,
+        "totalPrize": 1681070
+      }
+    },
+    {
+      "id": "1404",
+      "name": "ラプタ",
+      "text": "伝説のヒノトリにあこがれた技術者が、\nその姿に似せて作ったとされるモンスター\n対空戦を意識して、様々な機能がついている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 68,
+        "totalPrize": 2273608
+      }
+    },
+    {
+      "id": "1414",
+      "name": "ヒノトリ",
+      "text": "強い意志を宿しており、\n目標を実現するまで絶対にあきらめることはない\n想いのたけを表すように翼が熱く燃えさかっている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 59,
+        "totalPrize": 3333059
+      }
+    },
+    {
+      "id": "1420",
+      "name": "アオサギビ",
+      "text": "火ではなく水を身にまとった、透明感のある羽を持つ\n見た目こそ美しいものの、他の大陸では恐怖の対象として\n言い伝えられている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 50,
+        "totalPrize": 3850122
+      }
+    },
+    {
+      "id": "1432",
+      "name": "フレスベルグ",
+      "text": "遠い地域では、人々を襲う恐ろしい存在として語られるが\n実際は優しい心の持ち主で争いごとが苦手\n大きな手のような羽で抱きしめられると落ち着くらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 16,
+        "totalPrize": 1364787
+      }
+    },
+    {
+      "id": "1450",
+      "name": "ブリザード",
+      "text": "静かな環境を求めて、雪山に住み着いたヒノトリ種\n凍てついた身体は、常に冷気を帯びているが\n体内には超高温の炎を宿している",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 33,
+        "totalPrize": 506400
+      }
+    },
+    {
+      "id": "1451",
+      "name": "ビンチョー",
+      "text": "まるで燃え尽きてしまった後のような、\nすすけた色の羽を持つ。外見とは裏腹に、\n内側は激しく燃え続けているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 25,
+        "totalPrize": 3316222
+      }
+    },
+    {
+      "id": "1452",
+      "name": "フェニックス",
+      "text": "このモンスターを見た者は長生きすると伝えられている\n美しい見た目をしているが、非常に凶暴なので\nうかつに近寄ってはいけない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 51,
+        "totalPrize": 4884033
+      }
+    },
+    {
+      "id": "1453",
+      "name": "モスラ",
+      "text": "『インファント島』と呼ばれる島の守り神と言われる怪獣\n怪獣たちの中では、比較的人懐っこい性格だが\nバトルでは敵を混乱させる鱗粉で、相手を翻弄する",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 90,
+        "totalPrize": 3349691
+      }
+    },
+    {
+      "id": "1501",
+      "name": "ピンキー",
+      "text": "かしこいモンスターで、\n自分のことを人間だと思い込んでいるふしがある\nそのため、あからさまにモンスター扱いするといじける",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 1470
+      }
+    },
+    {
+      "id": "1505",
+      "name": "イワゾー",
+      "text": "岩のように固くて重い体をしている\n昼寝をしているとただの岩に見えるため、\n腰を掛けて噛みつかれるという事件がまれに発生する",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 62506
+      }
+    },
+    {
+      "id": "1506",
+      "name": "メロンボ",
+      "text": "畑で育つ水々しい果物が大好きで\n畑を荒らすのに最適な模様をしている\n食べるとその場ですぐ寝るため自身が刈られることもある",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "1509",
+      "name": "ツノマル",
+      "text": "鋭いツノが特徴で、ブリーダーはなつかれているほど\nツノに注意しないとケガをする\nツノのないツノマルも存在するらしいが…",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 784946
+      }
+    },
+    {
+      "id": "1514",
+      "name": "ヒガンバナ",
+      "text": "その瞳に強い意志を秘めたモンスター\n側面には翼のような部位が見られるが、\n小さすぎるためか飛ぶことはできないようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 15,
+        "totalPrize": 488482
+      }
+    },
+    {
+      "id": "1515",
+      "name": "スエゾー",
+      "text": "見た目、名前、行動のすべてが奇妙だが、\n頭がよく人間くさいところもあるので、\n育てていくうちに不思議と愛らしく見えてくる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 45,
+        "bondMax": false,
+        "raiseCount": 7,
+        "totalPrize": 752442
+      }
+    },
+    {
+      "id": "1521",
+      "name": "プラムラー",
+      "text": "光合成できるけど食事が大好き\nベロで光合成するため、プラムラーがベロを出して\nじっとしてたら、空腹だけど食べ物がない状況だ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 945018
+      }
+    },
+    {
+      "id": "1523",
+      "name": "ムシメ",
+      "text": "複眼によって多重に見えるため\n３つ以上のモノの数を数えるのが苦手\nしかしバトルにおける敵の姿はしっかりと見えている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 6,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 389531
+      }
+    },
+    {
+      "id": "1550",
+      "name": "キンゾー",
+      "text": "全身が金色に光るモンスター\nスエゾーの突然変異体であり\nその美しさは金色のトロフィーのよう",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 7,
+        "totalPrize": 243237
+      }
+    },
+    {
+      "id": "1551",
+      "name": "パーシバル",
+      "text": "少し大きめのカブトとマントがチャームポイント\n世界を滅ぼす存在だとウワサされているが\n心優しく純粋な性格のため、周囲からは好感を持たれている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 22,
+        "totalPrize": 1799425
+      }
+    },
+    {
+      "id": "1552",
+      "name": "シロゾー",
+      "text": "特殊な体の色のために大切に育てられていたが、\n突然ママに会いたいと家出をしてしまった\nモンスターにママはいないのに…",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 22,
+        "totalPrize": 1761228
+      }
+    },
+    {
+      "id": "1553",
+      "name": "ベタピン",
+      "text": "目標に向かって着実に進んでいく性格で、打たれ強い\n「ナイスショット」が彼への褒め言葉",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 1334196
+      }
+    },
+    {
+      "id": "1602",
+      "name": "ミタラシ",
+      "text": "モッチー種なので動きはかわいいが、\nよく見ると目つきや体の模様は怖い\n性格も凶暴で不用意に近づくとケガをするので注意が必要",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 26,
+        "totalPrize": 2870425
+      }
+    },
+    {
+      "id": "1604",
+      "name": "モチモチエイト",
+      "text": "モッチーのような形状をしているが、\nそれ以外の面影はまったくない。とても臆病だが、\nいざとなると勇敢に突き進む頼りになるやつ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 841830
+      }
+    },
+    {
+      "id": "1607",
+      "name": "ヨロイモッチー",
+      "text": "ヨロイをまとったように見えるが、\nこれは皮フの一部が硬化したものらしい。\n見た目どおり丈夫さに長ける反面、スピードに欠ける",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 329836
+      }
+    },
+    {
+      "id": "1609",
+      "name": "ペンギンダマシ",
+      "text": "ペンギンのかわいい姿にあこがれたモッチーが、\n自らその姿をマネていったといわれている\nそのためペンギンとは直接関係がない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 13,
+        "totalPrize": 309291
+      }
+    },
+    {
+      "id": "1616",
+      "name": "モッチー",
+      "text": "IMa地域で１、２を争う人気モンスター\n育てやすく、動きもかわいいので\n一般家庭でもよく育成されている。すごくモチ肌",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 30,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 97985
+      }
+    },
+    {
+      "id": "1619",
+      "name": "ゼラチン",
+      "text": "泳ぎが得意で、水中では水と同化して見つけにくくなる\n体はプヨプヨだが見た目より固く、\n溶けたり崩れたりはしないようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 45,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 281535
+      }
+    },
+    {
+      "id": "1650",
+      "name": "サッピルッチ",
+      "text": "サファイアのように、硬く美しい皮フを持ったモッチー\n「サッピルッチを育てた者は成功を手にする」という\n言い伝えがあり、育成したがるブリーダーは多い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 24,
+        "totalPrize": 2260583
+      }
+    },
+    {
+      "id": "1651",
+      "name": "ジェントル",
+      "text": "希少性が極めて高く\nはるか昔には幻とまでされたモンスター\nジェントルを育成するブリーダーは人気者だったらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 15,
+        "totalPrize": 1166155
+      }
+    },
+    {
+      "id": "1652",
+      "name": "団長モッチー",
+      "text": "調査兵モッチーを率いる団長的モッチー\n時折、部下たちを引き連れ街を調査する姿が目撃されるが\n何を調べているのかは誰にも分かっていない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 15,
+        "totalPrize": 1398175
+      }
+    },
+    {
+      "id": "1653",
+      "name": "調査兵モッチー",
+      "text": "人類最強の兵士と呼ばれる人物の真似をしているモッチー\nクールに徹しようとする割に、おやつに飛びつく等の\nかわいい姿を見せるため、周囲から温かく見守られている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 41,
+        "totalPrize": 4566231
+      }
+    },
+    {
+      "id": "1654",
+      "name": "サクラモッチーニ",
+      "text": "体の色といい、普通のモッチーが\n黒いタイツをはいただけという疑惑がぬぐえない\n走り込みが得意で足がとても速い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 529452
+      }
+    },
+    {
+      "id": "1702",
+      "name": "フレアデス",
+      "text": "かしこさと力強さを兼ね備えたモンスター\nジョーカーの残忍さとドラゴンの凶暴さが合わさり、\n一度暴れだすと手が付けられない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 15,
+        "totalPrize": 761644
+      }
+    },
+    {
+      "id": "1711",
+      "name": "ラー",
+      "text": "相反するモンスターの血が混じったことで\n優しさと残酷さの二面性を持つようになった\n神の一種で、死の世界を旅するとされている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 35,
+        "totalPrize": 1323869
+      }
+    },
+    {
+      "id": "1716",
+      "name": "サクラチル",
+      "text": "死が迫った者のそばに現われるというモンスター\nその様子が語り継がれ、\n今では不幸を呼び寄せる存在として避けられている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 14,
+        "totalPrize": 1616233
+      }
+    },
+    {
+      "id": "1717",
+      "name": "ジョーカー",
+      "text": "かつて封印されていた極悪なモンスター\n現代によみがえってからも残忍な性格は変わっておらず、\n育成には細心の注意が必要だ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 21,
+        "totalPrize": 1789674
+      }
+    },
+    {
+      "id": "1750",
+      "name": "アインズ・マスク",
+      "text": "不思議なマスクを着けたアインズ似のジョーカー\n実はマスクには、MF世界のジョーカーの呪いが宿っており\n着けたままでは本来の力を発揮できないらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 14,
+        "totalPrize": 876055
+      }
+    },
+    {
+      "id": "1753",
+      "name": "スプラッター",
+      "text": "血まみれのマントを身に着けたモンスター\n攻撃的な性格で、必要以上に相手を痛めつけることから\n出禁になった大会もあるそうだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 661168
+      }
+    },
+    {
+      "id": "1754",
+      "name": "ガウェイン",
+      "text": "全身が装甲に覆われた特異な姿のモンスター\n強力な力を秘めており、戦場で相対した者は\n恐怖に駆られてしまうらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 701342
+      }
+    },
+    {
+      "id": "1803",
+      "name": "アモン",
+      "text": "一般的にはヘンテコな見た目と思われているが、\n自身はカッコいいと思っている\nアモンの中で頭の突起部分は髪型なんだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 4,
+        "bondMax": false,
+        "raiseCount": 2,
+        "totalPrize": 142468
+      }
+    },
+    {
+      "id": "1809",
+      "name": "フラッペ",
+      "text": "体から常に冷気を放っており、\n暑い季節には冷蔵したい食料品が周りに集まる\n体内にはこおり岩という成分が含まれているとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 3,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 79927
+      }
+    },
+    {
+      "id": "1817",
+      "name": "ドクドク",
+      "text": "ネンドロ系では珍しく凶悪な心を持つモンスター\n名前にたがわず、モンスターの体を\nマヒさせる毒を持つが、人間には無害なようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 13,
+        "totalPrize": 1337325
+      }
+    },
+    {
+      "id": "1818",
+      "name": "ネンドロ",
+      "text": "顔だけのモンスターと思いきや、\n攻撃時に急に腕や脚がニュッと生えてくる\nおふざけ系に見えるが、まじめで照れ屋な性格だ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 793214
+      }
+    },
+    {
+      "id": "1819",
+      "name": "アクアクレイ",
+      "text": "ネンドロ種の中では新しい部類\nゲルに似ているがコアがないところが明確に違う\n雨が好きで、水たまりに親近感を感じている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 446540
+      }
+    },
+    {
+      "id": "1825",
+      "name": "スイカクレイ",
+      "text": "とある果実にうり二つなモンスター\nこの姿は相手の油断を誘うためのもので、\n不用意に近づくとキツイ一撃をお見舞いされる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 32,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 180066
+      }
+    },
+    {
+      "id": "1850",
+      "name": "リムル・グラサン",
+      "text": "いつもより若干テンションが高めな、サングラス姿のリムル\nモンスターたちに優しく勉強を教えている姿が\nよく目撃されているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 1203925
+      }
+    },
+    {
+      "id": "1852",
+      "name": "リムル",
+      "text": "丸みを帯びたぷるぷるボディを持つことから\n「スライム」の愛称で親しまれている\nIMa地域ではまんじゅうなどのオリジナルグッズが大人気",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 69,
+        "totalPrize": 554112
+      }
+    },
+    {
+      "id": "1853",
+      "name": "リムル(仮面)",
+      "text": "顔のような模様が刻まれた仮面を常に身に着けている\n仮面はとても丈夫で\nバトルで攻撃を受けても傷が付かないらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 93,
+        "totalPrize": 7073599
+      }
+    },
+    {
+      "id": "1854",
+      "name": "ムネンド",
+      "text": "我が強いネンドロに言うことを聞かせるため\nコントロール装置の水晶を頭に埋め込んだ\nしかし逃げ出して野生化したとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 80,
+        "totalPrize": 3174644
+      }
+    },
+    {
+      "id": "1855",
+      "name": "ジャック",
+      "text": "身に着けているヨロイは、\n秋に収穫された大きなカボチャをくり抜いて作った。\n着心地はまずまずだが、耐久性はそこそこあるようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 23,
+        "totalPrize": 2603962
+      }
+    },
+    {
+      "id": "1905",
+      "name": "イシガキゲル",
+      "text": "体の模様を利用して、石がきに化けて人をだまそうとする\nしかしゲル種特有のコアが見えているため誰もだまされない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 1043960
+      }
+    },
+    {
+      "id": "1906",
+      "name": "ウロコゲル",
+      "text": "ウロコの部分は丈夫そうに見えるが、\n素材的に非常に薄くてもろいため実は弱点\nゲル状の部分のほうが固いらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 59737
+      }
+    },
+    {
+      "id": "1910",
+      "name": "ネンドマン",
+      "text": "ネンドのモンスターということだからか、\n人のモノマネをすることに興味を持っているらしい\n実はうっすら体毛が生えている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 3,
+        "totalPrize": 417081
+      }
+    },
+    {
+      "id": "1911",
+      "name": "ゲルキゾク",
+      "text": "マッチョボディーにあこがれているモンスター\n神の血をひくのに、自らの肉体を\nきたえることに関してはとてもストイックだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 71,
+        "totalPrize": 869514
+      }
+    },
+    {
+      "id": "1915",
+      "name": "メダマゼリー",
+      "text": "勉強好きで真面目な優等生。性格は暗い\nほかのモンスターに距離を置かれ、\n孤独にすごしているところをよく見かける",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 15,
+        "totalPrize": 1444824
+      }
+    },
+    {
+      "id": "1919",
+      "name": "ゲル",
+      "text": "体がゲル状で、いろんなものに姿を変えられる\nおどろくべきは誰も知らない、\nまるで異次元のモノにも変身できることだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 27,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 355943
+      }
+    },
+    {
+      "id": "1921",
+      "name": "エコスライム",
+      "text": "プラント系の要素が加わったゲル\nほかのゲル系も水分は欠かせないが\nさらに多くの水分を必要とする",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 1857881
+      }
+    },
+    {
+      "id": "1922",
+      "name": "マグマグミ",
+      "text": "火山から生まれたと思われるモンスター\n名前に反して、身体は常に冷え切っているため\n「ちょっと紛らわしい」という声も…",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 646569
+      }
+    },
+    {
+      "id": "1923",
+      "name": "カンテンムシ",
+      "text": "ワーム系から継承したのが、低い位置の緑色の目\n体のデコボコ模様が気持ち悪くて苦手という\nブリーダーは結構多い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "1924",
+      "name": "パー・プリン",
+      "text": "戦うことは好きだが、考えることは苦手\nブリーダーからの指示も理解できなかったり\nすぐ忘れたりするので、育てるのに苦労する",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 20,
+        "totalPrize": 1509118
+      }
+    },
+    {
+      "id": "1950",
+      "name": "エスカノール・夜",
+      "text": "口ヒゲが特徴的なおしゃれな格好をしており\nエスカノールと同じ模様のコアを持つ\nスマートで大人な感じの雰囲気にあふれている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 14,
+        "totalPrize": 684064
+      }
+    },
+    {
+      "id": "1951",
+      "name": "エスカノール",
+      "text": "筋肉ムキムキで、とてつもない強さを持っている\nしかし、非常に〈傲慢〉な性格をしているため\n育成に手を焼くブリーダーが後を絶たない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 21,
+        "totalPrize": 1218397
+      }
+    },
+    {
+      "id": "1952",
+      "name": "カガミモチ",
+      "text": "カガミモチがいる家庭には福が訪れるとされている\nその言い伝えにより作られた置物は\n正月飾りとして、一般家庭に広く親しまれているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 941244
+      }
+    },
+    {
+      "id": "1953",
+      "name": "メタルゲル",
+      "text": "液体金属のような質感で鏡のように光や景色を反射する\n人前にあまり姿を現さず、\n非常に素早いため逃げるのも得意だ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 56,
+        "totalPrize": 1437313
+      }
+    },
+    {
+      "id": "2001",
+      "name": "メロウ",
+      "text": "歌で人を眠りに誘う「海の歌い手」\n人間と恋に落ちる切ない伝承が多いためか\n男女問わず人気が高いようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "2016",
+      "name": "ヤオビクニ",
+      "text": "遠い昔から存在しているとされ、\nたびたび伝説に登場しているモンスター。\n愛しい存在との別れを繰り返すといった悲しい話が多い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 23,
+        "totalPrize": 1243354
+      }
+    },
+    {
+      "id": "2017",
+      "name": "セイレーン",
+      "text": "とある過去が原因で人間に不信感を抱くようになった\n水と風を操る能力を持ち、\n船をしずめるなどして復讐を企んでいる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 15,
+        "totalPrize": 1334660
+      }
+    },
+    {
+      "id": "2018",
+      "name": "マドレーナ",
+      "text": "ドロリとした体を持ち、捕まった者は身動きを封じられる\nこの姿はウンディーネが敵を傷付けずに戦いを\n収めようとした結果だとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 1345962
+      }
+    },
+    {
+      "id": "2020",
+      "name": "ウンディーネ",
+      "text": "深海にひそんでいるとされている伝説のモンスター\n温和でバトル向きの性格ではないが\n能力そのものは高いようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 25,
+        "totalPrize": 1594508
+      }
+    },
+    {
+      "id": "2050",
+      "name": "ラブカ",
+      "text": "鋭い目つきが印象的な、ウンディーネ種のモンスター\n個体数が少ない上に、深海からめったに出てこないため\n生態の大部分は謎に包まれている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 7,
+        "totalPrize": 1131071
+      }
+    },
+    {
+      "id": "2052",
+      "name": "ウェディング",
+      "text": "キレイなドレスに身を包んだ、ウンディーネ種のモンスター\n人間のお嫁さんに憧れているらしく\n家事やマナーについて勉強している姿をよく見かける",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 1407249
+      }
+    },
+    {
+      "id": "2053",
+      "name": "オケアノス",
+      "text": "透き通るような姿から『海辺の天使』とも呼ばれている\n海で困っているところを助けられたという人も多く\n救われた人々によるファンクラブが存在するらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 18,
+        "totalPrize": 1231118
+      }
+    },
+    {
+      "id": "2054",
+      "name": "スネグーラチカ",
+      "text": "氷の孫娘の異名を持つモンスター\n強い忠誠心と高い知性を持っている\nツリーをたくみに操り、敵を圧倒していく姿は勇ましい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 164720
+      }
+    },
+    {
+      "id": "2101",
+      "name": "ベニヒメソウ",
+      "text": "ある地域では最も強いとされているが\nIMaでの実力は今のところ不明である\n体の下にある目は、ゴミが入りやすいのか常に涙目",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 11,
+        "totalPrize": 723620
+      }
+    },
+    {
+      "id": "2105",
+      "name": "ガンセキソウ",
+      "text": "子供の成長を祈るときに用いられる縁起のいいモンスター\n岩を突き破って植物が生えていることから、\n生命力にあふれるとされる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 13,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 304656
+      }
+    },
+    {
+      "id": "2106",
+      "name": "ウロコクサ",
+      "text": "その名の通り、体をおおうウロコが特徴的なモンスター\n夜になると緑色に発光するが、\nこれは虫をおびき寄せて食べるためのようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 14,
+        "totalPrize": 1739589
+      }
+    },
+    {
+      "id": "2110",
+      "name": "ウサギソウ",
+      "text": "動物のような体温と活発さを持ったモンスター\n全身をふさふさの毛がおおっていて、\n触り心地は最高なのだという",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 429070
+      }
+    },
+    {
+      "id": "2111",
+      "name": "キンプンソウ",
+      "text": "ガリの血を引くことによって\n派手な金色の花びらを持つようになった\n特に貴族や年配の女性から人気があるようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 40,
+        "totalPrize": 2138431
+      }
+    },
+    {
+      "id": "2115",
+      "name": "ヒネクレソウ",
+      "text": "スエゾーに似てひねくれた性格をしている\n気を引くためにイタズラをしかけることが多いため、\n育て方には注意が必要だ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 5,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 57037
+      }
+    },
+    {
+      "id": "2119",
+      "name": "オボロゲソウ",
+      "text": "青く透き通った見た目をした、\nはかなげで美しいモンスター\nその印象から悲しい歌に取り上げられることも多い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 20,
+        "totalPrize": 3052330
+      }
+    },
+    {
+      "id": "2121",
+      "name": "プラント",
+      "text": "非力だが多彩な攻撃手段を持っている\nほかの地域と比べると、IMa地方のプラントは弱いと\n言われているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 882270
+      }
+    },
+    {
+      "id": "2123",
+      "name": "ウスバカゲソウ",
+      "text": "元は葉っぱが薄いことが名前の由来だったが、\n今では違う意味で呼ばれることも多い\n「ピー」と言われることをとても嫌っている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 2,
+        "totalPrize": 230167
+      }
+    },
+    {
+      "id": "2124",
+      "name": "ジャアクソウ",
+      "text": "汚れた水から生まれた邪悪なモンスター\n並外れた生命力を持っているのは\n劣悪な環境に身を置いていたからだろうか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 561528
+      }
+    },
+    {
+      "id": "2150",
+      "name": "ミツボシソウ",
+      "text": "プラント種には珍しい星型のような花を咲かせ\n永遠を象徴するモンスターとして親しまれている\n枝の一部は、街の装飾にも用いられているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 746507
+      }
+    },
+    {
+      "id": "2151",
+      "name": "ドレッドハーブ",
+      "text": "プラント系の中でも異質な形態をしている\nうねるツルが髪のように見えることから\n外見をマネた髪型が存在し、一部で人気なようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 27,
+        "totalPrize": 3056568
+      }
+    },
+    {
+      "id": "2152",
+      "name": "キングギドラ",
+      "text": "宇宙、あるいは未来からやってきたと考えられている\n恐ろしい侵略者\n重力制御の能力を利用した引力光線で、全てを破壊する",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 21,
+        "totalPrize": 1781658
+      }
+    },
+    {
+      "id": "2206",
+      "name": "ジュラスウォール",
+      "text": "表面がしっとりしめっていて、\nその体を使って作るうどんがIMa地域では名物\nしかし、どのように作るかはあまり知られていない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 367033
+      }
+    },
+    {
+      "id": "2209",
+      "name": "ブルースポンジ",
+      "text": "表面に生えた青色の毛はふかふかで、\nベッドにして寝ると最上級の睡眠がとれる\n体当たりすらやわらかい…ということはない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 120802
+      }
+    },
+    {
+      "id": "2210",
+      "name": "ワイルドブロック",
+      "text": "ベッドにしたいモノリス種ランキング万年２位\n模様はおしゃれで毛はふさふさだが\nブルースポンジよりも体がやや固いらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 995647
+      }
+    },
+    {
+      "id": "2211",
+      "name": "バロックス",
+      "text": "何の変哲もない金属板のようなモンスター\n表面にはありがたい神の模様が浮かぶ\nこの模様が見えない人間は悪魔の使いと恐れられる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 38,
+        "totalPrize": 895400
+      }
+    },
+    {
+      "id": "2215",
+      "name": "スタイルフォーム",
+      "text": "スエゾー系の血が受け継がれたモンスターで\n一つ目がないのは珍しい。断熱効果が高いので、\n暑い日は窓辺にいてもらおう",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 20,
+        "totalPrize": 2210321
+      }
+    },
+    {
+      "id": "2219",
+      "name": "アイスキャンディ",
+      "text": "涼しげな体の模様だが、\n実は冷たいわけではなく、表面がしっとりしているだけ\n味がついているとしたらソーダ味だと断言できる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 13,
+        "totalPrize": 1635332
+      }
+    },
+    {
+      "id": "2221",
+      "name": "ワカクサケンザイ",
+      "text": "体を半分土の中に埋めると、力がわいてくるようだ\n土の中があまりに気持ちよく、\nついつい埋まりすぎて根を生やしたこともある",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 675120
+      }
+    },
+    {
+      "id": "2222",
+      "name": "モノリス",
+      "text": "石のようだが石じゃないモンスター\n素材の神秘は明かされることはない\n一部の人間はモノリスを見るとついおがんでしまうようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 5,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 91263
+      }
+    },
+    {
+      "id": "2224",
+      "name": "アスファール",
+      "text": "邪悪なナーガの魂を宿していると言われており\n大昔は黒魔術の儀式に利用されることもあったらしい\n実際はそんなに悪いヤツでもない…が、かなーり不真面目",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 19,
+        "totalPrize": 1871034
+      }
+    },
+    {
+      "id": "2251",
+      "name": "D・Mデッキ",
+      "text": "ミミが操る、カードの束のような姿をした、モノリス種\n『ドロー』と『シールドブレイク』を駆使して勝利を狙う\nデッキの一番下は、スエゾーで固定されているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 24,
+        "totalPrize": 2081744
+      }
+    },
+    {
+      "id": "2252",
+      "name": "ウォール・マリア",
+      "text": "壁面に女性の顔が描かれた模様があり\nどこか厳かな雰囲気を感じさせる\n別世界にはまったく同じ名前の壁があるのだそうだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 1227156
+      }
+    },
+    {
+      "id": "2253",
+      "name": "ホシゾラ",
+      "text": "敵から身を隠すため、自ら考えて星空模様に\n進化していったようだが、昼間はビックリするほど\n目立つという点は考りょできなかった",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 46,
+        "totalPrize": 1154038
+      }
+    },
+    {
+      "id": "2254",
+      "name": "ネンガジョウ",
+      "text": "新年のあいさつをするためにハガキに進化したモノリス\n美しいシンリュウが描かれ\n１年の節目を祝う思いがつづられている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 37,
+        "totalPrize": 2050163
+      }
+    },
+    {
+      "id": "2255",
+      "name": "ラクガキモノ",
+      "text": "バトルでよい成績を収められず、\nラクガキをされたモノリス。周囲はあわれむが、\nラクガキモノはあまり気にしてないのが幸い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 47,
+        "totalPrize": 1153249
+      }
+    },
+    {
+      "id": "2256",
+      "name": "ジハンキ",
+      "text": "超古代の時代に、商人たちが仕事を手伝わせるために\n生み出したと考えられている、モノリス種\n正式名称は『ジドウハンバイキ』らしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 508466
+      }
+    },
+    {
+      "id": "2305",
+      "name": "イワムシ",
+      "text": "ゴツゴツした強固なウロコを持っている\n岩場などの暗がりに生息しており夜目が利くが\nその反面明るい場所が苦手なようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 9,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 138768
+      }
+    },
+    {
+      "id": "2306",
+      "name": "トカゲムシ",
+      "text": "かつては水の中に生息していたとされる\n光る複数の目を持っており、\nにらまれた相手はおびえて動きがにぶくなるのだそうだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 433825
+      }
+    },
+    {
+      "id": "2309",
+      "name": "ブルードリル",
+      "text": "立派なツノを持っているが、\n実はやわらかく弱点になっている\nバトルでは主にドリル状の牙を使って敵を倒すようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 3,
+        "bondMax": false,
+        "raiseCount": 2,
+        "totalPrize": 138275
+      }
+    },
+    {
+      "id": "2310",
+      "name": "コロネ",
+      "text": "愛らしい見た目が人気なモンスター\nその人気にあやかって作られたパンがあり、\n人々の間で広く親しまれているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 27,
+        "totalPrize": 1340137
+      }
+    },
+    {
+      "id": "2311",
+      "name": "カメンワーム",
+      "text": "がんじょうな金色の皮フを持つモンスター\nしかし、白色の部分は総じてやわらかく\n弱点となってしまっているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 30,
+        "totalPrize": 1130767
+      }
+    },
+    {
+      "id": "2315",
+      "name": "ザザムワーム",
+      "text": "無数についてる目は、\n実は相手をおどろかすための模様らしい\n実際の目はひたいの辺りに一つしか存在していない",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "2321",
+      "name": "ハナシャクトリ",
+      "text": "虹のように鮮やかな体色を持つモンスター\nその姿から、絵画や広告のモデルとして\n引っ張りだこのようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 1,
+        "totalPrize": 68748
+      }
+    },
+    {
+      "id": "2322",
+      "name": "クロザザム",
+      "text": "ヨロイのようにがんじょうな皮フを持ったモンスター\n皮フの色は黒く、目は赤い\n身体が丈夫なおかげか、重い物を運ぶのが得意なようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 389224
+      }
+    },
+    {
+      "id": "2323",
+      "name": "ワーム",
+      "text": "伸縮自在な牙を武器とするモンスター\n動き方が個性的で、その姿が愛らしいと感じる\nブリーダーも多いのだという",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 1,
+        "bondMax": false,
+        "raiseCount": 0,
+        "totalPrize": 0
+      }
+    },
+    {
+      "id": "2324",
+      "name": "ムラサキチュウ",
+      "text": "古くから紫色は縁起が悪いとされており、\nその影響で不吉の象徴だとされるモンスター\n子供たちから怖がられているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 84125
+      }
+    },
+    {
+      "id": "2350",
+      "name": "スカラベ",
+      "text": "宝石のように美しいウロコを持つワーム\n人なつっこい性格だが、装飾品への加工目的で\n乱獲され絶滅しかけたという、悲しい歴史を持つ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 35,
+        "totalPrize": 1966224
+      }
+    },
+    {
+      "id": "2351",
+      "name": "エクスプレス",
+      "text": "スピードに自信があり、決められた区間内であれば\n超特急で駆け抜けることができる\n走る姿を一目見ようとする愛好家も多い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 80,
+        "totalPrize": 7841724
+      }
+    },
+    {
+      "id": "2352",
+      "name": "ツリーダマシ",
+      "text": "モミの木に擬態して生き延びてきた、ワーム種\n働き者だが、不用意に近づく者を攻撃する習性があるため\nヘンな場所にモミの木が落ちていたら、要注意",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 13,
+        "bondMax": false,
+        "raiseCount": 2,
+        "totalPrize": 1664
+      }
+    },
+    {
+      "id": "2405",
+      "name": "トライデント",
+      "text": "ゴーレムの破壊力を受け継いだモンスター\n性格的にも相手をいたぶるよりは\n一撃でしとめるほうが好みなようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 5,
+        "totalPrize": 377600
+      }
+    },
+    {
+      "id": "2409",
+      "name": "ストライクリパー",
+      "text": "鋭く容赦ない攻撃を放つ様子から\n「必殺の一撃」という意味の名を付けられた\nナーガ系の中ではまじめで育てやすいらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 11,
+        "totalPrize": 1683098
+      }
+    },
+    {
+      "id": "2410",
+      "name": "エッジホッグ",
+      "text": "かわいい顔をしているが、\nナーガ系の中でも特に凶暴だと言われている\n育て上げるには相応の覚悟が必要だろう",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 3,
+        "bondMax": false,
+        "raiseCount": 3,
+        "totalPrize": 244251
+      }
+    },
+    {
+      "id": "2411",
+      "name": "バズラ",
+      "text": "尊大な性格でつねにまわりを見下している\nそれゆえ、どんな相手に対しても容赦がなく\n周囲から恐れられているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 19,
+        "totalPrize": 857183
+      }
+    },
+    {
+      "id": "2415",
+      "name": "サイクロップス",
+      "text": "体の大きさに対して目が小さい\nなんともアンバランスなモンスター\n頭がよく力もあるため、バトルに向いている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 19,
+        "totalPrize": 1044349
+      }
+    },
+    {
+      "id": "2419",
+      "name": "アクアシザーズ",
+      "text": "実はゲルがナーガの姿に変形している\nそのため違う姿にもなれるはずだが、\nナーガ系の誇りからか姿を変える気はないようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 2,
+        "totalPrize": 3908
+      }
+    },
+    {
+      "id": "2421",
+      "name": "ジャングラー",
+      "text": "保護色である体を生かして森林にひそみ、\nスキをついてケモノを狩るハンター\nあくまでも狩るのは食べる分だけらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 4,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 9483
+      }
+    },
+    {
+      "id": "2422",
+      "name": "レッドアイ",
+      "text": "己の強さに絶対的な自信を持つモンスター\n戦いを楽しむことを目的としており、\n常に強い相手を探し求めている戦闘狂だ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 269263
+      }
+    },
+    {
+      "id": "2423",
+      "name": "テロルシザーズ",
+      "text": "大地から来た存在だとされるモンスター\n自然を愛しており、同じ志を持つエコロガーデアンと\n親交があるようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 862622
+      }
+    },
+    {
+      "id": "2424",
+      "name": "ナーガ",
+      "text": "残忍かつ凶暴な性格\nどんな娯楽よりも敵を倒すことを生きがいにしているようで、\nモンスターたちから恐れられている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 401253
+      }
+    },
+    {
+      "id": "2451",
+      "name": "ジョカ",
+      "text": "きらびやかな装飾を身に付けた高貴なナーガ種\n伝承では『人類を創造した存在』として語られているため\nマニアの間では神としてあがめられているのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 1049464
+      }
+    },
+    {
+      "id": "2452",
+      "name": "リヴァイアサン",
+      "text": "狙った獲物を海中に引きずり込むとされる\nリヴァイアサンによる事故の話は多く、\n船乗りたちからは悪魔のように思われている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 37,
+        "totalPrize": 2937794
+      }
+    },
+    {
+      "id": "2453",
+      "name": "ヤマト",
+      "text": "ナーガ種の身体には、ドラゴンの血が流れている\nヤマトは、その特徴が強く発現したモンスター\nではないかと、研究者たちは予想している",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 7,
+        "totalPrize": 428847
+      }
+    },
+    {
+      "id": "2502",
+      "name": "マグフロッグ",
+      "text": "ドラゴンの魂を宿している、カワズモー種\n辛抱強く、熱さへの耐性も非常に高いので\n短い時間であれば、マグマの海も泳いでしまうらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 711155
+      }
+    },
+    {
+      "id": "2504",
+      "name": "メカエル",
+      "text": "メカのカエルだからメカエル\n異国の競技で勝利するために開発されたらしいが、\nメカの参加は禁止だったようで、お払い箱になった",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 4,
+        "totalPrize": 430466
+      }
+    },
+    {
+      "id": "2510",
+      "name": "ハムノフジ",
+      "text": "カワズモー種の中では珍しく、\nふさふさした毛をまとったモンスター\n愛好家も多く、丸っとしたフォルムがたまらないのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 34,
+        "bondMax": false,
+        "raiseCount": 2,
+        "totalPrize": 60484
+      }
+    },
+    {
+      "id": "2516",
+      "name": "サクラガエル",
+      "text": "見た目によらずすばしっこく、\n桜吹雪のように舞って相手を倒す。異国の競技では\n多種多様なわざを持ち「わざの市場」と呼ばれた",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 8,
+        "totalPrize": 1029768
+      }
+    },
+    {
+      "id": "2521",
+      "name": "クサズモー",
+      "text": "南国のほうから異国の競技に参加したモンスター\n明るい性格で人気だが、\n戦いのスタイルが単調でつまらないと言われることも",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 9,
+        "bondMax": false,
+        "raiseCount": 4,
+        "totalPrize": 244947
+      }
+    },
+    {
+      "id": "2525",
+      "name": "カワズモー",
+      "text": "異国に伝わる競技に心をうばわれ、\nトレーニングを重ねている\n正々堂々戦うかと思いきや、\n突然バクダンを投げつけてくるのが怖い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 2,
+        "bondMax": false,
+        "raiseCount": 1,
+        "totalPrize": 102007
+      }
+    },
+    {
+      "id": "2528",
+      "name": "イチゴエル",
+      "text": "とある果実が大好きなモンスター\n果実を食べるのはもちろん、そのおいしさを\n知ってもらおうと布教活動に明け暮れているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 53,
+        "totalPrize": 1784050
+      }
+    },
+    {
+      "id": "2531",
+      "name": "ナリキロッグ",
+      "text": "シルクハットとステッキがトレードマークの、カワズモー種\n同じ紳士（？）として、モッチー種のジェントルには\n密かにライバル意識を持っているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 34,
+        "totalPrize": 2269540
+      }
+    },
+    {
+      "id": "2550",
+      "name": "ヨコヅナ",
+      "text": "異国の競技で頂点を極めたものだけが、\nヨコヅナの称号を得られる\n当時は心身ともにキレキレだったが、今は体力の限界らしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 10,
+        "totalPrize": 584233
+      }
+    },
+    {
+      "id": "2580",
+      "name": "ルートヴィッヒ",
+      "text": "高いスモウの技術と、芸術を愛する心を合わせ持つ\nカワズモーは、ルートヴィッヒに成長するらしい\n歌劇が大好きなため『かえるのうた』を特に好んで使う",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 1173179
+      }
+    },
+    {
+      "id": "2608",
+      "name": "アラクネ",
+      "text": "歩くためとは別に、複数の足が生えている\nこれは獲物を捕らえるための武器だという説もあるが、\n実際に見た者はいないようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 22,
+        "totalPrize": 2417413
+      }
+    },
+    {
+      "id": "2609",
+      "name": "セイラン",
+      "text": "キュービ種いちの速さを誇っており、\n走る姿はまるで疾風のよう。頼もしいのだが、\nその脚力をイタズラにばかり使用するのが玉にきず",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 37,
+        "totalPrize": 5691472
+      }
+    },
+    {
+      "id": "2613",
+      "name": "センリ",
+      "text": "東の国で初めて発見された、ニャーの血を引くキュービ種\n人懐っこいが、とても気まぐれでイタズラ好き",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 38,
+        "totalPrize": 3596716
+      }
+    },
+    {
+      "id": "2614",
+      "name": "アマテラス",
+      "text": "名は太陽の神を意味し、気高く強い信念を持っている\n真面目な性格をしているが、気ままにフラッと遠出をして\n困らせることも",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 69,
+        "totalPrize": 6532430
+      }
+    },
+    {
+      "id": "2620",
+      "name": "ハスタ",
+      "text": "子どもを手招きする様子が目撃されており、\n誘いに応じた者は神隠しにあうと恐れられている\nしかし、実はただ遊びたいだけらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 96,
+        "totalPrize": 12227935
+      }
+    },
+    {
+      "id": "2626",
+      "name": "キュービ",
+      "text": "美しい女性の姿に９つのしっぽを持つモンスター\n多くの男性ブリーダーが育成中に心をうばわれてしまう\n昔は神獣としてあつかわれていたようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 42,
+        "totalPrize": 4046522
+      }
+    },
+    {
+      "id": "2628",
+      "name": "エンキドゥ",
+      "text": "自然を愛する心優しい性格の持ち主\n尻尾に生えた真っ赤な果実は\n甘くておいしいとウワサになっているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 37,
+        "totalPrize": 1223616
+      }
+    },
+    {
+      "id": "2629",
+      "name": "オロチ",
+      "text": "美しい見た目に反して気性が荒く、大酒飲みの神霊だが\n困っている人やモンスターに手を差し伸べる優しさも持つ\nちなみに、尻尾のリュウは８匹とも性格が異なるらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 57,
+        "totalPrize": 3731450
+      }
+    },
+    {
+      "id": "2650",
+      "name": "シュナ・リゾート",
+      "text": "とても清楚で美しい、キュービ種のモンスター\n裁縫と料理が大得意で、気立ても良いが\n本気で怒ると、とんでもなくコワイらしい…",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 54,
+        "totalPrize": 1827521
+      }
+    },
+    {
+      "id": "2651",
+      "name": "オリヒメ",
+      "text": "星の海から舞い降りて来たと言われている\nとても素直なキュービ種のモンスター\n羽衣には、自在に空を飛ぶ力があるとウワサされている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 170,
+        "totalPrize": 15510722
+      }
+    },
+    {
+      "id": "2652",
+      "name": "恐山アンナ",
+      "text": "可憐な姿で人を引き付けるも、きげんを取りに来た人間に\nこびもなつきもせず、用が済んだら姿を消す\nあるモンスターにだけ、心を許す姿を見せるらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 91,
+        "totalPrize": 4520813
+      }
+    },
+    {
+      "id": "2653",
+      "name": "ハクタク・妖",
+      "text": "美しく知性にあふれるモンスター\n人の言葉を理解していると思われることも多い\nハクタク・妖に会うと、よいことが起きるとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 89,
+        "totalPrize": 9759163
+      }
+    },
+    {
+      "id": "2654",
+      "name": "メデューサ",
+      "text": "腰元から９匹のヘビが生えている\n男性ブリーダーを誘わくすることは少ないが、\nその分負けず嫌いで、しっと心や復しゅう心が強い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 85,
+        "totalPrize": 7629188
+      }
+    },
+    {
+      "id": "2690",
+      "name": "タマモノマエ",
+      "text": "『ロード』と呼ばれる、王者の才覚を宿したモンスター\nバトルのセンスは、他のキュービ種たちを圧倒するが\n傲慢で冷酷な気性のため、育成は困難を極める",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 190,
+        "totalPrize": 18901909
+      }
+    },
+    {
+      "id": "2701",
+      "name": "ラブラブセイジン",
+      "text": "みんなに愛されるピクシーと同化した姿\n恋愛に興味があるようで、女性たちと一緒に\n恋バナで盛り上がっている姿をよく見かける",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 16,
+        "totalPrize": 1402732
+      }
+    },
+    {
+      "id": "2715",
+      "name": "メタゾール",
+      "text": "スエゾーと同化して感情表現が豊か\nかしこさが高いが、ひねくれていて警戒心が非常に強い\n笑顔で接すると信頼を得やすいらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 48,
+        "totalPrize": 3441066
+      }
+    },
+    {
+      "id": "2721",
+      "name": "ステルナー",
+      "text": "心優しいプラントと姿も同化している\n自然を大切にしており、ゴミの分別に厳しい\n朝の水浴びを日課としている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 58,
+        "totalPrize": 7697355
+      }
+    },
+    {
+      "id": "2727",
+      "name": "メタルナー",
+      "text": "感情表現をあまり持たず表情に乏しいが\nモンスターや人間との交流には積極的\n他者に直接メッセージを送ることもできる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 219,
+        "totalPrize": 20083465
+      }
+    },
+    {
+      "id": "2750",
+      "name": "プレゼンター",
+      "text": "１２月４週の、人々の幸せの理由を探るメタルナー種\n夜、モミの木のような飛行形態に変形して\n人間たちにプレゼントを配って回る姿が目撃されている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 67,
+        "totalPrize": 1633851
+      }
+    },
+    {
+      "id": "2751",
+      "name": "マホウビン",
+      "text": "体内で生成されたジュースを配るのが好きな\n風変わりなメタルナー種\nジュースが空になると、元気をなくしてしまうらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 16,
+        "totalPrize": 1751498
+      }
+    },
+    {
+      "id": "2809",
+      "name": "ウルズ",
+      "text": "人間の開拓によって住みかを奪われた、妖精と大きな獣が\n手を取り合い、ウルズが誕生したと言われている\n静寂と孤独を求めて、雪山の奥深くで生活している",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 89,
+        "totalPrize": 5821213
+      }
+    },
+    {
+      "id": "2813",
+      "name": "パッチニャーコ",
+      "text": "好奇心が強く、よく色々なものを追いかけている\n動き回ってぬいぐるみの体がほつれる度に\n自分たちで縫い直しているのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 717337
+      }
+    },
+    {
+      "id": "2823",
+      "name": "グレモリ",
+      "text": "ワームの性質を宿したイタズラっ子\n真っ黒な両目はほとんど見えず\n代わりに触覚を使って周囲を確認する",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 37,
+        "totalPrize": 1435289
+      }
+    },
+    {
+      "id": "2827",
+      "name": "ワンフォー",
+      "text": "探求心が強く好奇心おうせい\n手に持った探査機で何でも調べないと気がすまない\n調べた結果はすべて遠い星にいるメタルナーに送っている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 22,
+        "totalPrize": 2307934
+      }
+    },
+    {
+      "id": "2828",
+      "name": "ユグドラシル",
+      "text": "むじゃきなユグとのんびり屋のドラシルは\n森の奥地でひっそりと生息している\n人里に降りてくることはなく、常に一対で行動する",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 49,
+        "totalPrize": 2779314
+      }
+    },
+    {
+      "id": "2850",
+      "name": "キング",
+      "text": "容姿はキングに似ており、常にぬいぐるみと行動している\n一説では、別世界の妖精王の力が宿っているため\n神器『シャスティフォル』のレプリカを自在に操れるのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 46,
+        "totalPrize": 5718091
+      }
+    },
+    {
+      "id": "2851",
+      "name": "メルホイップ",
+      "text": "甘い香りを漂わせる、ユグドラシル種のモンスター\n普段は白いホイップクリームを愛用しているが、\n本当はチョコクリームを使ったスイーツが一番得意だとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 46,
+        "totalPrize": 3215601
+      }
+    },
+    {
+      "id": "2852",
+      "name": "モモン&ハムスケ",
+      "text": "騎士とジャンガリアンハムスターのような魔獣のコンビ\n勇猛果敢で、鍛錬も欠かさない、武人の鑑のようなペア\nバトルでも、息の合ったコンビネーションで敵を圧倒する",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 26,
+        "totalPrize": 1370253
+      }
+    },
+    {
+      "id": "2906",
+      "name": "ウロボロス・恐",
+      "text": "古来から生息しているとされるモンスター\nこの世界を長く見守り続けており\n人間のおろかな行いをとても嫌っている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 58,
+        "totalPrize": 2645718
+      }
+    },
+    {
+      "id": "2914",
+      "name": "セキリュウ",
+      "text": "尻尾にヒノトリを思わす炎をまとっており\n優雅に佇む姿が美しいモンスター\n耳の横に小さな羽が生えている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 24,
+        "totalPrize": 1308385
+      }
+    },
+    {
+      "id": "2920",
+      "name": "ネプチューン",
+      "text": "神秘的で美しい姿から『水神』とうたわれている\n体のヒレは、光源により様々な色に変色し\n昼と夜で異なる印象を与えるのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 3,
+        "totalPrize": 283912
+      }
+    },
+    {
+      "id": "2928",
+      "name": "ティアマト",
+      "text": "ティアマトの通った場所は\n神聖なオーラで植物の成長を促すと信じられている\n穏やかな反面、すさまじい力を秘めているのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 658632
+      }
+    },
+    {
+      "id": "2929",
+      "name": "シンリュウ",
+      "text": "主に東方の国に生息する神聖なモンスター\n長いヒゲが特徴的で、抜け落ちたヒゲは縁起物として\n人気があり、高値で取引されている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 19,
+        "totalPrize": 920630
+      }
+    },
+    {
+      "id": "2950",
+      "name": "メリオダス・魔神",
+      "text": "別世界の魔神族の力を宿したシンリュウ種\n恐ろしげな雰囲気に見合った強大な能力を持っているが\n制御が難しく暴走してしまうことがあるのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 41,
+        "totalPrize": 3092123
+      }
+    },
+    {
+      "id": "2951",
+      "name": "メリオダス",
+      "text": "メリオダスをほうふつとさせる容姿をしており\n別世界の神器『ロストヴェイン』のレプリカをくわえている\n穏やかな雰囲気だが、恐ろしい力を秘めているのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 25,
+        "totalPrize": 1595987
+      }
+    },
+    {
+      "id": "2952",
+      "name": "セイリュウ",
+      "text": "東方の国では「東の方角を守っている」と信じられている\nセイリュウのほかにも「ビャッコ」「スザク」「ゲンブ」と\n呼ばれる、それぞれの方角を守るモンスターがいるらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 21,
+        "totalPrize": 846249
+      }
+    },
+    {
+      "id": "3016",
+      "name": "ハナヨリダンゴ",
+      "text": "肩に広がる桜吹雪がトレードマーク\n手にしているダンゴは武器になるだけでなく\nいざというときの非常食も兼ねているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 21,
+        "totalPrize": 922623
+      }
+    },
+    {
+      "id": "3024",
+      "name": "ラミア",
+      "text": "とがった牙を持ち、大人でも怖がるほど\n気性が荒いモンスターとして知られている\n反面、髪を大切にする乙女な部分もあるのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 80,
+        "totalPrize": 3503468
+      }
+    },
+    {
+      "id": "3030",
+      "name": "キジン",
+      "text": "食事を忘れてのめり込むほどのバトル好き\n一心不乱に戦い続ける姿から\n一部のブリーダー間で狂戦士と呼ばれているのだとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 71,
+        "totalPrize": 2356478
+      }
+    },
+    {
+      "id": "3050",
+      "name": "女型の巨人",
+      "text": "ひとりが好きでクールな性格\n普段は物静かだが、得意の格闘術を披ろうする際には\n生き生きとした熱い一面を見せるそうだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 24,
+        "totalPrize": 1716578
+      }
+    },
+    {
+      "id": "3051",
+      "name": "フラン",
+      "text": "バトルではノコギリを振り回して相手を追い詰める\n恐ろしいキジン種…なのだが、花を好む一面も\n髪飾りは『月下美人』と呼ばれる花に似せているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 17,
+        "totalPrize": 624102
+      }
+    },
+    {
+      "id": "3052",
+      "name": "シオン・リゾート",
+      "text": "『剛力丸』という大太刀を愛用する、キジン種\n黙っていればクールビューティーなのだが\nすごく短気なので、怒るといきなり攻撃してくることも",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 7,
+        "totalPrize": 1208978
+      }
+    },
+    {
+      "id": "3113",
+      "name": "チシャ",
+      "text": "マイペースでつかみどころのない性格\n自由気ままな行動でブリーダーを振り回しては\nその反応を見て楽しんでいる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 46,
+        "totalPrize": 2620453
+      }
+    },
+    {
+      "id": "3117",
+      "name": "トリックン",
+      "text": "ゴーストに、ジョーカーが乗り移った姿\n悪だくみに長けているため、様々な手法でモンスターや\n人間をだましては楽しんでいるようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 3,
+        "totalPrize": 483665
+      }
+    },
+    {
+      "id": "3131",
+      "name": "ゴースト",
+      "text": "手品師のようなシルクハットとステッキを持っている\n人を驚かせることが大好きだが、\n見た目がかわいすぎて、あまり驚いてもらえないとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 11,
+        "totalPrize": 860863
+      }
+    },
+    {
+      "id": "3150",
+      "name": "スプーキー",
+      "text": "ゴーストの魂がカカシに乗り移ったことで\nスプーキーが生まれたと言われている\n性格は陽気で、最近はルーレットにハマっているとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 20,
+        "totalPrize": 881683
+      }
+    },
+    {
+      "id": "3151",
+      "name": "メレンゲ",
+      "text": "手品とお菓子作りをこよなく愛する、ゴースト種\n『シェフ』と呼ばれるゴースト種とは仲良しだったが\n食べ物の好みが合わず、別の道を進むことにしたらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 11,
+        "totalPrize": 665985
+      }
+    },
+    {
+      "id": "3209",
+      "name": "セリアン",
+      "text": "ライガーの魂と混ざったためか、主人に対してとても忠実\nイタズラ好きなキュービ種のセイランとは\n非常に仲が悪いので、一緒に面倒を見る際は要注意",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 79,
+        "totalPrize": 722289
+      }
+    },
+    {
+      "id": "3213",
+      "name": "ドリーミィ",
+      "text": "イルミネ種のモンスターで、ニャーニャー人形に\nそっくりな質感の身体を持つ\n見た目もかわいらしく、若い女性を中心に大人気",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 28,
+        "totalPrize": 2385934
+      }
+    },
+    {
+      "id": "3219",
+      "name": "ジェリーヌ",
+      "text": "かわいさを求めたゲルが変身した姿\n甘え上手で、自分の容姿に自信を持っているため\nときおり、かわいい仕草でおねだりをしてくる",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 21,
+        "totalPrize": 1915216
+      }
+    },
+    {
+      "id": "3232",
+      "name": "イルミネ",
+      "text": "月明かりが見える静かな場所に生息している\n影に潜んで行動することが得意なため\nボディーガードとして重宝されることが多い",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 94,
+        "totalPrize": 10233275
+      }
+    },
+    {
+      "id": "3290",
+      "name": "ワルキューレ",
+      "text": "王者の才覚を宿した、イルミネ種\n北国では、神の使いだと信じられており\n戦士たちの魂を守る存在として、敬われている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 53,
+        "totalPrize": 1663964
+      }
+    },
+    {
+      "id": "3314",
+      "name": "ミカエル",
+      "text": "極めて高い戦闘力と、慈悲深い心を宿したアーク種\nヒノトリ種の血を引いており、炎を自在に操れる\nミカエルの理想の姿は「紅蓮の翼を持つ、正義の執行者」",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 12,
+        "totalPrize": 1277339
+      }
+    },
+    {
+      "id": "3317",
+      "name": "イブリース",
+      "text": "アーク種が変身できる時間は、非常に短い\nそうした不都合に行き場のない恨みを募らせ\n自らを生み出したジョーカーへの復讐を狙っている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 86,
+        "totalPrize": 6172349
+      }
+    },
+    {
+      "id": "3321",
+      "name": "ドライアド",
+      "text": "普段はのんびりした性格だが、自然を破壊する者に\n対しては、美しい女性の姿に変化して勇敢に立ち向かう\nエコロガーデアン、テロルシザースと仲がいい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 49,
+        "totalPrize": 4739239
+      }
+    },
+    {
+      "id": "3333",
+      "name": "アーク",
+      "text": "アーク種はバトルのとき、『理想の姿』に変身するのだが\nどんな姿に変身するかは、種類によって様々\n純正のアークは、美しい天使の姿に憧れているようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 166,
+        "totalPrize": 15059846
+      }
+    },
+    {
+      "id": "3350",
+      "name": "ハニエル",
+      "text": "オシャレな上に、とってもキザなアーク種\n多くの女性をメロメロにするほどの美男に変化するが\n自分以上のイケメンには対抗意識を燃やすとか",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 180,
+        "totalPrize": 15336321
+      }
+    },
+    {
+      "id": "3351",
+      "name": "ヴァンパイア",
+      "text": "アーク種の中では、かなり邪悪なモンスター\n「噛みついた人間の精神を支配してしもべにしてしまう」\nという伝承があり、人々から恐れられている",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 9,
+        "totalPrize": 540496
+      }
+    },
+    {
+      "id": "3380",
+      "name": "ディアブロ",
+      "text": "異世界では『原初の悪魔の一柱（ヒトリ）』とも\n言われている悪魔の似姿…なのだが、物腰は穏やか\nリムルのことが、とにかく大好きなようだ",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 116,
+        "totalPrize": 11340751
+      }
+    },
+    {
+      "id": "3406",
+      "name": "シン",
+      "text": "緑の多い場所を特に好む、ザン種のモンスター\nブレードのような大きな腕を器用に操って\n密林に生い茂る草をかき分けて進む",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 3,
+        "totalPrize": 435590
+      }
+    },
+    {
+      "id": "3408",
+      "name": "レツ",
+      "text": "水中戦で無敵の強さを誇るアローヘッドに\nとても強い憧れを抱いており\nバトルだけでなく、泳ぎも毎日練習しているらしい",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 6,
+        "totalPrize": 152270
+      }
+    },
+    {
+      "id": "3434",
+      "name": "ザン",
+      "text": "ヒトの目で追うこともできない素早さと\n高い攻撃力を併せ持った、恐ろしいモンスター\nその強さを恐れられ、かつてトチカ人に封印されていた",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 11,
+        "totalPrize": 1010811
+      }
+    },
+    {
+      "id": "3490",
+      "name": "フウマ",
+      "text": "王者の才覚を宿したザン種で、古代の東の国の戦争では\n『フウマ軍団』が猛威を振るったと言われている\n冷酷だが、主人と認めたブリーダーの命令には忠実に従う",
+      "capturedAt": "2026-12-01",
+      "provider": "運営者",
+      "record": {
+        "bondLevel": 50,
+        "bondMax": true,
+        "raiseCount": 25,
+        "totalPrize": 1381436
       }
     }
   ]
