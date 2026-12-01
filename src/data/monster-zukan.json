@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "ゲーム内「モンスター図鑑」の文章（全文・原文のまま）と運営者の育成記録。手で編集せず src/data/_source/monster-zukan.tsv を直して scripts/import-monster-zukan-tsv.js を実行する。",
+  "note": "ゲーム内「モンスター図鑑」の文章（全文・原文のまま）。CMSの monster_zukan シートが正で、モンスター公開でGASが書き出す。手で編集しない。",
   "monsters": [
     {
       "id": "0101",

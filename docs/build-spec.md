@@ -31,6 +31,8 @@
   入力に `src/data/monster-zukan.json`（TSVから生成）を追加（1章）。インデックス条件（3-1）は変えない。
 - 2026-12-01 改訂（P-008-4）：モンスター図鑑を「基礎データ」枠の中（特徴の下、h3）へ移し、
   おすすめ編成を関連リンクの直前へ下げた（5-2・5-14）。育成記録は掲載しない（5-14）。
+- 2026-12-01 改訂（P-008-4 CMS化）：monster-zukan.json をCMS管理へ移した（GASのシート `monster_zukan` からモンスター公開で書き出す）。
+  TSVと取り込みスクリプトを撤去し、検査28を「JSONが規則どおりの形か」に置き換えた（5-14）。ページの図鑑の段は変えない。
 仕様に書かれていない挙動を追加しないこと。判断が必要な箇所は実装せず報告すること。
 
 ---
@@ -65,7 +67,7 @@
 | `cards/cards-data.js` | 旧fragment URL用の互換データ。既存91件は保持し、CMS追加カードの正にはしない（`dist`/`terrain`は参照しない） | 91 |
 | `src/data/assist-aptitudes.json` | `assist.html`の距離・地形filter用（手入力の上書き。無ければCMSのイベント2から読む） | 41 |
 | `src/data/monster-basics.json` | 素質・特徴・地形適性・間合い適性（任意。TSVから生成。5-11） | 動的（2026-09-17: 6） |
-| `src/data/monster-zukan.json` | ゲーム内「モンスター図鑑」の文章と運営者の育成記録（任意。`src/data/_source/monster-zukan.tsv` から生成。5-14） | 動的（2026-11-30: 2） |
+| `src/data/monster-zukan.json` | ゲーム内「モンスター図鑑」の文章と運営者の育成記録（任意。CMSのシート `monster_zukan` からモンスター公開で書き出す。5-14） | 動的（2026-12-01: 354） |
 | `style.css` | 既存スタイル。共通の `page-breadcrumb` を定義 | – |
 
 ### 入力の整合性チェック（起動時に実行し、違反があれば即失敗）
@@ -837,23 +839,33 @@ for f in img/blood/*.png; do s=$(basename "$f" .png); sips -s format jpeg -s for
 ゲーム内「モンスター図鑑」の文章（1体60〜80字ほど）と、運営者が実際に育てた記録（絆レベル・育成回数・累計賞金額）を
 詳細ページに載せる。図鑑の文章は他サイトに無く、育成記録は運営者だけが持つ一次データ。
 
-**2026-12-01〜 育成記録は掲載しない（責任者の判断）。** TSVの育成記録の3列は全体を空欄にし、図鑑の文章だけを載せる。
-記録の段を出す仕組み（下の「運営者の育成記録」）は残してあり、記録が空の体には段が出ない。
+**2026-12-01〜 育成記録は掲載しない（責任者の判断）。** CMSのシート・入力欄に育成記録の列は無く、図鑑の文章だけを載せる。
+記録の段を出す仕組み（下の「運営者の育成記録」）は build.js と `src/lib/monster-zukan.js` に残してあり、記録が無い体には段が出ない。
 
 - 置き場所：「基礎データ」枠の中、特徴の下に h3「モンスター図鑑」（5-2。2026-12-01 P-008-4）。基礎データの無い体は h2 の単独の節。図鑑データの無い体は出さない
-- 入力：`src/data/_source/monster-zukan.tsv`（1体1行。列は `id name text bondLevel raiseCount totalPrize capturedAt provider`）
-  → `node scripts/import-monster-zukan-tsv.js` → `src/data/monster-zukan.json`。JSONは手で編集しない。
-  規則は `src/lib/monster-zukan.js`（id と name が `monster-ids.json` と一致・文章は空でなくHTMLを含まない・
-  育成記録は3つとも埋めるか全部空・育成記録は provider が「運営者」の体だけ・同じ体は1行）
+- 入力（2026-12-01〜・P-008-4）：CMS（GAS管理画面）のシート `monster_zukan`（1体1行。列は
+  `id name text capturedAt provider providerConsentAt lastEditor editedAt`）が正。
+  モンスター編集画面の「モンスター図鑑」欄で1体ずつ、「図鑑」タブの「候補JSONを貼り付け」でまとめて入れる。
+  モンスター公開（`api_monPublish`）で `_cms/gas/70_zukan.gs` が `src/data/monster-zukan.json` を書き出し、
+  同じ1コミットで `cms/publish` → generate-ids → ID照合 → build.js → verify.js → main。シートが空の間は書き出さず main のJSONを残す。
+  JSONは手で編集しない。`scripts/verify-cms-source.js` の許可リストに入っている
+- 規則は `src/lib/monster-zukan.js`（id と name が `monster-ids.json` と一致・文章は空でなくHTML・タブを含まない・同じ体は1行・ID順）。
+  GASの `70_zukan.gs` も同じ規則で保存時に止め、入れられるのは main の `monster-ids.json` にある（採番が確定した）体だけ。GASは育成記録を書き出さない。
+  provider が運営者以外の体は「本人の了解済み」の確認がないと保存できない（確認日時を `providerConsentAt` に残す。JSONには出さない）
+- 候補の検査：スキル `monster-zukan-capture` の候補TSV（改行は `\n`。育成記録の3列は空欄）を
+  `node scripts/check-zukan-payload.js <tsv> --emit <json>` で検査し（育成記録が入っていればFAIL）、
+  新規・上書き・変化なしを見てから、出たJSON（`kind: lmf-monster-zukan`）を管理画面へ貼る
 - 文章：ゲームの表示のまま全文を `<blockquote>` で引用し、改行も `<br>` でそのまま残す。書き換え・要約・言い換えをしない。
-  TSVでは改行を `\n` と書く。すぐ下に出典「出典：LINE：モンスターファーム ゲーム内『モンスター図鑑』より」。
+  候補TSVでは改行を `\n` と書く。すぐ下に出典「出典：LINE：モンスターファーム ゲーム内『モンスター図鑑』より」。
   運営者以外から文章の提供を受けた体（未所持の体）は、出典の後ろに「（図鑑の文章の提供：<provider>さん）」
 - 運営者の育成記録（h3）：絆レベル（`Lv.50（MAX）`。TSVの `bondLevel` は `50` か `50MAX`）・育成回数（`26回`）・
   累計賞金額（`629,336`。単位は画面に無いので付けない）と「<capturedAt>時点」。記録の無い体は段ごと出さない
 - 見た目：既存のクラス（`.basics-block`・`.basics-title`・`.basics-summary`・`.basics-note`・`.expl-body`）だけを使い、CSSは足さない
 - インデックス条件（3-1）・noindex・sitemap・広告の扱いは変えない
-- 検査：`scripts/verify.js` 検査28（JSONとTSVの一致、図鑑データのある体だけに節があること、引用が全文一致すること、
-  出典・撮影日・育成記録の段の有無）。検査27が節の順番を見る。規則の単体テストは `node scripts/test-monster-zukan.js`
+- 検査：`scripts/verify.js` 検査28（JSONを規則に通して作り直したものと一致すること＝並び・項目・note も含めて形が正しいこと、
+  TSVと取り込みスクリプトが残っていないこと、CMS公開の許可リストにあること、GASの note が規則と同じこと、
+  図鑑データのある体だけに節があること、引用が全文一致すること、出典・撮影日・育成記録の段の有無）。検査27が節の順番を見る。
+  規則の単体テストは `node scripts/test-monster-zukan.js`、GASを模擬シートで動かすテストは `node scripts/test-zukan-gas.js`
 - 撮影：`tools/mirror-capture/` の撮影モード `zukan` と自動撮影 `zukancap.py`。読み取りはスキル `monster-zukan-capture`
 
 ### 5-4. sitemap.xml の再生成

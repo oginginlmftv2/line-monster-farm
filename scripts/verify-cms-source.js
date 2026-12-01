@@ -8,6 +8,8 @@ const TEXT_SOURCE_FILES = new Set([
   'src/data/monsters-editorial.json',
   // モン類の文（P-004 b）。GASの mon_types シートからモンスター公開で書き出す
   'src/data/taxonomy.json',
+  // モンスター図鑑（P-008-4）。GASの monster_zukan シートからモンスター公開で書き出す
+  'src/data/monster-zukan.json',
 ]);
 const IMAGE_PATH = /^monster\/[0-9]{4}\.(jpg|png|webp)$/i;
 const GENERATED_FILES = new Set([

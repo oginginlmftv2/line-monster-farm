@@ -19,6 +19,7 @@ jobs:
       - run: node scripts/verify.js
       - run: node scripts/test-verify-cms-source.js
       - run: node scripts/test-mon-type-gas.js
+      - run: node scripts/test-zukan-gas.js
       - run: node scripts/test-verify-assist-cms.js
       - run: node scripts/test-github-app-auth.js
       - run: node scripts/test-sitemap-lastmod.js

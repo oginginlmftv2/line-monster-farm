@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * モンスター図鑑のTSV取り込みの規則を確かめる（P-008-2）。本番のJSONは書き換えない。
+ * モンスター図鑑の規則（候補TSVの読み取り・JSONの作り直し）を確かめる（P-008-2・P-008-4）。本番のJSONは書き換えない。
+ * 同じ規則を _cms/gas/70_zukan.gs も持つ。
  *   node scripts/test-monster-zukan.js
  */
 
@@ -53,5 +54,30 @@ assert(has(build(
   ['0115', 'スエコ', 'ぶん', '', '', '', '2026-11-15', '運営者'],
 ).errors, '重複'));
 assert(has(lib.buildDb('name\tid\n', idsJson).errors, 'ヘッダー'));
+
+// 文章のタブは止める（CMSの入力欄・候補TSVのどちらでも）
+{
+  const errors = [];
+  lib.rowToEntry({ _at: 't', id: '0115', name: 'スエコ', text: 'ぶ\tん', capturedAt: '2026-11-15', provider: '運営者' }, idsJson, errors);
+  assert(has(errors, 'タブ'));
+}
+
+// JSON → 行 → JSON で元に戻る（verify.js 検査28・GASの書き出しと同じ形）
+{
+  const { db } = build(
+    ['0155', 'ミーア', 'いち\\nに', '50MAX', '19', '556,278', '2026-11-15', '運営者'],
+    ['0115', 'スエコ', 'ぶん', '', '', '', '2026-12-01', 'たろう'],
+  );
+  const again = lib.normalizeDb(JSON.parse(JSON.stringify(db)), idsJson);
+  assert.deepStrictEqual(again.errors, []);
+  assert.strictEqual(JSON.stringify(again.db), JSON.stringify(db), '作り直しても同じ');
+  assert.strictEqual(db.note, lib.NOTE);
+  assert.deepStrictEqual(lib.entryToRow(db.monsters[1], 'x').bondLevel, '50MAX');
+  assert.strictEqual(lib.entryToRow(db.monsters[1], 'x').totalPrize, '556278', '行へ戻すときカンマは付けない');
+  // 並びが崩れたJSONは、作り直すと形が変わる（検査28がFAILにする）
+  const shuffled = { ...db, monsters: [...db.monsters].reverse() };
+  assert.notStrictEqual(JSON.stringify(lib.normalizeDb(shuffled, idsJson).db), JSON.stringify(shuffled));
+  assert(has(lib.normalizeDb({ monsters: null }, idsJson).errors, '配列'));
+}
 
 console.log('test-monster-zukan: OK');
