@@ -61,16 +61,18 @@ function zukanCheckPaste(){
   });
   html+='</table>';
   if(others.length)html+='<label class="zukan-box" style="display:block"><input type="checkbox" id="zukan_consent"> 次の提供者は、名前をページに載せることを本人が了解済みです：'+esc(others.join('、'))+'</label>';
+  // 確認は confirm() を使わずページの中のチェックで取る（ダイアログは見落としやすく、ブラウザ操作の自動化も止める）
+  html+='<label class="zukan-box" style="display:block;margin-top:6px"><input type="checkbox" id="zukan_ok"> 上の'+payload.rows.length+'体をシートへ取り込む</label>';
   el('zukan_preview').innerHTML=html;
   ZUKAN_UI.payload=payload;ZUKAN_UI.needsConsent=others.length>0;
   el('zukan_btnImport').disabled=false;
-  show(payload.rows.length+'体を確かめました。内容を見てから「取り込む」を押してください。',false);
+  show(payload.rows.length+'体を確かめました。内容を見て「取り込む」のチェックを入れてから「取り込む」を押してください。',false);
 }
 function zukanImport(){
-  if(!ZUKAN_UI.payload)return;
+  if(!ZUKAN_UI.payload){show('先に「確かめる」を押して、取り込む内容を見てください。',true);return;}
   var consent=ZUKAN_UI.needsConsent?el('zukan_consent').checked:false;
   if(ZUKAN_UI.needsConsent&&!consent){show('運営者以外の提供者がいます。本人の了解を確かめてチェックを入れてください。',true);return;}
-  if(!confirm(ZUKAN_UI.payload.rows.length+'体をシートへ取り込みます。よろしいですか？'))return;
+  if(!el('zukan_ok').checked){show('プレビューの下の「上の'+ZUKAN_UI.payload.rows.length+'体をシートへ取り込む」にチェックを入れてください。',true);return;}
   var payload=JSON.parse(JSON.stringify(ZUKAN_UI.payload));payload.consent=consent;
   call('api_zukanImport',[payload],function(result){
     var c=result.counts;
@@ -132,9 +134,16 @@ function zukanSaveMonster(){
     show('図鑑を保存しました。サイトへの反映は公開タブの「モンスターを公開」で行います。',false);
   });
 }
+// 消すときも confirm() を使わず、1回目の押下でボタンを「もう一度押すと消す」に変える（10秒で元に戻す）
 function zukanDeleteMonster(){
-  var m=ZUKAN_UI.mon;
-  if(!confirm(m.name+'の図鑑をシートから消します。次の公開でページの「モンスター図鑑」の節が無くなります。よろしいですか？'))return;
+  var m=ZUKAN_UI.mon,button=el('zukan_btnDelete');
+  if(!ZUKAN_UI.deleteArmed){
+    ZUKAN_UI.deleteArmed=true;button.textContent='もう一度押すと'+m.name+'の図鑑を消す';
+    show('次の公開でページの「モンスター図鑑」が無くなります。消すなら、もう一度押してください。',true);
+    setTimeout(function(){ZUKAN_UI.deleteArmed=false;var b=el('zukan_btnDelete');if(b)b.textContent='図鑑を消す';},10000);
+    return;
+  }
+  ZUKAN_UI.deleteArmed=false;
   call('api_zukanDelete',[{id:m.id,baseEditedAt:m.row.editedAt}],function(){
     m.row=null;delete ZUKAN_UI.byId[m.id];
     zukanRenderMonster();
