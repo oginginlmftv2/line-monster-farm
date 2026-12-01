@@ -13,6 +13,7 @@ const zukanText = fs.readFileSync(path.join(repo, 'src/data/monster-zukan.json')
 const zukanJson = JSON.parse(zukanText);
 const idsJson = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/monster-ids.json'), 'utf8'));
 const lib = require('../src/lib/monster-zukan');
+const TODAY = '2099-12-31';
 
 // SpreadsheetAppのシートを2次元配列で模擬する（1始まりの行・列）
 function mockSheet(rows) {
@@ -45,7 +46,8 @@ function loadGas(sheet) {
   const context = {
     console,
     JSON,
-    Utilities: { formatDate: (_, __, pattern) => (pattern === 'yyyy-MM-dd' ? '2026-12-01' : `2026-12-01T10:00:${String(clock++).padStart(2, '0')}+09:00`) },
+    // 「今日」は本物の main の撮影日より必ず後にする（固定の日付だと、その翌日に撮った体で取り込みが「未来」と落ちる）
+    Utilities: { formatDate: (_, __, pattern) => (pattern === 'yyyy-MM-dd' ? TODAY : `${TODAY}T10:00:${String(clock++).padStart(2, '0')}+09:00`) },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   };
   vm.createContext(context);
@@ -107,7 +109,7 @@ throwsWith(() => gas.api_zukanSave({ ...base, provider: 'たろう', baseEditedA
 throwsWith(() => gas.api_zukanSave({ ...base, text: 'a<b>', baseEditedAt: now() }), '< >');
 throwsWith(() => gas.api_zukanSave({ ...base, text: 'a\tb', baseEditedAt: now() }), 'タブ');
 throwsWith(() => gas.api_zukanSave({ ...base, text: ' \n ', baseEditedAt: now() }), '空');
-throwsWith(() => gas.api_zukanSave({ ...base, capturedAt: '2099-01-01', baseEditedAt: now() }), '未来');
+throwsWith(() => gas.api_zukanSave({ ...base, capturedAt: '2100-01-01', baseEditedAt: now() }), '未来');
 throwsWith(() => gas.api_zukanSave({ ...base, capturedAt: '12/1', baseEditedAt: now() }), 'YYYY-MM-DD');
 throwsWith(() => gas.api_zukanSave({ ...base, name: 'だれか', baseEditedAt: now() }), `id ${sample.id} は`);
 throwsWith(() => gas.api_zukanSave({ ...base, id: '9999', baseEditedAt: '' }), '公開済みのモンスターにありません');
