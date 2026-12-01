@@ -9,6 +9,9 @@ description: ゲーム内「モンスター図鑑」のスクリーンショッ�
 `src/data/monster-zukan.json` を作る。詳細ページの「モンスター図鑑」節（基礎データの次）に出る。
 Vision APIは使わず、**画像は自分で読む。**
 
+**2026-12-01〜 育成記録（絆レベル・育成回数・累計賞金額）は掲載しない（責任者の判断）。** TSVの `bondLevel` `raiseCount` `totalPrize` は空欄にし、図鑑の文章だけを入れる。
+読み取り表の絆Lv・育成回数・累計賞金額の列も埋めない。
+
 仕様の正は `docs/build-spec.md` 5-14 と `src/lib/monster-zukan.js`。**このファイルと食い違ったらそちらが正。**
 形は基礎データのスキル `monster-basics-capture` と同じ（照合・TSV・取り込み・ビルド・検査）。
 

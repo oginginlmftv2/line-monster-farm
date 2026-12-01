@@ -836,6 +836,9 @@ for f in img/blood/*.png; do s=$(basename "$f" .png); sips -s format jpeg -s for
 ゲーム内「モンスター図鑑」の文章（1体60〜80字ほど）と、運営者が実際に育てた記録（絆レベル・育成回数・累計賞金額）を
 詳細ページに載せる。図鑑の文章は他サイトに無く、育成記録は運営者だけが持つ一次データ。
 
+**2026-12-01〜 育成記録は掲載しない（責任者の判断）。** TSVの育成記録の3列は全体を空欄にし、図鑑の文章だけを載せる。
+記録の段を出す仕組み（下の「運営者の育成記録」）は残してあり、記録が空の体には段が出ない。
+
 - 置き場所：基礎データ（5-11）の次、評価解説の前（5-2）。図鑑データの無い体は節ごと出さない
 - 入力：`src/data/_source/monster-zukan.tsv`（1体1行。列は `id name text bondLevel raiseCount totalPrize capturedAt provider`）
   → `node scripts/import-monster-zukan-tsv.js` → `src/data/monster-zukan.json`。JSONは手で編集しない。
