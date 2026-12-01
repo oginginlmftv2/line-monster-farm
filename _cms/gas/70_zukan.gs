@@ -1,14 +1,15 @@
-/** モンスター図鑑（ゲーム内「モンスター図鑑」の文章と運営者の育成記録）。P-008-4。
+/** モンスター図鑑（ゲーム内「モンスター図鑑」の文章）。P-008-4。
+ *  育成記録（絆レベル・育成回数・累計賞金額）は 2026-12-01 から掲載しない（責任者の判断）ので、シートにも列を持たない。
  *  シート monster_zukan が正で、モンスター公開のときに src/data/monster-zukan.json として書き出す。
  *  規則はリポジトリの src/lib/monster-zukan.js と同じ（verify.js 検査28が公開時にもう一度確かめる）。
  *  GitHub送信は30_publish.gsだけに置く。ページへの出し方は docs/build-spec.md 5-14。 */
 var ZUKAN_SHEET = 'monster_zukan';
 var ZUKAN_OWNER = '運営者';
-var ZUKAN_NOTE = 'ゲーム内「モンスター図鑑」の文章（全文・原文のまま）と運営者の育成記録。CMSの monster_zukan シートが正で、モンスター公開でGASが書き出す。手で編集しない。';
+var ZUKAN_NOTE = 'ゲーム内「モンスター図鑑」の文章（全文・原文のまま）。CMSの monster_zukan シートが正で、モンスター公開でGASが書き出す。手で編集しない。';
 var ZUKAN_PAYLOAD_KIND = 'lmf-monster-zukan';
 var ZUKAN_LIMITS = { text: 1000, provider: 40, importRows: 500 };
 var ZUKAN_HEADERS = {};
-ZUKAN_HEADERS[ZUKAN_SHEET] = ['id', 'name', 'text', 'bondLevel', 'raiseCount', 'totalPrize', 'capturedAt', 'provider', 'providerConsentAt', 'lastEditor', 'editedAt'];
+ZUKAN_HEADERS[ZUKAN_SHEET] = ['id', 'name', 'text', 'capturedAt', 'provider', 'providerConsentAt', 'lastEditor', 'editedAt'];
 
 function zukanSheet_() {
   var sheet = book_().getSheetByName(ZUKAN_SHEET);
@@ -43,14 +44,11 @@ function zukanReadAll_() {
       id: zukanText_(row[0]) ? pad4_(zukanText_(row[0])) : '',
       name: zukanText_(row[1]),
       text: String(row[2] == null ? '' : row[2]),
-      bondLevel: zukanText_(row[3]),
-      raiseCount: zukanText_(row[4]),
-      totalPrize: zukanText_(row[5]),
-      capturedAt: zukanDateCell_(row[6]),
-      provider: zukanText_(row[7]),
-      providerConsentAt: zukanText_(row[8]),
-      lastEditor: zukanText_(row[9]),
-      editedAt: zukanText_(row[10])
+      capturedAt: zukanDateCell_(row[3]),
+      provider: zukanText_(row[4]),
+      providerConsentAt: zukanText_(row[5]),
+      lastEditor: zukanText_(row[6]),
+      editedAt: zukanText_(row[7])
     };
   }).filter(function (row) { return row.id; });
 }
@@ -63,8 +61,8 @@ function zukanMonsterNames_() {
   return byId;
 }
 
-/** 入力1行を検査して、シートに書く形（文字列。text は改行を残し各行の前後空白を除く・賞金額はカンマなし）にそろえる。
- *  規則は src/lib/monster-zukan.js の rowToEntry と同じ。違えば Error */
+/** 入力1行を検査して、シートに書く形（文字列。text は改行を残し各行の前後空白を除く）にそろえる。
+ *  規則は src/lib/monster-zukan.js の rowToEntry と同じ。育成記録は掲載しないので、入っていれば止める。違えば Error */
 function zukanNormalizeRow_(input, namesById, where) {
   input = input || {};
   var id = zukanText_(input.id);
@@ -87,33 +85,15 @@ function zukanNormalizeRow_(input, namesById, where) {
   if (/[<>\t\n]/.test(provider)) throw new Error(label + 'の提供者に < > ・タブ・改行は入れられません');
   if (provider.length > ZUKAN_LIMITS.provider) throw new Error(label + 'の提供者は' + ZUKAN_LIMITS.provider + '字までです');
 
-  var record = [input.bondLevel, input.raiseCount, input.totalPrize].map(zukanText_);
-  var filled = record.filter(Boolean).length;
-  if (filled > 0 && filled < 3) throw new Error(label + 'の育成記録（絆レベル・育成回数・累計賞金額）は3つとも埋めるか、全部空にしてください');
-  if (filled === 3) {
-    if (provider !== ZUKAN_OWNER) throw new Error(label + 'の育成記録は運営者の記録だけを載せます（提供者が「' + provider + '」）');
-    if (!/^\d{1,3}(MAX)?$/.test(record[0])) throw new Error(label + 'の絆レベルは「50」か「50MAX」の形で入れてください「' + record[0] + '」');
-    [1, 2].forEach(function (index) {
-      if (!/^\d{1,3}(,\d{3})*$|^\d+$/.test(record[index])) throw new Error(label + 'の' + (index === 1 ? '育成回数' : '累計賞金額') + 'が整数ではありません「' + record[index] + '」');
-      record[index] = String(parseInt(record[index].replace(/,/g, ''), 10));
-    });
+  if ([input.bondLevel, input.raiseCount, input.totalPrize].map(zukanText_).some(Boolean) || input.record) {
+    throw new Error(label + 'に育成記録（絆レベル・育成回数・累計賞金額）が入っています。育成記録は掲載しないので、空にしてください');
   }
-  return { id: id, name: name, text: text, bondLevel: record[0], raiseCount: record[1], totalPrize: record[2], capturedAt: capturedAt, provider: provider };
+  return { id: id, name: name, text: text, capturedAt: capturedAt, provider: provider };
 }
 
 /** シートの1行を monster-zukan.json の1件にする（キーの順は src/lib/monster-zukan.js と同じ） */
 function zukanEntry_(row) {
-  var entry = { id: row.id, name: row.name, text: row.text, capturedAt: row.capturedAt, provider: row.provider };
-  if (row.bondLevel) {
-    var bond = row.bondLevel.match(/^(\d{1,3})(MAX)?$/);
-    entry.record = {
-      bondLevel: parseInt(bond[1], 10),
-      bondMax: Boolean(bond[2]),
-      raiseCount: parseInt(row.raiseCount, 10),
-      totalPrize: parseInt(row.totalPrize, 10)
-    };
-  }
-  return entry;
+  return { id: row.id, name: row.name, text: row.text, capturedAt: row.capturedAt, provider: row.provider };
 }
 
 // 公開用の monster-zukan.json。シートが無い・空なら null を返し、公開には含めない（setup前でもモンスター公開を止めない）
@@ -135,13 +115,13 @@ function zukanBuildPublishText_() {
 }
 
 function zukanRowValues_(row, consentAt, editor, editedAt) {
-  return [row.id, row.name, row.text, row.bondLevel, row.raiseCount, row.totalPrize, row.capturedAt, row.provider, consentAt, editor, editedAt];
+  return [row.id, row.name, row.text, row.capturedAt, row.provider, consentAt, editor, editedAt];
 }
 
 function zukanPublicRow_(row) {
   return {
-    id: row.id, name: row.name, text: row.text, bondLevel: row.bondLevel, raiseCount: row.raiseCount, totalPrize: row.totalPrize,
-    capturedAt: row.capturedAt, provider: row.provider, providerConsentAt: row.providerConsentAt, lastEditor: row.lastEditor, editedAt: row.editedAt
+    id: row.id, name: row.name, text: row.text, capturedAt: row.capturedAt, provider: row.provider,
+    providerConsentAt: row.providerConsentAt, lastEditor: row.lastEditor, editedAt: row.editedAt
   };
 }
 
@@ -153,14 +133,8 @@ function zukanImportFromMain_() {
   var namesById = zukanMonsterNames_();
   var editedAt = nowIso_();
   var values = (doc.monsters || []).map(function (entry, index) {
-    var record = entry.record;
-    var row = zukanNormalizeRow_({
-      id: entry.id, name: entry.name, text: entry.text,
-      bondLevel: record ? String(record.bondLevel) + (record.bondMax ? 'MAX' : '') : '',
-      raiseCount: record ? String(record.raiseCount) : '',
-      totalPrize: record ? String(record.totalPrize) : '',
-      capturedAt: entry.capturedAt, provider: entry.provider
-    }, namesById, 'monster-zukan.json の ' + (index + 1) + ' 件目');
+    // 育成記録が残っていれば止まる（掲載しない方針。mainのJSONは 2026-12-01 に記録を外してある）
+    var row = zukanNormalizeRow_(entry, namesById, 'monster-zukan.json の ' + (index + 1) + ' 件目');
     // 取り込み前の提供者（運営者以外）は、TSVへ入れた時点で責任者が了解を取っている
     return zukanRowValues_(row, row.provider === ZUKAN_OWNER ? '' : 'import', 'import', editedAt);
   });
@@ -181,8 +155,8 @@ function zukanWriteRow_(row, current, consent, user, editedAt) {
   var sheet = zukanSheet_();
   if (current) sheet.getRange(current._row, 1, 1, values[0].length).setNumberFormat('@').setValues(values);
   else sheet.getRange(sheet.getLastRow() + 1, 1, 1, values[0].length).setNumberFormat('@').setValues(values);
-  return { id: row.id, name: row.name, text: row.text, bondLevel: row.bondLevel, raiseCount: row.raiseCount, totalPrize: row.totalPrize,
-    capturedAt: row.capturedAt, provider: row.provider, providerConsentAt: consentAt, lastEditor: user.nickname, editedAt: editedAt };
+  return { id: row.id, name: row.name, text: row.text, capturedAt: row.capturedAt, provider: row.provider,
+    providerConsentAt: consentAt, lastEditor: user.nickname, editedAt: editedAt };
 }
 
 function zukanLock_() {
@@ -279,7 +253,7 @@ function api_zukanImport(payload) {
     var counts = { added: 0, updated: 0, unchanged: 0 };
     rows.forEach(function (row) {
       var current = byId[row.id] || null;
-      var same = current && ['name', 'text', 'bondLevel', 'raiseCount', 'totalPrize', 'capturedAt', 'provider'].every(function (key) { return current[key] === row[key]; });
+      var same = current && ['name', 'text', 'capturedAt', 'provider'].every(function (key) { return current[key] === row[key]; });
       if (same) { counts.unchanged++; return; }
       zukanWriteRow_(row, current, payload.consent === true, user, editedAt);
       if (current) counts.updated++; else counts.added++;

@@ -7,6 +7,7 @@
  *
  * 候補TSVは列 `id name text bondLevel raiseCount totalPrize capturedAt provider`（タブ区切り・改行は「\n」）。
  * 規則は src/lib/monster-zukan.js（GASの 70_zukan.gs も同じ規則で保存時に止める）。
+ * 育成記録（bondLevel raiseCount totalPrize）は 2026-12-01 から掲載しないので、列は空欄。入っていればFAIL。
  * 今の src/data/monster-zukan.json と比べて、新規・上書き（変わる項目）・変化なしを出す。
  * --emit は CMS「図鑑」タブの「候補JSONを貼り付け」へそのまま貼れるJSONを書く。FAILがあれば書かない。
  */
@@ -25,11 +26,10 @@ function readJson(relative) {
   return JSON.parse(fs.readFileSync(path.join(REPO, relative), 'utf8'));
 }
 
-/** DB の1件を、貼り付けJSONの1行（文字列の項目。text は本当の改行）にする */
+/** DB の1件を、貼り付けJSONの1行（文字列の項目。text は本当の改行）にする。育成記録は持たない */
 function payloadRow(entry) {
   const row = zukan.entryToRow(entry, '');
-  delete row._at;
-  return row;
+  return { id: row.id, name: row.name, text: row.text, capturedAt: row.capturedAt, provider: row.provider };
 }
 
 function compare(entry, current) {
@@ -52,6 +52,9 @@ function main() {
 
   const idsJson = readJson(IDS);
   const { db, errors } = zukan.buildDb(fs.readFileSync(input, 'utf8'), idsJson, path.basename(input));
+  for (const entry of (db && db.monsters) || []) {
+    if (entry.record) errors.push(`「${entry.name}」に育成記録が入っている（育成記録は掲載しない。bondLevel・raiseCount・totalPrize は空欄にする）`);
+  }
   if (errors.length || !db) {
     console.error(`FAIL ${errors.length}件`);
     for (const error of errors) console.error(`  ${error}`);

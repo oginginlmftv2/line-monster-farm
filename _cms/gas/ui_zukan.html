@@ -1,6 +1,6 @@
 <section class="domain-panel" id="zukan_root"><div class="wrap">
   <div class="col-list panel">
-    <p class="hint" style="margin-top:0">ゲーム内「モンスター図鑑」の文章と運営者の育成記録です（シート monster_zukan）。1体ずつ直すときはモンスタータブの編集画面の「図鑑」欄、まとめて入れるときはこのタブの「候補JSONを貼り付け」を使います。保存しただけではサイトは変わりません。公開タブの「モンスターを公開」で反映されます。</p>
+    <p class="hint" style="margin-top:0">ゲーム内「モンスター図鑑」の文章です（シート monster_zukan。育成記録は掲載しないので入力欄もありません）。1体ずつ直すときはモンスタータブの編集画面の「図鑑」欄、まとめて入れるときはこのタブの「候補JSONを貼り付け」を使います。保存しただけではサイトは変わりません。公開タブの「モンスターを公開」で反映されます。</p>
     <div id="zukan_counts" class="counts"></div>
     <input type="text" id="zukan_q" placeholder="名前・IDで絞り込み" style="margin:8px 0">
     <div class="list" id="zukan_list"><div class="center">読み込み中…</div></div>
@@ -33,20 +33,19 @@ function zukanBoot(){
     zukanRenderList();
   });
 }
-function zukanHasRecord(row){return !!(row.bondLevel||row.raiseCount||row.totalPrize);}
 function zukanRenderList(){
   var rows=ZUKAN_UI.rows,q=String(el('zukan_q').value||'').trim();
   var others=rows.filter(function(row){return row.provider!==ZUKAN_UI.owner;}).length;
-  el('zukan_counts').textContent='登録 '+rows.length+'体・育成記録あり '+rows.filter(zukanHasRecord).length+'・運営者以外の提供 '+others;
+  el('zukan_counts').textContent='登録 '+rows.length+'体・運営者以外の提供 '+others;
   var shown=rows.filter(function(row){return !q||row.name.indexOf(q)>=0||row.id.indexOf(q)>=0;});
   el('zukan_list').innerHTML=shown.slice(0,200).map(function(row){
-    return '<div class="row"><div class="r1"><span class="nm">'+esc(row.name)+'</span><span class="id">'+esc(row.id)+'</span><span class="tag">'+esc(row.capturedAt)+'</span></div><div class="cnt">'+(zukanHasRecord(row)?'絆'+esc(row.bondLevel)+'・育成'+esc(row.raiseCount)+'回':'育成記録なし')+'・提供 '+esc(row.provider)+(row.lastEditor?'・最終編集 '+esc(row.lastEditor):'')+'</div></div>';
+    return '<div class="row"><div class="r1"><span class="nm">'+esc(row.name)+'</span><span class="id">'+esc(row.id)+'</span><span class="tag">'+esc(row.capturedAt)+'</span></div><div class="cnt">提供 '+esc(row.provider)+(row.lastEditor?'・最終編集 '+esc(row.lastEditor):'')+'</div></div>';
   }).join('')+(shown.length>200?'<div class="center">ほか '+(shown.length-200)+'体（絞り込んでください）</div>':'')||'<div class="center">'+(rows.length?'該当なし':'まだ行がありません。管理者が setup3_importZukanFromMain を実行してください。')+'</div>';
 }
 el('zukan_q').addEventListener('input',zukanRenderList);
 
-var ZUKAN_FIELDS=['name','text','bondLevel','raiseCount','totalPrize','capturedAt','provider'];
-var ZUKAN_LABELS={name:'名前',text:'文章',bondLevel:'絆Lv',raiseCount:'育成回数',totalPrize:'累計賞金額',capturedAt:'撮影日',provider:'提供者'};
+var ZUKAN_FIELDS=['name','text','capturedAt','provider'];
+var ZUKAN_LABELS={name:'名前',text:'文章',capturedAt:'撮影日',provider:'提供者'};
 function zukanCheckPaste(){
   ZUKAN_UI.payload=null;el('zukan_btnImport').disabled=true;el('zukan_preview').innerHTML='';
   var payload;
@@ -95,18 +94,14 @@ function zukanMountMonster(monster){
   });
 }
 function zukanRenderMonster(){
-  var m=ZUKAN_UI.mon,row=m.row||{text:'',bondLevel:'',raiseCount:'',totalPrize:'',capturedAt:ZUKAN_UI.today,provider:ZUKAN_UI.owner,editedAt:''};
+  var m=ZUKAN_UI.mon,row=m.row||{text:'',capturedAt:ZUKAN_UI.today,provider:ZUKAN_UI.owner,editedAt:''};
   var html='<div class="zukan-box">';
   html+='<div class="hint">'+(m.row?'最終編集 '+esc(m.row.lastEditor||'')+' '+esc(m.row.editedAt||''):'まだ図鑑の登録がありません。')+'　ゲームの表示のまま全文を入れます（要約・言い換えをしない）。タブと &lt; &gt; は入れられません。</div>';
   html+='<div class="field"><label>図鑑の文章（改行はゲームの表示どおり）</label><textarea id="zukan_f_text" rows="5">'+esc(row.text)+'</textarea></div>';
   html+='<div class="grid">';
   html+='<div class="field"><label>提供者（自分で撮った体は「'+esc(ZUKAN_UI.owner)+'」）</label><input type="text" id="zukan_f_provider" maxlength="40" value="'+esc(row.provider)+'"></div>';
   html+='<div class="field"><label>撮影日</label><input type="date" id="zukan_f_capturedAt" value="'+esc(row.capturedAt)+'"></div>';
-  html+='<div class="field"><label>絆レベル（50 / 50MAX）</label><input type="text" id="zukan_f_bondLevel" value="'+esc(row.bondLevel)+'"></div>';
-  html+='<div class="field"><label>育成回数</label><input type="text" id="zukan_f_raiseCount" inputmode="numeric" value="'+esc(row.raiseCount)+'"></div>';
-  html+='<div class="field"><label>累計賞金額</label><input type="text" id="zukan_f_totalPrize" inputmode="numeric" value="'+esc(row.totalPrize)+'"></div>';
   html+='</div>';
-  html+='<div class="hint" id="zukan_f_recordHint"></div>';
   html+='<label id="zukan_f_consentBox" style="display:none;font-weight:400"><input type="checkbox" id="zukan_f_consent"> 提供者の名前をページに載せることを、本人が了解済みです</label>';
   html+='<div style="margin-top:8px"><button type="button" class="primary" id="zukan_btnSave">図鑑を保存</button> '+(m.row?'<button type="button" id="zukan_btnDelete">図鑑を消す</button>':'')+' <span class="muted">図鑑は上の「保存する」とは別に保存します。</span></div>';
   html+='</div>';
@@ -116,11 +111,9 @@ function zukanRenderMonster(){
   if(m.row)el('zukan_btnDelete').addEventListener('click',zukanDeleteMonster);
   zukanSyncOwner();
 }
-// 育成記録は運営者の記録だけ。提供者が運営者以外なら記録の欄を閉じ、了解の確認を出す
+// 提供者が運営者以外なら、名前を載せることの了解の確認を出す（了解済みの同じ提供者なら出さない）
 function zukanSyncOwner(){
   var isOwner=el('zukan_f_provider').value.trim()===ZUKAN_UI.owner;
-  ['bondLevel','raiseCount','totalPrize'].forEach(function(key){var input=el('zukan_f_'+key);input.disabled=!isOwner;if(!isOwner)input.value='';});
-  el('zukan_f_recordHint').textContent=isOwner?'育成記録は3つとも埋めるか、全部空にします。':'運営者以外の提供では育成記録を載せません（文章だけ）。';
   var row=ZUKAN_UI.mon.row;
   var kept=row&&row.provider===el('zukan_f_provider').value.trim()&&row.providerConsentAt;
   el('zukan_f_consentBox').style.display=isOwner||kept?'none':'block';
@@ -132,7 +125,6 @@ function zukanSaveMonster(){
   var consentShown=el('zukan_f_consentBox').style.display!=='none';
   if(consentShown&&!el('zukan_f_consent').checked){show('提供者の名前を載せることを本人が了解済みか確かめ、チェックを入れてください。',true);return;}
   var payload={id:m.id,name:m.name,text:text,provider:provider,capturedAt:el('zukan_f_capturedAt').value,
-    bondLevel:el('zukan_f_bondLevel').value,raiseCount:el('zukan_f_raiseCount').value,totalPrize:el('zukan_f_totalPrize').value,
     consent:consentShown&&el('zukan_f_consent').checked,baseEditedAt:m.row?m.row.editedAt:''};
   call('api_zukanSave',[payload],function(result){
     m.row=result.row;ZUKAN_UI.byId[result.row.id]=result.row;

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** モンスター図鑑のCMS（_cms/gas/70_zukan.gs）を、模擬シート上で実行して確認する（P-008-4）。
- *  main の monster-zukan.json を取り込んで書き出すと同じバイト列になること、保存・貼り付け・削除の規則を見る。 */
+ *  main の monster-zukan.json を取り込んで書き出すと同じバイト列になること、保存・貼り付け・削除の規則を見る。
+ *  育成記録は 2026-12-01 から掲載しないので、CMSは記録を受け付けない。 */
 
 const assert = require('assert');
 const fs = require('fs');
@@ -68,14 +69,15 @@ function loadGas(sheet) {
 
 const throwsWith = (fn, word) => assert.throws(fn, error => error.message.includes(word), word);
 
-const headers = ['id', 'name', 'text', 'bondLevel', 'raiseCount', 'totalPrize', 'capturedAt', 'provider', 'providerConsentAt', 'lastEditor', 'editedAt'];
+const headers = ['id', 'name', 'text', 'capturedAt', 'provider', 'providerConsentAt', 'lastEditor', 'editedAt'];
 const sheet = mockSheet([headers]);
 const gas = loadGas(sheet);
 
-// 見出しと note がリポジトリの規則と同じ
+// 見出しと note がリポジトリの規則と同じ。育成記録の列は持たない（2026-12-01〜 掲載しない）
 assert.deepStrictEqual(Array.from(gas.ZUKAN_HEADERS.monster_zukan), headers);
 assert.strictEqual(gas.ZUKAN_NOTE, lib.NOTE);
 assert.strictEqual(gas.ZUKAN_OWNER, lib.OWNER);
+assert(!zukanJson.monsters.some(entry => entry.record), 'mainのJSONに育成記録は無い');
 
 // シートが空の間は書き出さない（mainのJSONを残す）
 assert.strictEqual(gas.zukanBuildPublishText_(), null);
@@ -85,14 +87,13 @@ assert(gas.zukanImportFromMain_().includes(`${zukanJson.monsters.length} 行を�
 assert(gas.zukanImportFromMain_().includes('すでに行があります'));
 assert.strictEqual(gas.zukanBuildPublishText_(), zukanText, '取り込み→書き出しで同じ');
 
-// 1体の育成回数を書き換える → 書き出しに出る。賞金額のカンマは外して持つ
-const sample = zukanJson.monsters.find(entry => entry.record);
+// 1体の撮影日を書き換える → 書き出しに出る
+const sample = zukanJson.monsters[0];
 const row = gas.api_zukanGet(sample.id).row;
-const base = { id: sample.id, name: sample.name, text: sample.text, bondLevel: row.bondLevel, raiseCount: String(sample.record.raiseCount + 1), totalPrize: Number(sample.record.totalPrize).toLocaleString('en-US'), capturedAt: '2026-12-01', provider: '運営者' };
-const saved = gas.api_zukanSave({ ...base, baseEditedAt: row.editedAt }).row;
-assert.strictEqual(saved.totalPrize, String(sample.record.totalPrize));
+const base = { id: sample.id, name: sample.name, text: sample.text, capturedAt: '2026-11-30', provider: '運営者' };
+gas.api_zukanSave({ ...base, baseEditedAt: row.editedAt });
 const written = JSON.parse(gas.zukanBuildPublishText_());
-assert.strictEqual(written.monsters.find(entry => entry.id === sample.id).record.raiseCount, sample.record.raiseCount + 1);
+assert.strictEqual(written.monsters.find(entry => entry.id === sample.id).capturedAt, '2026-11-30');
 // 書き出しはリポジトリの規則（verify.js 検査28）をそのまま通る
 const normalized = lib.normalizeDb(written, idsJson);
 assert.deepStrictEqual(normalized.errors, []);
@@ -101,36 +102,39 @@ assert.strictEqual(JSON.stringify(normalized.db), JSON.stringify(written));
 // 止めるもの
 const now = () => gas.api_zukanGet(sample.id).row.editedAt;
 throwsWith(() => gas.api_zukanSave({ ...base, baseEditedAt: 'old' }), '他の人が');
-throwsWith(() => gas.api_zukanSave({ ...base, provider: 'たろう', baseEditedAt: now() }), '運営者の記録だけ');
-throwsWith(() => gas.api_zukanSave({ ...base, bondLevel: '', raiseCount: '', totalPrize: '', provider: 'たろう', baseEditedAt: now() }), '了解済み');
+throwsWith(() => gas.api_zukanSave({ ...base, raiseCount: '12', baseEditedAt: now() }), '育成記録');
+throwsWith(() => gas.api_zukanSave({ ...base, provider: 'たろう', baseEditedAt: now() }), '了解済み');
 throwsWith(() => gas.api_zukanSave({ ...base, text: 'a<b>', baseEditedAt: now() }), '< >');
 throwsWith(() => gas.api_zukanSave({ ...base, text: 'a\tb', baseEditedAt: now() }), 'タブ');
 throwsWith(() => gas.api_zukanSave({ ...base, text: ' \n ', baseEditedAt: now() }), '空');
-throwsWith(() => gas.api_zukanSave({ ...base, raiseCount: '', baseEditedAt: now() }), '3つとも');
-throwsWith(() => gas.api_zukanSave({ ...base, bondLevel: 'Lv50', baseEditedAt: now() }), '絆レベル');
 throwsWith(() => gas.api_zukanSave({ ...base, capturedAt: '2099-01-01', baseEditedAt: now() }), '未来');
+throwsWith(() => gas.api_zukanSave({ ...base, capturedAt: '12/1', baseEditedAt: now() }), 'YYYY-MM-DD');
 throwsWith(() => gas.api_zukanSave({ ...base, name: 'だれか', baseEditedAt: now() }), `id ${sample.id} は`);
 throwsWith(() => gas.api_zukanSave({ ...base, id: '9999', baseEditedAt: '' }), '公開済みのモンスターにありません');
 
-// 運営者以外の提供（了解あり）は文章だけ入る。了解の日時が残る
-const provided = gas.api_zukanSave({ ...base, bondLevel: '', raiseCount: '', totalPrize: '', provider: 'たろう', consent: true, baseEditedAt: now() }).row;
+// 運営者以外の提供（了解あり）。了解の日時が残り、同じ提供者のままなら次から確認は要らない
+const provided = gas.api_zukanSave({ ...base, provider: 'たろう', consent: true, baseEditedAt: now() }).row;
 assert(provided.providerConsentAt);
-assert.strictEqual(JSON.parse(gas.zukanBuildPublishText_()).monsters.find(entry => entry.id === sample.id).record, undefined);
+assert(gas.api_zukanSave({ ...base, provider: 'たろう', capturedAt: '2026-12-01', baseEditedAt: now() }).row.providerConsentAt);
+assert.strictEqual(JSON.parse(gas.zukanBuildPublishText_()).monsters.find(entry => entry.id === sample.id).provider, 'たろう');
 
 // 候補JSONの貼り付け：元の値へ戻す。全行を検査してから書き、変化なしは書かない
-const second = zukanJson.monsters.find(entry => entry.id !== sample.id);
-const asRow = entry => { const out = lib.entryToRow(entry, ''); delete out._at; return out; };
+const second = zukanJson.monsters[1];
+const asRow = entry => ({ id: entry.id, name: entry.name, text: entry.text, capturedAt: entry.capturedAt, provider: entry.provider });
+const kind = { kind: 'lmf-monster-zukan', schemaVersion: 1 };
 throwsWith(() => gas.api_zukanImport({ kind: 'x', schemaVersion: 1, rows: [asRow(sample)] }), '候補JSONではありません');
-throwsWith(() => gas.api_zukanImport({ kind: 'lmf-monster-zukan', schemaVersion: 1, rows: [asRow(sample), asRow(sample)] }), '重複');
-throwsWith(() => gas.api_zukanImport({ kind: 'lmf-monster-zukan', schemaVersion: 1, rows: [asRow(second), { ...asRow(sample), name: 'だれか' }] }), 'は「');
-const imported = gas.api_zukanImport({ kind: 'lmf-monster-zukan', schemaVersion: 1, rows: [asRow(sample), asRow(second)] });
+throwsWith(() => gas.api_zukanImport({ ...kind, rows: [asRow(sample), asRow(sample)] }), '重複');
+throwsWith(() => gas.api_zukanImport({ ...kind, rows: [asRow(second), { ...asRow(sample), name: 'だれか' }] }), 'は「');
+throwsWith(() => gas.api_zukanImport({ ...kind, rows: [{ ...asRow(sample), bondLevel: '50MAX' }] }), '育成記録');
+throwsWith(() => gas.api_zukanImport({ ...kind, rows: [{ ...asRow(second), provider: 'じろう' }] }), '了解済み');
+const imported = gas.api_zukanImport({ ...kind, rows: [asRow(sample), asRow(second)] });
 assert.deepStrictEqual({ ...imported.counts }, { added: 0, updated: 1, unchanged: 1 });
 assert.strictEqual(gas.zukanBuildPublishText_(), zukanText, '貼り付けで元へ戻る');
 
-// 削除 → 書き出しから消える。新規の貼り付けで末尾に足り、ID順で書き出す
+// 削除 → 書き出しから消える。新規の貼り付けで末尾に足し、ID順で書き出す
 gas.api_zukanDelete({ id: sample.id, baseEditedAt: now() });
 assert(!JSON.parse(gas.zukanBuildPublishText_()).monsters.some(entry => entry.id === sample.id));
-assert.deepStrictEqual({ ...gas.api_zukanImport({ kind: 'lmf-monster-zukan', schemaVersion: 1, rows: [asRow(sample)] }).counts }, { added: 1, updated: 0, unchanged: 0 });
+assert.deepStrictEqual({ ...gas.api_zukanImport({ ...kind, rows: [asRow(sample)] }).counts }, { added: 1, updated: 0, unchanged: 0 });
 assert.strictEqual(gas.zukanBuildPublishText_(), zukanText, '削除→足し直しで元へ戻る（ID順）');
 
 // シートで同じ体が2行あれば公開を止める

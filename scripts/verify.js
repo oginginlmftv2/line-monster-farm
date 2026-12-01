@@ -2590,7 +2590,7 @@ head('28. モンスター図鑑（図鑑の文章・運営者の育成記録）'
         const normalized = zukanLib.normalizeDb(db, JSON.parse(read('src/data/monster-ids.json')), ZUKAN_DB);
         if (normalized.errors.length) ng(`図鑑DBの規則の検査FAIL ${normalized.errors.length}件: ${normalized.errors.slice(0, 5).join(' / ')}`);
         else if (JSON.stringify(normalized.db) !== JSON.stringify(db)) ng(`${ZUKAN_DB} の形が規則と違う（並び順・項目・note。CMSの公開で書き出したものか確かめる）`);
-        else ok(`図鑑DB ${db.monsters.length}体は規則どおり（ID順・1体1件・育成記録は運営者だけ）`);
+        else ok(`図鑑DB ${db.monsters.length}体は規則どおり（ID順・1体1件・note もCMSの書き出しと同じ）`);
       } catch (error) { ng(`図鑑DBの検査に失敗: ${error.message}`); }
       for (const gone of ['src/data/_source/monster-zukan.tsv', 'scripts/import-monster-zukan-tsv.js']) {
         if (exists(gone)) ng(`${gone} が残っている（図鑑の正はCMSのシート。P-008-4で撤去）`);

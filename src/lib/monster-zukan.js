@@ -15,7 +15,7 @@
  */
 
 const OWNER = '運営者';
-const NOTE = 'ゲーム内「モンスター図鑑」の文章（全文・原文のまま）と運営者の育成記録。CMSの monster_zukan シートが正で、モンスター公開でGASが書き出す。手で編集しない。';
+const NOTE = 'ゲーム内「モンスター図鑑」の文章（全文・原文のまま）。CMSの monster_zukan シートが正で、モンスター公開でGASが書き出す。手で編集しない。';
 const HEADER = ['id', 'name', 'text', 'bondLevel', 'raiseCount', 'totalPrize', 'capturedAt', 'provider'];
 const BOND_PATTERN = /^(\d{1,3})(MAX)?$/;
 const INT_PATTERN = /^\d{1,3}(,\d{3})*$|^\d+$/;
