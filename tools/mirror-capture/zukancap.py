@@ -4,10 +4,12 @@
 使い方（ゲーム画面は「モンスター図鑑」の1体目を開いておく。README の「図鑑の自動撮影」の手順を先に）:
   ~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/zukancap.py
   ~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/zukancap.py --max 5      # 5体で止める（試し撮り）
+  ~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/zukancap.py --stop-at ミーア  # ミーアに着いたら撮らずに止める（続きから撮るとき）
   ~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/zukancap.py --dry-run <画像フォルダ>
 
 撮る → 右の矢印を押す → 名前が変わるのを待って撮る … を繰り返す。
-止まるのは次のどれか：1体目（撮影済みの名前）に戻った／押しても同じ名前のまま／--max に達した／画面がモンスター図鑑でない。
+止まるのは次のどれか：1体目（撮影済みの名前）に戻った／--stop-at の名前に着いた／押しても同じ名前のまま／--max に達した／
+画面がモンスター図鑑でない。
 出力は ~/Pictures/lmf-capture/zukan/（zukan モードの保存先＝スキル monster-zukan-capture の取り込みフォルダ）へ
 <開始日時>-NNN.png と manifest-<開始日時>.tsv。manifest の名前は文字認識の目安で、正は画像。
 
@@ -19,7 +21,6 @@
 ミラーリング画像の座標へ縮めて読む。
 """
 import os, sys, time, subprocess, datetime, argparse
-import numpy as np
 
 AISHO = os.path.expanduser('~/claude/lmf-aisho')
 CTL = os.path.join(AISHO, 'bin/ctl.sh')
@@ -105,8 +106,10 @@ def read_screen(path):
     return is_zukan, name, text, record
 
 
-def arrow_patch(im):
-    return np.asarray(im.crop(ARROW_BOX)).astype(int)
+def norm_name(s):
+    """名前の照合用。空白・括弧の全角半角・＆の違いを無視する（文字認識で「麻倉 葉」「巨人（エレン）」のように揺れる）"""
+    s = ''.join(str(s).split())
+    return s.translate(str.maketrans('（）＆・', '()&･'))
 
 
 def ensure_jocr():
@@ -172,6 +175,8 @@ def main():
     ap.add_argument('--dry-run', metavar='フォルダ')
     ap.add_argument('--max', type=int, default=500, help='この体数で止める（既定 500）')
     ap.add_argument('--wait', type=float, default=1.0, help='押してから撮るまでの秒（既定 1.0）')
+    ap.add_argument('--stop-at', metavar='名前', action='append', default=[],
+                    help='この名前に着いたら撮らずに止める（続きから撮り直すとき、前の回の1体目を渡す。何度でも書ける）')
     a = ap.parse_args()
     dry = a.dry_run is not None
     ensure_jocr()
@@ -191,7 +196,9 @@ def main():
     ok, name, text, record = read_screen(p)
     if not ok or not name:
         sys.exit(f'モンスター図鑑の画面から始めてください（見出し {"あり" if ok else "なし"}・名前「{name}」）: {p}')
-    arrow0 = arrow_patch(im)
+    stops = {norm_name(x) for x in a.stop_at}
+    if norm_name(name) in stops:
+        sys.exit(f'1体目が --stop-at の「{name}」。続きの1体目を開いてから回す')
     rows, seen, end = [], {}, ''
     while True:
         n = len(rows) + 1
@@ -204,9 +211,9 @@ def main():
         if n >= a.max:
             end = f'--max {a.max} に達した'
             break
-        if np.abs(arrow_patch(im) - arrow0).mean() > 30:
-            end = '右の矢印が見当たらない（画面が変わった）'
-            break
+        # 画面がモンスター図鑑のままかは、押したあとの見出しの文字認識（TITLE_WORD）で確かめる。
+        # 右の矢印の見た目を1体目と比べる検査は、翼などが矢印に重なると「画面が変わった」と誤って止まる
+        # （2026-12-01 ボルシャック）ので使わない。最後の体で矢印が無ければ「押しても同じ名前のまま」で止まる
         dev.next()
         new = None
         for _ in range(5):
@@ -226,6 +233,9 @@ def main():
             end = f'押しても「{name}」のまま（最後の体）'
             break
         name, text, record = new
+        if norm_name(name) in stops:
+            end = f'--stop-at の「{name}」に着いた（撮らずに止めた）'
+            break
         if name in seen:
             end = f'撮影済みの「{name}」（{seen[name]}体目）に戻った'
             break
