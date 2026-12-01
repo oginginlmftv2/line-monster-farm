@@ -1,0 +1,152 @@
+<section class="domain-panel" id="zukan_root"><div class="wrap">
+  <div class="col-list panel">
+    <p class="hint" style="margin-top:0">ゲーム内「モンスター図鑑」の文章と運営者の育成記録です（シート monster_zukan）。1体ずつ直すときはモンスタータブの編集画面の「図鑑」欄、まとめて入れるときはこのタブの「候補JSONを貼り付け」を使います。保存しただけではサイトは変わりません。公開タブの「モンスターを公開」で反映されます。</p>
+    <div id="zukan_counts" class="counts"></div>
+    <input type="text" id="zukan_q" placeholder="名前・IDで絞り込み" style="margin:8px 0">
+    <div class="list" id="zukan_list"><div class="center">読み込み中…</div></div>
+  </div>
+  <div class="col-edit panel">
+    <div id="zukan_msg" aria-live="polite"></div>
+    <h3 style="margin-top:0">候補JSONを貼り付け</h3>
+    <p class="hint">スキル monster-zukan-capture が <code>node scripts/check-zukan-payload.js 候補.tsv --emit out.json</code> で出したJSONをそのまま貼ります。「確かめる」で新規・上書き・変化なしを見てから取り込みます。取り込みは全部書くか、何も書かないかのどちらかです。</p>
+    <textarea id="zukan_paste" rows="10" placeholder='{"kind":"lmf-monster-zukan","schemaVersion":1,"rows":[...]}'></textarea>
+    <div id="zukan_preview"></div>
+    <div class="sticky">
+      <button type="button" id="zukan_btnCheck">確かめる</button>
+      <button type="button" class="primary" id="zukan_btnImport" disabled>取り込む</button>
+    </div>
+  </div>
+</div>
+<style>
+  .zukan-box{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--cream)}
+  .zukan-table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+  .zukan-table th,.zukan-table td{border-bottom:1px solid var(--line);padding:4px;text-align:left;vertical-align:top}
+  .zukan-text{white-space:pre-wrap}
+</style>
+</section><script>
+var ZUKAN_UI={rows:[],byId:{},owner:'運営者',today:'',payload:null,mon:null};
+
+function zukanBoot(){
+  call('api_zukanList',[],function(data){
+    ZUKAN_UI.rows=data.rows||[];ZUKAN_UI.owner=data.owner;ZUKAN_UI.today=data.today;
+    ZUKAN_UI.byId={};ZUKAN_UI.rows.forEach(function(row){ZUKAN_UI.byId[row.id]=row;});
+    zukanRenderList();
+  });
+}
+function zukanHasRecord(row){return !!(row.bondLevel||row.raiseCount||row.totalPrize);}
+function zukanRenderList(){
+  var rows=ZUKAN_UI.rows,q=String(el('zukan_q').value||'').trim();
+  var others=rows.filter(function(row){return row.provider!==ZUKAN_UI.owner;}).length;
+  el('zukan_counts').textContent='登録 '+rows.length+'体・育成記録あり '+rows.filter(zukanHasRecord).length+'・運営者以外の提供 '+others;
+  var shown=rows.filter(function(row){return !q||row.name.indexOf(q)>=0||row.id.indexOf(q)>=0;});
+  el('zukan_list').innerHTML=shown.slice(0,200).map(function(row){
+    return '<div class="row"><div class="r1"><span class="nm">'+esc(row.name)+'</span><span class="id">'+esc(row.id)+'</span><span class="tag">'+esc(row.capturedAt)+'</span></div><div class="cnt">'+(zukanHasRecord(row)?'絆'+esc(row.bondLevel)+'・育成'+esc(row.raiseCount)+'回':'育成記録なし')+'・提供 '+esc(row.provider)+(row.lastEditor?'・最終編集 '+esc(row.lastEditor):'')+'</div></div>';
+  }).join('')+(shown.length>200?'<div class="center">ほか '+(shown.length-200)+'体（絞り込んでください）</div>':'')||'<div class="center">'+(rows.length?'該当なし':'まだ行がありません。管理者が setup3_importZukanFromMain を実行してください。')+'</div>';
+}
+el('zukan_q').addEventListener('input',zukanRenderList);
+
+var ZUKAN_FIELDS=['name','text','bondLevel','raiseCount','totalPrize','capturedAt','provider'];
+var ZUKAN_LABELS={name:'名前',text:'文章',bondLevel:'絆Lv',raiseCount:'育成回数',totalPrize:'累計賞金額',capturedAt:'撮影日',provider:'提供者'};
+function zukanCheckPaste(){
+  ZUKAN_UI.payload=null;el('zukan_btnImport').disabled=true;el('zukan_preview').innerHTML='';
+  var payload;
+  try{payload=JSON.parse(el('zukan_paste').value);}catch(error){show('JSONとして読めません: '+error.message,true);return;}
+  if(!payload||payload.kind!=='lmf-monster-zukan'||payload.schemaVersion!==1||!Array.isArray(payload.rows)||!payload.rows.length){show('図鑑の候補JSONではありません（kind: lmf-monster-zukan / schemaVersion: 1 / rows）。',true);return;}
+  var others=[],html='<table class="zukan-table"><tr><th>判定</th><th>体</th><th>変わる項目</th></tr>';
+  payload.rows.forEach(function(row){
+    var current=ZUKAN_UI.byId[String(row.id)];
+    var changes=current?ZUKAN_FIELDS.filter(function(key){return String(current[key]||'')!==String(row[key]||'');}):[];
+    var kind=!current?'新規':(changes.length?'上書き':'変化なし');
+    if(row.provider!==ZUKAN_UI.owner&&!(current&&current.provider===row.provider&&current.providerConsentAt))others.push(row.name+'（'+row.provider+'）');
+    html+='<tr><td>'+kind+'</td><td>'+esc(row.id)+' '+esc(row.name)+'</td><td>'+(current?changes.map(function(key){return esc(ZUKAN_LABELS[key])+'：'+esc(current[key]||'（空）')+' → '+esc(row[key]||'（空）');}).join('<br>'):'<span class="zukan-text">'+esc(row.text)+'</span>')+'</td></tr>';
+  });
+  html+='</table>';
+  if(others.length)html+='<label class="zukan-box" style="display:block"><input type="checkbox" id="zukan_consent"> 次の提供者は、名前をページに載せることを本人が了解済みです：'+esc(others.join('、'))+'</label>';
+  el('zukan_preview').innerHTML=html;
+  ZUKAN_UI.payload=payload;ZUKAN_UI.needsConsent=others.length>0;
+  el('zukan_btnImport').disabled=false;
+  show(payload.rows.length+'体を確かめました。内容を見てから「取り込む」を押してください。',false);
+}
+function zukanImport(){
+  if(!ZUKAN_UI.payload)return;
+  var consent=ZUKAN_UI.needsConsent?el('zukan_consent').checked:false;
+  if(ZUKAN_UI.needsConsent&&!consent){show('運営者以外の提供者がいます。本人の了解を確かめてチェックを入れてください。',true);return;}
+  if(!confirm(ZUKAN_UI.payload.rows.length+'体をシートへ取り込みます。よろしいですか？'))return;
+  var payload=JSON.parse(JSON.stringify(ZUKAN_UI.payload));payload.consent=consent;
+  call('api_zukanImport',[payload],function(result){
+    var c=result.counts;
+    el('zukan_paste').value='';el('zukan_preview').innerHTML='';ZUKAN_UI.payload=null;el('zukan_btnImport').disabled=true;
+    zukanBoot();
+    show('取り込みました（新規 '+c.added+'・上書き '+c.updated+'・変化なし '+c.unchanged+'）。サイトへの反映は公開タブの「モンスターを公開」で行います。',false);
+  });
+}
+el('zukan_btnCheck').addEventListener('click',zukanCheckPaste);
+el('zukan_btnImport').addEventListener('click',zukanImport);
+
+// ---------------------------------------------------------------- モンスター編集画面の「図鑑」欄（ui_monster.html から呼ぶ）
+function zukanMountMonster(monster){
+  var box=el('mon_zukanBox');if(!box)return;
+  box.innerHTML='<div class="center">図鑑を読み込み中…</div>';
+  call('api_zukanGet',[monster.id],function(data){
+    if(!el('mon_zukanBox')||!MON.current||MON.current.id!==monster.id)return;
+    ZUKAN_UI.owner=data.owner;ZUKAN_UI.today=data.today;
+    ZUKAN_UI.mon={id:monster.id,name:monster.name,row:data.row};
+    zukanRenderMonster();
+  });
+}
+function zukanRenderMonster(){
+  var m=ZUKAN_UI.mon,row=m.row||{text:'',bondLevel:'',raiseCount:'',totalPrize:'',capturedAt:ZUKAN_UI.today,provider:ZUKAN_UI.owner,editedAt:''};
+  var html='<div class="zukan-box">';
+  html+='<div class="hint">'+(m.row?'最終編集 '+esc(m.row.lastEditor||'')+' '+esc(m.row.editedAt||''):'まだ図鑑の登録がありません。')+'　ゲームの表示のまま全文を入れます（要約・言い換えをしない）。タブと &lt; &gt; は入れられません。</div>';
+  html+='<div class="field"><label>図鑑の文章（改行はゲームの表示どおり）</label><textarea id="zukan_f_text" rows="5">'+esc(row.text)+'</textarea></div>';
+  html+='<div class="grid">';
+  html+='<div class="field"><label>提供者（自分で撮った体は「'+esc(ZUKAN_UI.owner)+'」）</label><input type="text" id="zukan_f_provider" maxlength="40" value="'+esc(row.provider)+'"></div>';
+  html+='<div class="field"><label>撮影日</label><input type="date" id="zukan_f_capturedAt" value="'+esc(row.capturedAt)+'"></div>';
+  html+='<div class="field"><label>絆レベル（50 / 50MAX）</label><input type="text" id="zukan_f_bondLevel" value="'+esc(row.bondLevel)+'"></div>';
+  html+='<div class="field"><label>育成回数</label><input type="text" id="zukan_f_raiseCount" inputmode="numeric" value="'+esc(row.raiseCount)+'"></div>';
+  html+='<div class="field"><label>累計賞金額</label><input type="text" id="zukan_f_totalPrize" inputmode="numeric" value="'+esc(row.totalPrize)+'"></div>';
+  html+='</div>';
+  html+='<div class="hint" id="zukan_f_recordHint"></div>';
+  html+='<label id="zukan_f_consentBox" style="display:none;font-weight:400"><input type="checkbox" id="zukan_f_consent"> 提供者の名前をページに載せることを、本人が了解済みです</label>';
+  html+='<div style="margin-top:8px"><button type="button" class="primary" id="zukan_btnSave">図鑑を保存</button> '+(m.row?'<button type="button" id="zukan_btnDelete">図鑑を消す</button>':'')+' <span class="muted">図鑑は上の「保存する」とは別に保存します。</span></div>';
+  html+='</div>';
+  el('mon_zukanBox').innerHTML=html;
+  el('zukan_f_provider').addEventListener('input',zukanSyncOwner);
+  el('zukan_btnSave').addEventListener('click',zukanSaveMonster);
+  if(m.row)el('zukan_btnDelete').addEventListener('click',zukanDeleteMonster);
+  zukanSyncOwner();
+}
+// 育成記録は運営者の記録だけ。提供者が運営者以外なら記録の欄を閉じ、了解の確認を出す
+function zukanSyncOwner(){
+  var isOwner=el('zukan_f_provider').value.trim()===ZUKAN_UI.owner;
+  ['bondLevel','raiseCount','totalPrize'].forEach(function(key){var input=el('zukan_f_'+key);input.disabled=!isOwner;if(!isOwner)input.value='';});
+  el('zukan_f_recordHint').textContent=isOwner?'育成記録は3つとも埋めるか、全部空にします。':'運営者以外の提供では育成記録を載せません（文章だけ）。';
+  var row=ZUKAN_UI.mon.row;
+  var kept=row&&row.provider===el('zukan_f_provider').value.trim()&&row.providerConsentAt;
+  el('zukan_f_consentBox').style.display=isOwner||kept?'none':'block';
+}
+function zukanSaveMonster(){
+  var m=ZUKAN_UI.mon,text=el('zukan_f_text').value;
+  if(/[<>\t]/.test(text)){show('図鑑の文章にタブと < > は入れられません。',true);return;}
+  var provider=el('zukan_f_provider').value.trim();
+  var consentShown=el('zukan_f_consentBox').style.display!=='none';
+  if(consentShown&&!el('zukan_f_consent').checked){show('提供者の名前を載せることを本人が了解済みか確かめ、チェックを入れてください。',true);return;}
+  var payload={id:m.id,name:m.name,text:text,provider:provider,capturedAt:el('zukan_f_capturedAt').value,
+    bondLevel:el('zukan_f_bondLevel').value,raiseCount:el('zukan_f_raiseCount').value,totalPrize:el('zukan_f_totalPrize').value,
+    consent:consentShown&&el('zukan_f_consent').checked,baseEditedAt:m.row?m.row.editedAt:''};
+  call('api_zukanSave',[payload],function(result){
+    m.row=result.row;ZUKAN_UI.byId[result.row.id]=result.row;
+    zukanRenderMonster();
+    show('図鑑を保存しました。サイトへの反映は公開タブの「モンスターを公開」で行います。',false);
+  });
+}
+function zukanDeleteMonster(){
+  var m=ZUKAN_UI.mon;
+  if(!confirm(m.name+'の図鑑をシートから消します。次の公開でページの「モンスター図鑑」の節が無くなります。よろしいですか？'))return;
+  call('api_zukanDelete',[{id:m.id,baseEditedAt:m.row.editedAt}],function(){
+    m.row=null;delete ZUKAN_UI.byId[m.id];
+    zukanRenderMonster();
+    show('図鑑を消しました。サイトへの反映は公開タブの「モンスターを公開」で行います。',false);
+  });
+}
+</script>

@@ -396,6 +396,9 @@ function monRenderEdit(){
   html += '<textarea id="mon_f_formations" rows="4" placeholder=\'[{"title":"おすすめ編成①","rental":"カードID","cards":["カードID", ...]}]\'>' +
     esc(m.formations) + '</textarea>';
 
+  // モンスター図鑑（P-008-4）。中身は ui_zukan.html が描き、解説とは別に保存する
+  html += '<h3>モンスター図鑑</h3><div id="mon_zukanBox"></div>';
+
   html += '<h3>著者情報</h3>';
   html += '<div class="hint" style="margin-bottom:6px">現在：著者 <b>' +
     esc(m.author || '（未設定）') + '</b>' +
@@ -443,6 +446,7 @@ function monRenderEdit(){
   });
 
   monUpdateProgress();
+  if (typeof zukanMountMonster === 'function') zukanMountMonster(m);
 }
 
 function monToggleReleasedAtType(){

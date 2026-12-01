@@ -1,9 +1,13 @@
 /**
  * モンスター図鑑（ゲーム内「モンスター図鑑」の文章と、運営者の育成記録）。P-008-2。
  *
- * 正は src/data/_source/monster-zukan.tsv（1体1行）。scripts/import-monster-zukan-tsv.js が
- * src/data/monster-zukan.json を書き直し、build.js が詳細ページの「モンスター図鑑」節に出す。
+ * 正はCMS（GAS管理画面）の monster_zukan シート（1体1行・P-008-4）。モンスター公開でGASが
+ * src/data/monster-zukan.json を書き出し、build.js が詳細ページの「モンスター図鑑」節に出す。
+ * 同じ規則を _cms/gas/70_zukan.gs にも持つ。ここを変えたら GAS も同じPRで直す。
  * 設計は docs/build-spec.md 5-14。
+ *
+ * - buildDb：スキル monster-zukan-capture の候補TSV（改行は「\n」）を読む。scripts/check-zukan-payload.js が使う
+ * - normalizeDb：monster-zukan.json を規則に通して作り直す。verify.js 検査28が「作り直しと一致するか」を見る
  *
  * - 図鑑の文章はゲームの表示のまま全文。書き換え・要約・言い換えをしない。改行はTSVでは「\n」と書く
  * - 育成記録（絆レベル・育成回数・累計賞金額）は3つ全部埋めるか全部空。運営者が育てた体だけ埋める
@@ -11,6 +15,7 @@
  */
 
 const OWNER = '運営者';
+const NOTE = 'ゲーム内「モンスター図鑑」の文章（全文・原文のまま）と運営者の育成記録。CMSの monster_zukan シートが正で、モンスター公開でGASが書き出す。手で編集しない。';
 const HEADER = ['id', 'name', 'text', 'bondLevel', 'raiseCount', 'totalPrize', 'capturedAt', 'provider'];
 const BOND_PATTERN = /^(\d{1,3})(MAX)?$/;
 const INT_PATTERN = /^\d{1,3}(,\d{3})*$|^\d+$/;
@@ -20,7 +25,7 @@ function parseInt10(value) {
   return parseInt(String(value).replace(/,/g, ''), 10);
 }
 
-/** TSVの1行（オブジェクト）を monster-zukan.json の1件へ変換する。errors に理由を足す */
+/** 1行（文字列の項目を持つオブジェクト。text の改行は本当の改行）を monster-zukan.json の1件へ変換する。errors に理由を足す */
 function rowToEntry(row, idsJson, errors) {
   const at = row._at || '';
   const id = row.id;
@@ -32,9 +37,10 @@ function rowToEntry(row, idsJson, errors) {
     errors.push(`${at}: id ${id} は「${monster.name}」。name 列は「${name}」`);
     return null;
   }
-  const text = String(row.text || '').split('\\n').map(line => line.trim()).join('\n');
+  const text = String(row.text || '').replace(/\r\n?/g, '\n').split('\n').map(line => line.trim()).join('\n');
   if (!text.replace(/\n/g, '').trim()) { errors.push(`${at}: 「${name}」の図鑑の文章が空`); return null; }
   if (/[<>]/.test(text)) errors.push(`${at}: 「${name}」の図鑑の文章に < > がある（HTMLは書かない）`);
+  if (/\t/.test(text)) errors.push(`${at}: 「${name}」の図鑑の文章にタブがある`);
   if (!DATE_PATTERN.test(row.capturedAt || '')) errors.push(`${at}: 「${name}」の capturedAt が YYYY-MM-DD ではない「${row.capturedAt}」`);
   const provider = String(row.provider || '').trim();
   if (!provider) errors.push(`${at}: 「${name}」の provider が空（自分で撮った体は「${OWNER}」）`);
@@ -62,35 +68,63 @@ function rowToEntry(row, idsJson, errors) {
   return entry;
 }
 
-/** TSVの文字列から DB を作る。{ db, errors } */
-function buildDb(tsvText, idsJson, file = 'monster-zukan.tsv') {
+/** 行の配列から DB を作る。{ db, errors }。ID順に並べ、同じ体は1行だけ */
+function buildDbFromRows(rows, idsJson) {
   const errors = [];
-  const lines = String(tsvText).replace(/^﻿/, '').split(/\r?\n/).filter(line => line.trim() !== '');
-  if (!lines.length) return { db: null, errors: [`${file}: 中身がありません`] };
-  const header = lines[0].split('\t').map(cell => cell.trim());
-  if (header.join('\t') !== HEADER.join('\t')) {
-    return { db: null, errors: [`${file}: ヘッダーが違う\n  期待: ${HEADER.join(' | ')}\n  実際: ${header.join(' | ')}`] };
-  }
   const seen = new Map();
   const monsters = [];
-  lines.slice(1).forEach((line, index) => {
-    const cells = line.split('\t');
-    const row = { _at: `${file}:${index + 2}` };
-    HEADER.forEach((key, column) => { row[key] = (cells[column] || '').trim(); });
-    if (cells.length > HEADER.length) errors.push(`${row._at}: 列が多い（${cells.length}列。文章にタブが入っていないか）`);
+  rows.forEach(row => {
     const entry = rowToEntry(row, idsJson, errors);
     if (!entry) return;
     if (seen.has(entry.id)) { errors.push(`${row._at}: 「${entry.name}」が ${seen.get(entry.id)} と重複`); return; }
     seen.set(entry.id, row._at);
     monsters.push(entry);
   });
-  monsters.sort((a, b) => a.id.localeCompare(b.id));
-  const db = {
-    schemaVersion: 1,
-    note: 'ゲーム内「モンスター図鑑」の文章（全文・原文のまま）と運営者の育成記録。手で編集せず src/data/_source/monster-zukan.tsv を直して scripts/import-monster-zukan-tsv.js を実行する。',
-    monsters,
+  monsters.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return { db: { schemaVersion: 1, note: NOTE, monsters }, errors };
+}
+
+/** 候補TSV（スキル monster-zukan-capture の出力。改行は「\n」と書く）から DB を作る。{ db, errors } */
+function buildDb(tsvText, idsJson, file = 'monster-zukan.tsv') {
+  const lines = String(tsvText).replace(/^\uFEFF/, '').split(/\r?\n/).filter(line => line.trim() !== '');
+  if (!lines.length) return { db: null, errors: [`${file}: 中身がありません`] };
+  const header = lines[0].split('\t').map(cell => cell.trim());
+  if (header.join('\t') !== HEADER.join('\t')) {
+    return { db: null, errors: [`${file}: ヘッダーが違う\n  期待: ${HEADER.join(' | ')}\n  実際: ${header.join(' | ')}`] };
+  }
+  const errors = [];
+  const rows = lines.slice(1).map((line, index) => {
+    const cells = line.split('\t');
+    const row = { _at: `${file}:${index + 2}` };
+    HEADER.forEach((key, column) => { row[key] = (cells[column] || '').trim(); });
+    row.text = row.text.split('\\n').join('\n');
+    if (cells.length > HEADER.length) errors.push(`${row._at}: 列が多い（${cells.length}列。文章にタブが入っていないか）`);
+    return row;
+  });
+  const built = buildDbFromRows(rows, idsJson);
+  return { db: built.db, errors: errors.concat(built.errors) };
+}
+
+/** monster-zukan.json の1件を行（文字列の項目）へ戻す。育成記録は「50MAX」「12」「1279698」の形 */
+function entryToRow(entry, at) {
+  const record = entry && entry.record;
+  return {
+    _at: at,
+    id: String(entry && entry.id || ''),
+    name: String(entry && entry.name || ''),
+    text: String(entry && entry.text || ''),
+    bondLevel: record ? `${record.bondLevel}${record.bondMax ? 'MAX' : ''}` : '',
+    raiseCount: record ? String(record.raiseCount) : '',
+    totalPrize: record ? String(record.totalPrize) : '',
+    capturedAt: String(entry && entry.capturedAt || ''),
+    provider: String(entry && entry.provider || ''),
   };
-  return { db, errors };
+}
+
+/** monster-zukan.json を規則に通して作り直す。{ db, errors }。元と JSON.stringify が一致すれば形も規則も正しい */
+function normalizeDb(db, idsJson, file = 'monster-zukan.json') {
+  if (!db || !Array.isArray(db.monsters)) return { db: null, errors: [`${file}: monsters が配列ではない`] };
+  return buildDbFromRows(db.monsters.map((entry, index) => entryToRow(entry, `${file} monsters[${index}]`)), idsJson);
 }
 
 function formatNumber(value) {
@@ -107,4 +141,4 @@ function formatDate(value) {
   return m ? `${m[1]}年${Number(m[2])}月${Number(m[3])}日` : String(value);
 }
 
-module.exports = { OWNER, HEADER, rowToEntry, buildDb, formatNumber, formatBond, formatDate };
+module.exports = { OWNER, NOTE, HEADER, rowToEntry, buildDbFromRows, buildDb, entryToRow, normalizeDb, formatNumber, formatBond, formatDate };

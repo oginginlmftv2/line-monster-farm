@@ -498,6 +498,17 @@ function api_monPublish() {
       });
     }
 
+    // モンスター図鑑（monster_zukan・P-008-4）。シートが無い・空の間は含めず、mainの monster-zukan.json をそのまま残す
+    var zukanText = zukanBuildPublishText_();
+    if (zukanText !== null) {
+      treeEntries.push({
+        path: 'src/data/monster-zukan.json',
+        mode: '100644',
+        type: 'blob',
+        sha: githubBlob_(zukanText, 'utf-8')
+      });
+    }
+
     var imageCount = 0;
     var imageFolder = monImageFolder_();
     var driveFiles = imageFolder.getFiles();

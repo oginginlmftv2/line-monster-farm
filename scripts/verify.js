@@ -2573,8 +2573,9 @@ head('27. モンスター詳細ページの h2 の順番');
 }
 
 // ---------------------------------------------------------------- 28
-// モンスター図鑑（P-008-2・build-spec 5-14）。JSONはTSVから生成し、手で編集しない。
-// 図鑑データのある体のページにだけ節があり、文章が全文そのまま引用され、出典が付いていること
+// モンスター図鑑（P-008-2・P-008-4・build-spec 5-14）。JSONはCMSの monster_zukan シートからGASが書き出す。
+// JSONが規則（src/lib/monster-zukan.js）どおりの形であること、図鑑データのある体のページにだけ節があり、
+// 文章が全文そのまま引用され、出典が付いていること
 head('28. モンスター図鑑（図鑑の文章・運営者の育成記録）');
 {
   const ZUKAN_DB = 'src/data/monster-zukan.json';
@@ -2585,11 +2586,19 @@ head('28. モンスター図鑑（図鑑の文章・運営者の育成記録）'
     try { db = JSON.parse(read(ZUKAN_DB)); } catch (error) { ng(`${ZUKAN_DB} が読めない: ${error.message}`); }
     if (db) {
       try {
-        const rebuilt = require('./import-monster-zukan-tsv').rebuild();
-        if (rebuilt.errors.length) ng(`図鑑TSVの検査FAIL ${rebuilt.errors.length}件: ${rebuilt.errors.slice(0, 5).join(' / ')}`);
-        else if (JSON.stringify(rebuilt.db) !== JSON.stringify(db)) ng(`${ZUKAN_DB} がTSVと一致しない（scripts/import-monster-zukan-tsv.js を実行すること）`);
-        else ok(`図鑑DB ${db.monsters.length}体は src/data/_source/monster-zukan.tsv と一致`);
-      } catch (error) { ng(`図鑑TSVの再生成に失敗: ${error.message}`); }
+        const zukanLib = require('../src/lib/monster-zukan');
+        const normalized = zukanLib.normalizeDb(db, JSON.parse(read('src/data/monster-ids.json')), ZUKAN_DB);
+        if (normalized.errors.length) ng(`図鑑DBの規則の検査FAIL ${normalized.errors.length}件: ${normalized.errors.slice(0, 5).join(' / ')}`);
+        else if (JSON.stringify(normalized.db) !== JSON.stringify(db)) ng(`${ZUKAN_DB} の形が規則と違う（並び順・項目・note。CMSの公開で書き出したものか確かめる）`);
+        else ok(`図鑑DB ${db.monsters.length}体は規則どおり（ID順・1体1件・育成記録は運営者だけ）`);
+      } catch (error) { ng(`図鑑DBの検査に失敗: ${error.message}`); }
+      for (const gone of ['src/data/_source/monster-zukan.tsv', 'scripts/import-monster-zukan-tsv.js']) {
+        if (exists(gone)) ng(`${gone} が残っている（図鑑の正はCMSのシート。P-008-4で撤去）`);
+      }
+      if (!read('scripts/verify-cms-source.js').includes(`'${ZUKAN_DB}'`)) ng(`${ZUKAN_DB} がCMSモンスター公開の許可リストに無い`);
+      // GASが書き出す note はリポジトリの規則と同じ文字列（違うと公開のたびに検査28の形の比較がFAILする）
+      const gasZukan = exists('_cms/gas/70_zukan.gs') ? read('_cms/gas/70_zukan.gs') : '';
+      if (!gasZukan.includes(`var ZUKAN_NOTE = '${require('../src/lib/monster-zukan').NOTE}';`)) ng('_cms/gas/70_zukan.gs の ZUKAN_NOTE が src/lib/monster-zukan.js の NOTE と違う');
 
       const ids = JSON.parse(read('src/data/monster-ids.json'));
       const byId = new Map(db.monsters.map(entry => [entry.id, entry]));
