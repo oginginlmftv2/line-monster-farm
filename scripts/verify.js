@@ -2525,9 +2525,8 @@ head('27. モンスター詳細ページの h2 の順番');
 {
   const ORDER = [
     ['基礎データ', title => title === '基礎データ'],
-    ['モンスター図鑑', title => title === 'モンスター図鑑'],
+    ['モンスター図鑑', title => title === 'モンスター図鑑'], // 基礎データの無い体だけ。ふだんは基礎データ枠の中の h3（P-008-4）
     ['評価解説', title => title === '評価解説'],
-    ['おすすめ編成', title => title === 'おすすめ編成'],
     ['適性データ', title => title === '適性データ'],
     ['固有技', title => title === '固有技'],
     ['<名前>のレア度上昇で解放できる技', title => title.endsWith('のレア度上昇で解放できる技')],
@@ -2536,6 +2535,7 @@ head('27. モンスター詳細ページの h2 の順番');
     ['<血統>種の技', title => title.endsWith('種の技')],
     ['同じ血統のモンスター', title => title === '同じ血統のモンスター'],
     ['登場ガチャ', title => title === '登場ガチャ'],
+    ['おすすめ編成', title => title === 'おすすめ編成'], // 関連リンクの直前（P-008-4）
     ['関連リンク', title => title === '関連リンク'],
   ];
   const files = [];
@@ -2600,7 +2600,11 @@ head('28. モンスター図鑑（図鑑の文章・運営者の育成記録）'
         const file = monster.url.replace(/^\//, '');
         if (!exists(file)) continue;
         const html = read(file);
-        const has = html.includes('<h2 class="section-title">モンスター図鑑</h2>');
+        // 基礎データ枠の中の h3（基礎データの無い体は単独の h2）。P-008-4
+        const has = html.includes('<h3 class="basics-title">モンスター図鑑</h3>');
+        if (has && !/<h2 class="section-title">(基礎データ|モンスター図鑑)<\/h2>(?:(?!<h2 )[\s\S])*<h3 class="basics-title">モンスター図鑑<\/h3>/.test(html)) {
+          bad.push(`${file}: 図鑑の段が基礎データ枠の中に無い`);
+        }
         const entry = byId.get(monster.id);
         if (!entry) {
           if (has) bad.push(`${file}: 図鑑データが無いのに節がある`);

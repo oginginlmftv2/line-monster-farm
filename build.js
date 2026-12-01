@@ -1597,9 +1597,18 @@ ${ratings.map(rating => `      <div class="basics-rating-card">
  * 生の値は monster-basics.json、評価は src/lib/monster-basics.js の式で毎回計算する。
  * データが無いモンスターはセクションごと出さない。グループごとに揃っている分だけ出す。
  */
-function renderMonsterBasics(monster, context) {
+function renderMonsterBasics(monster, context, zukanBlock = '') {
   const entry = context.basicsById.get(monster.id);
-  if (!entry) return { basic: '', aptitude: '' };
+  // 図鑑の段は基礎データ枠の中（特徴の下）に入れる。基礎データが無い体は図鑑だけの節にする（P-008-4）
+  const zukanOnly = zukanBlock
+    ? `
+  <div class="section-box">
+    <div class="section-header">
+      <h2 class="section-title">モンスター図鑑</h2>
+    </div>${zukanBlock}
+  </div>`
+    : '';
+  if (!entry) return { basic: zukanOnly, aptitude: '' };
   const basicBlocks = [];
 
   if (entry.talent) {
@@ -1657,9 +1666,9 @@ ${traitRows.join('\n')}
   <div class="section-box">
     <div class="section-header">
       <h2 class="section-title">基礎データ</h2>
-    </div>${basicBlocks.join('')}
+    </div>${basicBlocks.join('')}${zukanBlock}
   </div>`
-    : '';
+    : zukanOnly;
   const aptitudeSection = aptitudeBlocks.length
     ? `
   <div class="section-box">
@@ -1676,7 +1685,8 @@ ${traitRows.join('\n')}
 /**
  * モンスター図鑑（build-spec 5-14・P-008-2）。ゲーム内「モンスター図鑑」の文章を全文そのまま引用し、
  * 運営者が実際に育てた記録（絆レベル・育成回数・累計賞金額）を撮影日つきで添える。
- * 図鑑データの無い体は節ごと出さない。育成記録の無い体（文章だけ提供を受けた体）は記録の段を出さない。
+ * 図鑑データの無い体は出さない。育成記録の無い体は記録の段を出さない。
+ * 返すのは「基礎データ」枠の中に入れる段（h3。P-008-4）。基礎データの無い体は renderMonsterBasics が単独の節にする。
  */
 function renderMonsterZukan(monster, context) {
   const entry = context.zukanById.get(monster.id);
@@ -1698,11 +1708,8 @@ function renderMonsterZukan(monster, context) {
     </div>`
     : '';
   return `
-  <div class="section-box">
-    <div class="section-header">
-      <h2 class="section-title">モンスター図鑑</h2>
-    </div>
     <div class="basics-block expl-body">
+      <h3 class="basics-title">モンスター図鑑</h3>
       <blockquote>
         ${lines}
       </blockquote>
@@ -1828,8 +1835,7 @@ function renderDetail(entry, context) {
   </div>`
     : '';
   const related = relatedMonsters(monster, context);
-  const basicsSection = renderMonsterBasics(monster, context);
-  const zukanSection = renderMonsterZukan(monster, context);
+  const basicsSection = renderMonsterBasics(monster, context, renderMonsterZukan(monster, context));
   const skillSections = renderMonsterSkillSections(monster, context);
   const abilities = renderMonsterAbilities(monster, context);
   const abilitySection = abilities.html;
@@ -1880,7 +1886,7 @@ function renderDetail(entry, context) {
     </div>
   </div>
 
-${basicsSection.basic}${zukanSection}${explanation}${formations}${basicsSection.aptitude}${skillSections.own}${abilitySection}${skillSections.blood}
+${basicsSection.basic}${explanation}${basicsSection.aptitude}${skillSections.own}${abilitySection}${skillSections.blood}
 
   <div class="section-box">
     <div class="section-header">
@@ -1889,7 +1895,7 @@ ${basicsSection.basic}${zukanSection}${explanation}${formations}${basicsSection.
     <div class="mon-card-grid">
 ${related.map(candidate => renderRelatedCard(candidate, context)).join('\n')}
     </div>
-  </div>${gachaAppearances}
+  </div>${gachaAppearances}${formations}
 
   <div class="section-box">
     <div class="section-header">
