@@ -3,8 +3,1858 @@
   "note": "売却時（ハート売却で得られるもの）。CMSの monster_sale シートが正で、モンスター公開でGASが書き出す。手で編集しない。",
   "monsters": [
     {
+      "id": "0101",
+      "name": "ピクシー",
+      "sale": "powder"
+    },
+    {
+      "id": "0102",
+      "name": "ダイナ",
+      "sale": "powder"
+    },
+    {
+      "id": "0103",
+      "name": "ユニコ",
+      "sale": "powder"
+    },
+    {
+      "id": "0109",
+      "name": "ミント",
+      "sale": "psyche"
+    },
+    {
+      "id": "0111",
+      "name": "エンジェル",
+      "sale": "psyche"
+    },
+    {
+      "id": "0115",
+      "name": "スエコ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0117",
+      "name": "リリム",
+      "sale": "psyche"
+    },
+    {
+      "id": "0120",
+      "name": "マーキュリー",
+      "sale": "psyche"
+    },
+    {
+      "id": "0121",
+      "name": "リーフ",
+      "sale": "powder"
+    },
+    {
+      "id": "0123",
+      "name": "ナハトファルター",
+      "sale": "psyche"
+    },
+    {
+      "id": "0124",
+      "name": "ラベンダーキール",
+      "sale": "powder"
+    },
+    {
+      "id": "0125",
+      "name": "レイリー",
+      "sale": "psyche"
+    },
+    {
+      "id": "0126",
+      "name": "カチョウフウゲツ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0150",
+      "name": "ミリム・リゾート",
+      "sale": "psyche"
+    },
+    {
+      "id": "0151",
+      "name": "シラヌイ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0152",
+      "name": "ミリム",
+      "sale": "psyche"
+    },
+    {
+      "id": "0153",
+      "name": "ピクシーオリジン",
+      "sale": "powder"
+    },
+    {
+      "id": "0154",
+      "name": "ウィッチ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0155",
+      "name": "ミーア",
+      "sale": "powder"
+    },
+    {
+      "id": "0156",
+      "name": "ヴェルデロッサ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0180",
+      "name": "グレイスウィッチ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0190",
+      "name": "ティターニア",
+      "sale": "psyche"
+    },
+    {
+      "id": "0201",
+      "name": "アテナ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0202",
+      "name": "ドラゴン",
+      "sale": "powder"
+    },
+    {
+      "id": "0204",
+      "name": "テクノドラゴン",
+      "sale": "psyche"
+    },
+    {
+      "id": "0205",
+      "name": "ジハード",
+      "sale": "psyche"
+    },
+    {
+      "id": "0208",
+      "name": "クラスター",
+      "sale": "psyche"
+    },
+    {
+      "id": "0209",
+      "name": "クレバス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0217",
+      "name": "ディアボロス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0222",
+      "name": "ラグナロックス",
+      "sale": "powder"
+    },
+    {
+      "id": "0227",
+      "name": "ギドラス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0250",
+      "name": "ボルシャック",
+      "sale": "psyche"
+    },
+    {
+      "id": "0251",
+      "name": "ムー",
+      "sale": "psyche"
+    },
+    {
+      "id": "0252",
+      "name": "ヴェルドラ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0253",
+      "name": "紅蓮弐式",
+      "sale": "psyche"
+    },
+    {
+      "id": "0254",
+      "name": "紅蓮可翔式",
+      "sale": "psyche"
+    },
+    {
+      "id": "0302",
+      "name": "サバット",
+      "sale": "psyche"
+    },
+    {
+      "id": "0303",
+      "name": "ケンタウロス",
+      "sale": "powder"
+    },
+    {
+      "id": "0304",
+      "name": "デュランダル",
+      "sale": "psyche"
+    },
+    {
+      "id": "0305",
+      "name": "イースター",
+      "sale": "powder"
+    },
+    {
+      "id": "0308",
+      "name": "アンタレス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0309",
+      "name": "シリウス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0317",
+      "name": "デルピエロ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0350",
+      "name": "ヤブサメ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0351",
+      "name": "オーディーン",
+      "sale": "psyche"
+    },
+    {
+      "id": "0352",
+      "name": "スナイプ",
+      "sale": "powder"
+    },
+    {
+      "id": "0353",
+      "name": "ゴッドエンペラー",
+      "sale": "psyche"
+    },
+    {
+      "id": "0402",
+      "name": "ガーラント",
+      "sale": "powder"
+    },
+    {
+      "id": "0404",
+      "name": "ヘンガー",
+      "sale": "powder"
+    },
+    {
+      "id": "0405",
+      "name": "ガイアー",
+      "sale": "psyche"
+    },
+    {
+      "id": "0406",
+      "name": "オメガレックス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0409",
+      "name": "ライカンスロイド",
+      "sale": "psyche"
+    },
+    {
+      "id": "0417",
+      "name": "エンドブリンガー",
+      "sale": "psyche"
+    },
+    {
+      "id": "0422",
+      "name": "ダークヘンガー",
+      "sale": "psyche"
+    },
+    {
+      "id": "0430",
+      "name": "ラクシャーガ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0450",
+      "name": "アルカディアス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0451",
+      "name": "ランスロット・A",
+      "sale": "psyche"
+    },
+    {
+      "id": "0452",
+      "name": "ランスロット",
+      "sale": "psyche"
+    },
+    {
+      "id": "0502",
+      "name": "タイラント",
+      "sale": "psyche"
+    },
+    {
+      "id": "0505",
+      "name": "ゴーレム",
+      "sale": "powder"
+    },
+    {
+      "id": "0508",
+      "name": "ダゴン",
+      "sale": "powder"
+    },
+    {
+      "id": "0511",
+      "name": "アメンホテプ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0517",
+      "name": "アンゴルモア",
+      "sale": "powder"
+    },
+    {
+      "id": "0521",
+      "name": "エコロガーデアン",
+      "sale": "powder"
+    },
+    {
+      "id": "0524",
+      "name": "マーブルガイ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0525",
+      "name": "フロッグロック",
+      "sale": "psyche"
+    },
+    {
+      "id": "0550",
+      "name": "シュタイン",
+      "sale": "powder"
+    },
+    {
+      "id": "0551",
+      "name": "巨人(エレン)",
+      "sale": "psyche"
+    },
+    {
+      "id": "0552",
+      "name": "サンドゴーレム",
+      "sale": "powder"
+    },
+    {
+      "id": "0553",
+      "name": "ニューボトル",
+      "sale": "psyche"
+    },
+    {
+      "id": "0554",
+      "name": "シュシュポッポ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0602",
+      "name": "ベビードラゴン",
+      "sale": "powder"
+    },
+    {
+      "id": "0604",
+      "name": "ディノテクノ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0606",
+      "name": "ディノ",
+      "sale": "powder"
+    },
+    {
+      "id": "0608",
+      "name": "クラブディノ",
+      "sale": "powder"
+    },
+    {
+      "id": "0617",
+      "name": "メテオライト",
+      "sale": "psyche"
+    },
+    {
+      "id": "0621",
+      "name": "アロハノサウルス",
+      "sale": "powder"
+    },
+    {
+      "id": "0622",
+      "name": "ブラックディノ",
+      "sale": "powder"
+    },
+    {
+      "id": "0623",
+      "name": "カッチュウサウル",
+      "sale": "powder"
+    },
+    {
+      "id": "0624",
+      "name": "ティラノパープル",
+      "sale": "powder"
+    },
+    {
+      "id": "0650",
+      "name": "ルドルファス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0651",
+      "name": "マミーレックス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0701",
+      "name": "レジーナ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0702",
+      "name": "ベスビオス",
+      "sale": "powder"
+    },
+    {
+      "id": "0707",
+      "name": "デュラハン",
+      "sale": "psyche"
+    },
+    {
+      "id": "0709",
+      "name": "グレイシア",
+      "sale": "psyche"
+    },
+    {
+      "id": "0750",
+      "name": "タクティクス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0751",
+      "name": "麻倉葉",
+      "sale": "psyche"
+    },
+    {
+      "id": "0752",
+      "name": "麻倉葉(武装)",
+      "sale": "psyche"
+    },
+    {
+      "id": "0753",
+      "name": "ショーグン",
+      "sale": "psyche"
+    },
+    {
+      "id": "0754",
+      "name": "コクシムソウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0804",
+      "name": "レマクラスト",
+      "sale": "psyche"
+    },
+    {
+      "id": "0805",
+      "name": "プライヤロックス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0808",
+      "name": "アローヘッド",
+      "sale": "powder"
+    },
+    {
+      "id": "0815",
+      "name": "マスタードアロー",
+      "sale": "powder"
+    },
+    {
+      "id": "0817",
+      "name": "セルケト",
+      "sale": "psyche"
+    },
+    {
+      "id": "0820",
+      "name": "アクアマリン",
+      "sale": "psyche"
+    },
+    {
+      "id": "0850",
+      "name": "ヒュプノス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0851",
+      "name": "スピナー",
+      "sale": "powder"
+    },
+    {
+      "id": "0852",
+      "name": "スモーピオン",
+      "sale": "powder"
+    },
+    {
+      "id": "0906",
+      "name": "デトナレックス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0909",
+      "name": "ライガー",
+      "sale": "powder"
+    },
+    {
+      "id": "0910",
+      "name": "ハムライガー",
+      "sale": "powder"
+    },
+    {
+      "id": "0911",
+      "name": "バロン",
+      "sale": "powder"
+    },
+    {
+      "id": "0919",
+      "name": "アクアストライク",
+      "sale": "powder"
+    },
+    {
+      "id": "0921",
+      "name": "エコノキックス",
+      "sale": "powder"
+    },
+    {
+      "id": "0923",
+      "name": "ヤクトハウンド",
+      "sale": "psyche"
+    },
+    {
+      "id": "0924",
+      "name": "ケルベロス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0928",
+      "name": "スコール",
+      "sale": "psyche"
+    },
+    {
+      "id": "0930",
+      "name": "ヤシャガミ",
+      "sale": "psyche"
+    },
+    {
+      "id": "0950",
+      "name": "ボルメテウス",
+      "sale": "psyche"
+    },
+    {
+      "id": "0951",
+      "name": "メカお父さん",
+      "sale": "powder"
+    },
+    {
+      "id": "0990",
+      "name": "ヴァナルガンド",
+      "sale": "psyche"
+    },
+    {
+      "id": "1001",
+      "name": "ヴァージアハピ",
+      "sale": "powder"
+    },
+    {
+      "id": "1006",
+      "name": "ウロコウサギ",
+      "sale": "powder"
+    },
+    {
+      "id": "1010",
+      "name": "ハム",
+      "sale": "powder"
+    },
+    {
+      "id": "1011",
+      "name": "ハムオウジ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1015",
+      "name": "クロスフォーアイ",
+      "sale": "powder"
+    },
+    {
+      "id": "1019",
+      "name": "ブルーフレア",
+      "sale": "psyche"
+    },
+    {
+      "id": "1021",
+      "name": "ハムリーフ",
+      "sale": "powder"
+    },
+    {
+      "id": "1022",
+      "name": "ダークハム",
+      "sale": "psyche"
+    },
+    {
+      "id": "1023",
+      "name": "トルクレンチ",
+      "sale": "powder"
+    },
+    {
+      "id": "1050",
+      "name": "マミー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1051",
+      "name": "サンタ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1080",
+      "name": "ハムクロース",
+      "sale": "psyche"
+    },
+    {
+      "id": "1101",
+      "name": "ピクセル",
+      "sale": "psyche"
+    },
+    {
+      "id": "1104",
+      "name": "エクスマキナ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1106",
+      "name": "レクサス",
+      "sale": "powder"
+    },
+    {
+      "id": "1110",
+      "name": "ガリオン",
+      "sale": "powder"
+    },
+    {
+      "id": "1111",
+      "name": "ガリ",
+      "sale": "powder"
+    },
+    {
+      "id": "1115",
+      "name": "ヒトツメオウジ",
+      "sale": "powder"
+    },
+    {
+      "id": "1119",
+      "name": "アクアリウス",
+      "sale": "psyche"
+    },
+    {
+      "id": "1121",
+      "name": "カラフルマスク",
+      "sale": "psyche"
+    },
+    {
+      "id": "1124",
+      "name": "シオンカメン",
+      "sale": "powder"
+    },
+    {
+      "id": "1150",
+      "name": "オシリス",
+      "sale": "psyche"
+    },
+    {
+      "id": "1151",
+      "name": "ハオ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1152",
+      "name": "ハレハレ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1180",
+      "name": "クレセント",
+      "sale": "psyche"
+    },
+    {
+      "id": "1201",
+      "name": "ピンクグジラ",
+      "sale": "powder"
+    },
+    {
+      "id": "1202",
+      "name": "コイノボリ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1208",
+      "name": "レッドアーマー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1209",
+      "name": "グジコーン",
+      "sale": "psyche"
+    },
+    {
+      "id": "1212",
+      "name": "グジラ",
+      "sale": "powder"
+    },
+    {
+      "id": "1250",
+      "name": "グジラキング",
+      "sale": "psyche"
+    },
+    {
+      "id": "1251",
+      "name": "グジラウス",
+      "sale": "psyche"
+    },
+    {
+      "id": "1252",
+      "name": "オカシラ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1253",
+      "name": "グジラ・G侵食",
+      "sale": "psyche"
+    },
+    {
+      "id": "1280",
+      "name": "メカゴジラ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1290",
+      "name": "ゴジラ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1301",
+      "name": "ママニャー",
+      "sale": "powder"
+    },
+    {
+      "id": "1309",
+      "name": "ワン",
+      "sale": "powder"
+    },
+    {
+      "id": "1310",
+      "name": "ミミニャー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1313",
+      "name": "ニャー",
+      "sale": "powder"
+    },
+    {
+      "id": "1326",
+      "name": "イナリ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1350",
+      "name": "ニャースター",
+      "sale": "psyche"
+    },
+    {
+      "id": "1351",
+      "name": "メリーベア",
+      "sale": "psyche"
+    },
+    {
+      "id": "1352",
+      "name": "メタビー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1353",
+      "name": "ロクショウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1354",
+      "name": "モチビー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1380",
+      "name": "ニャハト",
+      "sale": "psyche"
+    },
+    {
+      "id": "1402",
+      "name": "ワイバーン・炎",
+      "sale": "psyche"
+    },
+    {
+      "id": "1404",
+      "name": "ラプタ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1414",
+      "name": "ヒノトリ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1420",
+      "name": "アオサギビ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1432",
+      "name": "フレスベルグ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1450",
+      "name": "ブリザード",
+      "sale": "psyche"
+    },
+    {
+      "id": "1451",
+      "name": "ビンチョー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1452",
+      "name": "フェニックス",
+      "sale": "psyche"
+    },
+    {
+      "id": "1453",
+      "name": "モスラ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1501",
+      "name": "ピンキー",
+      "sale": "powder"
+    },
+    {
+      "id": "1505",
+      "name": "イワゾー",
+      "sale": "powder"
+    },
+    {
+      "id": "1506",
+      "name": "メロンボ",
+      "sale": "powder"
+    },
+    {
+      "id": "1509",
+      "name": "ツノマル",
+      "sale": "psyche"
+    },
+    {
+      "id": "1514",
+      "name": "ヒガンバナ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1515",
+      "name": "スエゾー",
+      "sale": "powder"
+    },
+    {
+      "id": "1521",
+      "name": "プラムラー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1523",
+      "name": "ムシメ",
+      "sale": "powder"
+    },
+    {
+      "id": "1550",
+      "name": "キンゾー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1551",
+      "name": "パーシバル",
+      "sale": "psyche"
+    },
+    {
+      "id": "1552",
+      "name": "シロゾー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1553",
+      "name": "ベタピン",
+      "sale": "psyche"
+    },
+    {
+      "id": "1554",
+      "name": "レプラコーン",
+      "sale": "psyche"
+    },
+    {
+      "id": "1602",
+      "name": "ミタラシ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1604",
+      "name": "モチモチエイト",
+      "sale": "psyche"
+    },
+    {
+      "id": "1607",
+      "name": "ヨロイモッチー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1609",
+      "name": "ペンギンダマシ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1616",
+      "name": "モッチー",
+      "sale": "powder"
+    },
+    {
+      "id": "1619",
+      "name": "ゼラチン",
+      "sale": "powder"
+    },
+    {
+      "id": "1625",
+      "name": "カッパマキ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1650",
+      "name": "サッピルッチ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1651",
+      "name": "ジェントル",
+      "sale": "psyche"
+    },
+    {
+      "id": "1652",
+      "name": "団長モッチー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1653",
+      "name": "調査兵モッチー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1654",
+      "name": "サクラモッチーニ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1702",
+      "name": "フレアデス",
+      "sale": "psyche"
+    },
+    {
+      "id": "1711",
+      "name": "ラー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1716",
+      "name": "サクラチル",
+      "sale": "psyche"
+    },
+    {
+      "id": "1717",
+      "name": "ジョーカー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1750",
+      "name": "アインズ・マスク",
+      "sale": "psyche"
+    },
+    {
+      "id": "1751",
+      "name": "アインズ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1752",
+      "name": "バロム",
+      "sale": "psyche"
+    },
+    {
+      "id": "1753",
+      "name": "スプラッター",
+      "sale": "psyche"
+    },
+    {
+      "id": "1754",
+      "name": "ガウェイン",
+      "sale": "psyche"
+    },
+    {
+      "id": "1803",
+      "name": "アモン",
+      "sale": "powder"
+    },
+    {
+      "id": "1809",
+      "name": "フラッペ",
+      "sale": "powder"
+    },
+    {
+      "id": "1817",
+      "name": "ドクドク",
+      "sale": "psyche"
+    },
+    {
+      "id": "1818",
+      "name": "ネンドロ",
+      "sale": "powder"
+    },
+    {
+      "id": "1819",
+      "name": "アクアクレイ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1825",
+      "name": "スイカクレイ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1850",
+      "name": "リムル・グラサン",
+      "sale": "psyche"
+    },
+    {
+      "id": "1851",
+      "name": "リムル・リゾート",
+      "sale": "psyche"
+    },
+    {
+      "id": "1852",
+      "name": "リムル",
+      "sale": "psyche"
+    },
+    {
+      "id": "1853",
+      "name": "リムル(仮面)",
+      "sale": "psyche"
+    },
+    {
+      "id": "1854",
+      "name": "ムネンド",
+      "sale": "powder"
+    },
+    {
+      "id": "1855",
+      "name": "ジャック",
+      "sale": "powder"
+    },
+    {
+      "id": "1905",
+      "name": "イシガキゲル",
+      "sale": "powder"
+    },
+    {
+      "id": "1906",
+      "name": "ウロコゲル",
+      "sale": "powder"
+    },
+    {
+      "id": "1910",
+      "name": "ネンドマン",
+      "sale": "psyche"
+    },
+    {
+      "id": "1911",
+      "name": "ゲルキゾク",
+      "sale": "powder"
+    },
+    {
+      "id": "1915",
+      "name": "メダマゼリー",
+      "sale": "psyche"
+    },
+    {
+      "id": "1919",
+      "name": "ゲル",
+      "sale": "powder"
+    },
+    {
+      "id": "1921",
+      "name": "エコスライム",
+      "sale": "psyche"
+    },
+    {
+      "id": "1922",
+      "name": "マグマグミ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1923",
+      "name": "カンテンムシ",
+      "sale": "powder"
+    },
+    {
+      "id": "1924",
+      "name": "パー・プリン",
+      "sale": "psyche"
+    },
+    {
+      "id": "1950",
+      "name": "エスカノール・夜",
+      "sale": "psyche"
+    },
+    {
+      "id": "1951",
+      "name": "エスカノール",
+      "sale": "psyche"
+    },
+    {
+      "id": "1952",
+      "name": "カガミモチ",
+      "sale": "psyche"
+    },
+    {
+      "id": "1953",
+      "name": "メタルゲル",
+      "sale": "powder"
+    },
+    {
+      "id": "2001",
+      "name": "メロウ",
+      "sale": "powder"
+    },
+    {
+      "id": "2016",
+      "name": "ヤオビクニ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2017",
+      "name": "セイレーン",
+      "sale": "psyche"
+    },
+    {
+      "id": "2018",
+      "name": "マドレーナ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2020",
+      "name": "ウンディーネ",
+      "sale": "powder"
+    },
+    {
+      "id": "2050",
+      "name": "ラブカ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2051",
+      "name": "アルベド",
+      "sale": "psyche"
+    },
+    {
+      "id": "2052",
+      "name": "ウェディング",
+      "sale": "psyche"
+    },
+    {
+      "id": "2053",
+      "name": "オケアノス",
+      "sale": "psyche"
+    },
+    {
+      "id": "2054",
+      "name": "スネグーラチカ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2101",
+      "name": "ベニヒメソウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2105",
+      "name": "ガンセキソウ",
+      "sale": "powder"
+    },
+    {
+      "id": "2106",
+      "name": "ウロコクサ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2110",
+      "name": "ウサギソウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2111",
+      "name": "キンプンソウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2115",
+      "name": "ヒネクレソウ",
+      "sale": "powder"
+    },
+    {
+      "id": "2119",
+      "name": "オボロゲソウ",
+      "sale": "powder"
+    },
+    {
+      "id": "2121",
+      "name": "プラント",
+      "sale": "powder"
+    },
+    {
+      "id": "2123",
+      "name": "ウスバカゲソウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2124",
+      "name": "ジャアクソウ",
+      "sale": "powder"
+    },
+    {
+      "id": "2150",
+      "name": "ミツボシソウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2151",
+      "name": "ドレッドハーブ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2152",
+      "name": "キングギドラ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2206",
+      "name": "ジュラスウォール",
+      "sale": "powder"
+    },
+    {
+      "id": "2209",
+      "name": "ブルースポンジ",
+      "sale": "powder"
+    },
+    {
+      "id": "2210",
+      "name": "ワイルドブロック",
+      "sale": "powder"
+    },
+    {
+      "id": "2211",
+      "name": "バロックス",
+      "sale": "psyche"
+    },
+    {
+      "id": "2215",
+      "name": "スタイルフォーム",
+      "sale": "powder"
+    },
+    {
+      "id": "2219",
+      "name": "アイスキャンディ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2221",
+      "name": "ワカクサケンザイ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2222",
+      "name": "モノリス",
+      "sale": "powder"
+    },
+    {
+      "id": "2224",
+      "name": "アスファール",
+      "sale": "psyche"
+    },
+    {
+      "id": "2250",
+      "name": "スターギフト",
+      "sale": "psyche"
+    },
+    {
+      "id": "2251",
+      "name": "D・Mデッキ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2252",
+      "name": "ウォール・マリア",
+      "sale": "psyche"
+    },
+    {
+      "id": "2253",
+      "name": "ホシゾラ",
+      "sale": "powder"
+    },
+    {
+      "id": "2254",
+      "name": "ネンガジョウ",
+      "sale": "powder"
+    },
+    {
+      "id": "2255",
+      "name": "ラクガキモノ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2256",
+      "name": "ジハンキ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2305",
+      "name": "イワムシ",
+      "sale": "powder"
+    },
+    {
+      "id": "2306",
+      "name": "トカゲムシ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2309",
+      "name": "ブルードリル",
+      "sale": "powder"
+    },
+    {
+      "id": "2310",
+      "name": "コロネ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2311",
+      "name": "カメンワーム",
+      "sale": "powder"
+    },
+    {
+      "id": "2315",
+      "name": "ザザムワーム",
+      "sale": "powder"
+    },
+    {
+      "id": "2321",
+      "name": "ハナシャクトリ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2322",
+      "name": "クロザザム",
+      "sale": "psyche"
+    },
+    {
+      "id": "2323",
+      "name": "ワーム",
+      "sale": "powder"
+    },
+    {
+      "id": "2324",
+      "name": "ムラサキチュウ",
+      "sale": "powder"
+    },
+    {
+      "id": "2350",
+      "name": "スカラベ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2351",
+      "name": "エクスプレス",
+      "sale": "psyche"
+    },
+    {
       "id": "2352",
       "name": "ツリーダマシ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2405",
+      "name": "トライデント",
+      "sale": "psyche"
+    },
+    {
+      "id": "2409",
+      "name": "ストライクリパー",
+      "sale": "psyche"
+    },
+    {
+      "id": "2410",
+      "name": "エッジホッグ",
+      "sale": "powder"
+    },
+    {
+      "id": "2411",
+      "name": "バズラ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2415",
+      "name": "サイクロップス",
+      "sale": "powder"
+    },
+    {
+      "id": "2419",
+      "name": "アクアシザーズ",
+      "sale": "powder"
+    },
+    {
+      "id": "2421",
+      "name": "ジャングラー",
+      "sale": "powder"
+    },
+    {
+      "id": "2422",
+      "name": "レッドアイ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2423",
+      "name": "テロルシザーズ",
+      "sale": "powder"
+    },
+    {
+      "id": "2424",
+      "name": "ナーガ",
+      "sale": "powder"
+    },
+    {
+      "id": "2450",
+      "name": "ニャルラトホテプ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2451",
+      "name": "ジョカ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2452",
+      "name": "リヴァイアサン",
+      "sale": "psyche"
+    },
+    {
+      "id": "2453",
+      "name": "ヤマト",
+      "sale": "psyche"
+    },
+    {
+      "id": "2502",
+      "name": "マグフロッグ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2504",
+      "name": "メカエル",
+      "sale": "psyche"
+    },
+    {
+      "id": "2510",
+      "name": "ハムノフジ",
+      "sale": "powder"
+    },
+    {
+      "id": "2516",
+      "name": "サクラガエル",
+      "sale": "psyche"
+    },
+    {
+      "id": "2521",
+      "name": "クサズモー",
+      "sale": "powder"
+    },
+    {
+      "id": "2525",
+      "name": "カワズモー",
+      "sale": "powder"
+    },
+    {
+      "id": "2528",
+      "name": "イチゴエル",
+      "sale": "powder"
+    },
+    {
+      "id": "2531",
+      "name": "ナリキロッグ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2550",
+      "name": "ヨコヅナ",
+      "sale": "powder"
+    },
+    {
+      "id": "2580",
+      "name": "ルートヴィッヒ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2608",
+      "name": "アラクネ",
+      "sale": "powder"
+    },
+    {
+      "id": "2609",
+      "name": "セイラン",
+      "sale": "psyche"
+    },
+    {
+      "id": "2613",
+      "name": "センリ",
+      "sale": "powder"
+    },
+    {
+      "id": "2614",
+      "name": "アマテラス",
+      "sale": "psyche"
+    },
+    {
+      "id": "2620",
+      "name": "ハスタ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2626",
+      "name": "キュービ",
+      "sale": "powder"
+    },
+    {
+      "id": "2628",
+      "name": "エンキドゥ",
+      "sale": "powder"
+    },
+    {
+      "id": "2629",
+      "name": "オロチ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2650",
+      "name": "シュナ・リゾート",
+      "sale": "psyche"
+    },
+    {
+      "id": "2651",
+      "name": "オリヒメ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2652",
+      "name": "恐山アンナ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2653",
+      "name": "ハクタク・妖",
+      "sale": "psyche"
+    },
+    {
+      "id": "2654",
+      "name": "メデューサ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2690",
+      "name": "タマモノマエ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2701",
+      "name": "ラブラブセイジン",
+      "sale": "psyche"
+    },
+    {
+      "id": "2715",
+      "name": "メタゾール",
+      "sale": "psyche"
+    },
+    {
+      "id": "2721",
+      "name": "ステルナー",
+      "sale": "psyche"
+    },
+    {
+      "id": "2727",
+      "name": "メタルナー",
+      "sale": "psyche"
+    },
+    {
+      "id": "2750",
+      "name": "プレゼンター",
+      "sale": "psyche"
+    },
+    {
+      "id": "2751",
+      "name": "マホウビン",
+      "sale": "psyche"
+    },
+    {
+      "id": "2809",
+      "name": "ウルズ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2813",
+      "name": "パッチニャーコ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2823",
+      "name": "グレモリ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2827",
+      "name": "ワンフォー",
+      "sale": "psyche"
+    },
+    {
+      "id": "2828",
+      "name": "ユグドラシル",
+      "sale": "psyche"
+    },
+    {
+      "id": "2850",
+      "name": "キング",
+      "sale": "psyche"
+    },
+    {
+      "id": "2851",
+      "name": "メルホイップ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2852",
+      "name": "モモン&ハムスケ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2906",
+      "name": "ウロボロス・恐",
+      "sale": "psyche"
+    },
+    {
+      "id": "2914",
+      "name": "セキリュウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2920",
+      "name": "ネプチューン",
+      "sale": "psyche"
+    },
+    {
+      "id": "2928",
+      "name": "ティアマト",
+      "sale": "psyche"
+    },
+    {
+      "id": "2929",
+      "name": "シンリュウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2950",
+      "name": "メリオダス・魔神",
+      "sale": "psyche"
+    },
+    {
+      "id": "2951",
+      "name": "メリオダス",
+      "sale": "psyche"
+    },
+    {
+      "id": "2952",
+      "name": "セイリュウ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3016",
+      "name": "ハナヨリダンゴ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3024",
+      "name": "ラミア",
+      "sale": "psyche"
+    },
+    {
+      "id": "3027",
+      "name": "アストロガール",
+      "sale": "psyche"
+    },
+    {
+      "id": "3030",
+      "name": "キジン",
+      "sale": "psyche"
+    },
+    {
+      "id": "3050",
+      "name": "女型の巨人",
+      "sale": "psyche"
+    },
+    {
+      "id": "3051",
+      "name": "フラン",
+      "sale": "psyche"
+    },
+    {
+      "id": "3052",
+      "name": "シオン・リゾート",
+      "sale": "psyche"
+    },
+    {
+      "id": "3113",
+      "name": "チシャ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3117",
+      "name": "トリックン",
+      "sale": "psyche"
+    },
+    {
+      "id": "3131",
+      "name": "ゴースト",
+      "sale": "psyche"
+    },
+    {
+      "id": "3150",
+      "name": "スプーキー",
+      "sale": "psyche"
+    },
+    {
+      "id": "3151",
+      "name": "メレンゲ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3209",
+      "name": "セリアン",
+      "sale": "psyche"
+    },
+    {
+      "id": "3213",
+      "name": "ドリーミィ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3219",
+      "name": "ジェリーヌ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3232",
+      "name": "イルミネ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3250",
+      "name": "シャルティア",
+      "sale": "psyche"
+    },
+    {
+      "id": "3251",
+      "name": "シュシュポップ3",
+      "sale": "psyche"
+    },
+    {
+      "id": "3290",
+      "name": "ワルキューレ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3314",
+      "name": "ミカエル",
+      "sale": "psyche"
+    },
+    {
+      "id": "3317",
+      "name": "イブリース",
+      "sale": "psyche"
+    },
+    {
+      "id": "3321",
+      "name": "ドライアド",
+      "sale": "powder"
+    },
+    {
+      "id": "3333",
+      "name": "アーク",
+      "sale": "psyche"
+    },
+    {
+      "id": "3350",
+      "name": "ハニエル",
+      "sale": "psyche"
+    },
+    {
+      "id": "3351",
+      "name": "ヴァンパイア",
+      "sale": "psyche"
+    },
+    {
+      "id": "3380",
+      "name": "ディアブロ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3406",
+      "name": "シン",
+      "sale": "powder"
+    },
+    {
+      "id": "3408",
+      "name": "レツ",
+      "sale": "psyche"
+    },
+    {
+      "id": "3434",
+      "name": "ザン",
+      "sale": "psyche"
+    },
+    {
+      "id": "3490",
+      "name": "フウマ",
       "sale": "psyche"
     }
   ]

@@ -66,6 +66,14 @@ function loadGas(sheet) {
 }
 
 
+const saleText = fs.readFileSync(path.join(repo, 'src/data/monster-sale.json'), 'utf8');
+const saleJson = JSON.parse(saleText);
+const asstFetchBase = (url) => {
+  if (url.endsWith('/monster-sale.json')) return JSON.parse(saleText);
+  if (url.endsWith('/monster-ids.json')) return idsJson;
+  throw new Error(`想定外の取得: ${url}`);
+};
+
 const throwsWith = (fn, word) => assert.throws(fn, error => error.message.includes(word), word);
 
 const headers = ['id', 'name', 'sale', 'lastEditor', 'editedAt'];
@@ -107,5 +115,16 @@ assert.strictEqual(gas.api_saleSave({ id: first.id, name: first.name, sale: '', 
 gas.api_saleSave({ id: second.id, name: second.name, sale: '', baseEditedAt: now(second.id) });
 assert.strictEqual(gas.api_saleGet(first.id).row, null);
 assert.strictEqual(gas.saleBuildPublishText_(), null);
+
+// 初回取り込み：mainのJSONを入れて書き出すと同じバイト列。2回目は何もしない
+{
+  const importSheet = mockSheet([headers]);
+  const importGas = loadGas(importSheet);
+  importGas.asstFetchJson_ = asstFetchBase;
+  assert.strictEqual(importGas.saleBuildPublishText_(), null);
+  assert(importGas.saleImportFromMain_().includes(`${saleJson.monsters.length} 行を取り込みました`));
+  assert(importGas.saleImportFromMain_().includes('すでに行があります'));
+  assert.strictEqual(importGas.saleBuildPublishText_(), saleText, '取り込み→書き出しで同じ');
+}
 
 console.log('売却時のCMS（71_sale.gs）の確認 PASS');
