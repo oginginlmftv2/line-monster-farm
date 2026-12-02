@@ -470,21 +470,21 @@ function monSaleMount(m){
   });
 }
 
-// 選択が読み込み時から変わっていれば売却時を保存して done(メッセージ) を呼ぶ。変わっていなければ何もせず done('')
+// 選択が読み込み時から変わっていれば売却時を保存して done(メッセージ, 失敗したか) を呼ぶ。変わっていなければ何もせず done('', false)
 function monSaleSaveIfChanged(m, done){
   var select = el('mon_f_sale');
   var sale = MON.sale;
-  if (!select || !sale || !sale.loaded || sale.id !== m.id) { done(''); return; }
+  if (!select || !sale || !sale.loaded || sale.id !== m.id) { done('', false); return; }
   var value = select.value;
-  if (value === (sale.row ? sale.row.sale : '')) { done(''); return; }
+  if (value === (sale.row ? sale.row.sale : '')) { done('', false); return; }
   var payload = { id: m.id, name: m.name, sale: value, baseEditedAt: sale.row ? sale.row.editedAt : '' };
   google.script.run
     .withSuccessHandler(function(result){
       MON.sale = { id: m.id, row: result.row, loaded: true };
-      done(value ? '　売却時も保存しました。' : '　売却時を未設定にしました。');
+      done(value ? '　売却時も保存しました。' : '　売却時を未設定にしました。', false);
     })
     .withFailureHandler(function(e){
-      show('解説などは保存しました。売却時の保存に失敗しました：' + (e && e.message ? e.message : e), true);
+      done('　【売却時の保存に失敗しました：' + (e && e.message ? e.message : e) + '】', true);
     })
     .api_saleSave(payload);
 }
@@ -657,6 +657,8 @@ function monUploadImage(){
 
 // ---------------------------------------------------------------- 保存
 function monSave(){
+  var zukanError = (typeof zukanCheckMonster === 'function') ? zukanCheckMonster() : '';
+  if (zukanError) { show(zukanError, true); return; }
   var mode = monAuthorMode();
   var ghost = el('mon_f_ghostName').value.trim();
   if (mode === 'ghost' && !ghost) {
@@ -736,7 +738,14 @@ function monSave(){
       var savedMessage = '保存しました（' + res.kind + '）。著者：' + (res.author || '未設定') +
         '　' + res.visibleChars + '字　' + (res.indexable ? 'インデックス対象' : 'noindex');
       show(savedMessage);
-      monSaleSaveIfChanged(MON.current, function(extra){ if (extra) show(savedMessage + extra); });
+      // 売却時・図鑑は別のシートなので、変えたものだけ続けて保存する（失敗したものは文に残す）
+      monSaleSaveIfChanged(MON.current, function(saleText, saleFailed){
+        if (typeof zukanSaveIfChanged !== 'function') { if (saleText) show(savedMessage + saleText, saleFailed); return; }
+        zukanSaveIfChanged(function(zukanText, zukanFailed){
+          var extra = saleText + zukanText;
+          if (extra) show(savedMessage + extra, saleFailed || zukanFailed);
+        });
+      });
     })
     .withFailureHandler(function(e){
       monSetEditBusy(false);
