@@ -396,6 +396,9 @@ function monRenderEdit(){
   html += '<textarea id="mon_f_formations" rows="4" placeholder=\'[{"title":"おすすめ編成①","rental":"カードID","cards":["カードID", ...]}]\'>' +
     esc(m.formations) + '</textarea>';
 
+  // 売却時（プシュケー／プシュケーの粉末）。解説とは別に保存する
+  html += '<h3>売却時</h3><div id="mon_saleBox"><div class="center">読み込み中…</div></div>';
+
   // モンスター図鑑（P-008-4）。中身は ui_zukan.html が描き、解説とは別に保存する
   html += '<h3>モンスター図鑑</h3><div id="mon_zukanBox"></div>';
 
@@ -447,6 +450,31 @@ function monRenderEdit(){
 
   monUpdateProgress();
   if (typeof zukanMountMonster === 'function') zukanMountMonster(m);
+  monSaleMount(m);
+}
+
+// ---- 売却時（71_sale.gs）。選んで「売却時を保存」で保存する。「未設定」で保存すると登録を消す
+function monSaleMount(m){
+  call('api_saleGet', [m.id], function(data){
+    var box = el('mon_saleBox');
+    if (!box || !MON.current || MON.current.id !== m.id) return;
+    var row = data.row;
+    var opts = '<option value="">未設定（ページに出さない）</option>' + data.options.map(function(o){
+      return '<option value="' + esc(o.value) + '"' + (row && row.sale === o.value ? ' selected' : '') + '>' + esc(o.label) + '</option>';
+    }).join('');
+    box.innerHTML = '<div class="hint">ハートを売却したときに得られるもの。基礎データのある体のページにだけ、特徴の最後に出ます。' +
+      (row ? '　最終編集 ' + esc(row.lastEditor) + ' ' + esc(row.editedAt) : '') + '</div>' +
+      '<div class="field"><select id="mon_f_sale">' + opts + '</select></div>' +
+      '<div><button type="button" class="primary" id="mon_btnSale">売却時を保存</button> <span class="muted">上の「保存する」とは別に保存します。</span></div>';
+    el('mon_btnSale').addEventListener('click', function(){
+      var payload = {id: m.id, name: m.name, sale: el('mon_f_sale').value, baseEditedAt: row ? row.editedAt : ''};
+      call('api_saleSave', [payload], function(result){
+        show(result.row ? '売却時を保存しました。サイトへの反映は公開タブの「モンスターを公開」で行います。'
+          : '売却時を未設定にしました。サイトへの反映は公開タブの「モンスターを公開」で行います。', false);
+        monSaleMount(m);
+      });
+    });
+  });
 }
 
 function monToggleReleasedAtType(){

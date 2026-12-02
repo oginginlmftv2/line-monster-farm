@@ -509,6 +509,17 @@ function api_monPublish() {
       });
     }
 
+    // 売却時（monster_sale）。シートが無い・空の間は含めず、mainの monster-sale.json をそのまま残す
+    var saleText = saleBuildPublishText_();
+    if (saleText !== null) {
+      treeEntries.push({
+        path: 'src/data/monster-sale.json',
+        mode: '100644',
+        type: 'blob',
+        sha: githubBlob_(saleText, 'utf-8')
+      });
+    }
+
     var imageCount = 0;
     var imageFolder = monImageFolder_();
     var driveFiles = imageFolder.getFiles();

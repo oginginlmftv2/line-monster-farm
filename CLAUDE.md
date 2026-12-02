@@ -22,6 +22,7 @@ Git・ブランチ・PR・マージの管理者向け手順は`docs/admin-develo
 - `src/data/cms-id-predictions.json`
 - `src/data/taxonomy.json`（モン類ページの「運営者のひとこと」と掲載するアシストカード。管理画面の「モン類」タブ）
 - `src/data/monster-zukan.json`（モンスター図鑑の文章。管理画面の「図鑑」タブとモンスター編集画面の「モンスター図鑑」欄）
+- `src/data/monster-sale.json`（売却時＝プシュケー／プシュケーの粉末。モンスター編集画面の「売却時」欄。基礎データのある体の「特徴」に出る）
 - `monster/<4桁ID>.<拡張子>`
 
 直接編集しても次のCMS公開で上書きされます。既存モンスター名はIDと公開URLの根拠なので、
