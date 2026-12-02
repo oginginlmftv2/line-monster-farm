@@ -7,6 +7,7 @@ const { renderHidenKoukaPage } = require('./src/lib/hiden-kouka');
 const { LMFDB_CARD_MAP_FILE, renderLmfdbCardMap } = require('./scripts/lmfdb-card-map');
 const basics = require('./src/lib/monster-basics');
 const zukan = require('./src/lib/monster-zukan');
+const sale = require('./src/lib/monster-sale');
 const sitemapLastmod = require('./src/lib/sitemap-lastmod');
 const abilityParser = require('./src/lib/ability-parser');
 const { computeAbilityScores, createScorer: createAbilityScorer } = require('./src/lib/ability-score');
@@ -201,6 +202,9 @@ function loadInputs() {
   // モンスター図鑑（図鑑の文章・運営者の育成記録）も任意入力。無ければ節を出さない（P-008-2・5-14）
   const zukanPath = path.join(REPO, 'src/data/monster-zukan.json');
   const zukanJson = fs.existsSync(zukanPath) ? readJson('src/data/monster-zukan.json') : null;
+  // 売却時（プシュケー／プシュケーの粉末）。基礎データのある体の「特徴」に出す任意入力（5-11）
+  const salePath = path.join(REPO, 'src/data/monster-sale.json');
+  const saleJson = fs.existsSync(salePath) ? readJson('src/data/monster-sale.json') : null;
 
   const monsters = idsJson.monsters;
   const editorial = Object.values(editorialJson.monsters);
@@ -265,6 +269,7 @@ function loadInputs() {
     skillIcons,
     basicsJson,
     zukanJson,
+    saleJson,
     sitemap: fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8'),
     runtimeById,
     monsterById,
@@ -996,6 +1001,7 @@ function createBuildContext(inputs, eligibleMonTypes, eligibleBloods) {
   });
   const basicsList = (inputs.basicsJson && inputs.basicsJson.monsters) || [];
   const basicsById = new Map(basicsList.map(entry => [entry.id, entry]));
+  const saleById = new Map(((inputs.saleJson && inputs.saleJson.monsters) || []).map(entry => [entry.id, entry]));
   const zukanById = new Map(((inputs.zukanJson && inputs.zukanJson.monsters) || []).map(entry => [entry.id, entry]));
   return {
     ...inputs,
@@ -1005,6 +1011,7 @@ function createBuildContext(inputs, eligibleMonTypes, eligibleBloods) {
     bloodPageByBlood,
     basicsById,
     zukanById,
+    saleById,
     skillsByBlood,
     abilityById,
     buffById,
@@ -1639,6 +1646,11 @@ ${rows}
     if (entry[field.key] != null) {
       traitRows.push(`        <div class="basics-cell basics-cell-trait-enum"><span class="basics-cell-label">${escapeHtml(field.label)}</span><b class="basics-text">${escapeHtml(entry[field.key])}</b></div>`);
     }
+  }
+  // 売却時は基礎データのある体だけ（この関数は基礎データがある体しかここへ来ない）。特徴の最後の項目
+  const saleEntry = context.saleById.get(monster.id);
+  if (saleEntry && sale.LABELS[saleEntry.sale]) {
+    traitRows.push(`        <div class="basics-cell basics-cell-trait-enum basics-cell-sale"><span class="basics-cell-label">売却時</span><b class="basics-text">${escapeHtml(sale.LABELS[saleEntry.sale])}</b></div>`);
   }
   if (traitRows.length) {
     basicBlocks.push(`

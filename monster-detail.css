@@ -413,13 +413,15 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-/* 素質6項目・特徴5項目はPCで1行 */
+/* 素質6項目・特徴5〜6項目（売却時があれば6）はPCで1行 */
 .monster-detail-page .basics-grid-6 {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .monster-detail-page .basics-grid-trait {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
 }
 
 .monster-detail-page .basics-cell {
@@ -535,6 +537,7 @@
   /* 特徴は「ガッツ回復力・移動速度」で1行、「成長タイプ・ヨイワル・サイズ」で1行 */
   .monster-detail-page .basics-grid-trait {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: row;
   }
 
   .monster-detail-page .basics-grid-trait .basics-cell-trait-rank {
@@ -543,5 +546,10 @@
 
   .monster-detail-page .basics-grid-trait .basics-cell-trait-enum {
     grid-column: span 2;
+  }
+
+  /* 売却時は3行目に1項目だけ。文字が長いので横いっぱいにする */
+  .monster-detail-page .basics-grid-trait .basics-cell-sale {
+    grid-column: span 6;
   }
 }

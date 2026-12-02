@@ -2637,6 +2637,53 @@ head('28. モンスター図鑑（図鑑の文章・運営者の育成記録）'
   }
 }
 
+// 売却時（プシュケー／プシュケーの粉末・build-spec 5-11）。JSONはCMSの monster_sale シートからGASが書き出す。
+// JSONが規則（src/lib/monster-sale.js）どおりの形であること、基礎データのある体だけに「売却時」が出ること、
+// 値がJSONと一致すること
+head('29. 売却時（プシュケー／プシュケーの粉末）');
+{
+  const SALE_DB = 'src/data/monster-sale.json';
+  if (!exists(SALE_DB)) {
+    sk(`${SALE_DB} が無い（任意入力。無ければ項目を出さない）`);
+  } else {
+    let db = null;
+    try { db = JSON.parse(read(SALE_DB)); } catch (error) { ng(`${SALE_DB} が読めない: ${error.message}`); }
+    if (db) {
+      try {
+        const saleLib = require('../src/lib/monster-sale');
+        const ids = JSON.parse(read('src/data/monster-ids.json'));
+        const normalized = saleLib.normalizeDb(db, ids, SALE_DB);
+        if (normalized.errors.length) ng(`売却時DBの規則の検査FAIL ${normalized.errors.length}件: ${normalized.errors.slice(0, 5).join(' / ')}`);
+        else if (JSON.stringify(normalized.db) !== JSON.stringify(db)) ng(`${SALE_DB} の形が規則と違う（並び順・項目・note。CMSの公開で書き出したものか確かめる）`);
+        else ok(`売却時DB ${db.monsters.length}体は規則どおり（ID順・1体1件・note もCMSの書き出しと同じ）`);
+        if (!read('scripts/verify-cms-source.js').includes(`'${SALE_DB}'`)) ng(`${SALE_DB} がCMSモンスター公開の許可リストに無い`);
+        const gasSale = exists('_cms/gas/71_sale.gs') ? read('_cms/gas/71_sale.gs') : '';
+        if (!gasSale.includes(`var SALE_NOTE = '${saleLib.NOTE}';`)) ng('_cms/gas/71_sale.gs の SALE_NOTE が src/lib/monster-sale.js の NOTE と違う');
+
+        // 基礎データのある体だけに出る。値はJSONと一致する
+        const basicsIds = new Set(JSON.parse(read('src/data/monster-basics.json')).monsters.map(entry => entry.id));
+        const byId = new Map(db.monsters.map(entry => [entry.id, entry]));
+        const bad = [];
+        let shown = 0;
+        for (const monster of ids.monsters) {
+          const file = monster.url.replace(/^\//, '');
+          if (!exists(file)) continue;
+          const html = read(file);
+          const cell = html.match(/<span class="basics-cell-label">売却時<\/span><b class="basics-text">([^<]*)<\/b>/);
+          const entry = byId.get(monster.id);
+          const expected = entry && basicsIds.has(monster.id) ? saleLib.LABELS[entry.sale] : null;
+          if (expected && !cell) bad.push(`${file}: 売却時があるのに項目が無い`);
+          else if (expected && cell[1] !== expected) bad.push(`${file}: 売却時が「${cell[1]}」（データは「${expected}」）`);
+          else if (!expected && cell) bad.push(`${file}: 基礎データか売却時のデータが無いのに項目がある`);
+          if (expected && cell) shown++;
+        }
+        if (bad.length) ng(`売却時の項目の検査FAIL ${bad.length}件: ${bad.slice(0, 5).join(' / ')}`);
+        else ok(`売却時の項目は ${shown}体に出ていて、基礎データの無い体・登録の無い体には出ていない`);
+      } catch (error) { ng(`売却時DBの検査に失敗: ${error.message}`); }
+    }
+  }
+}
+
 // ---------------------------------------------------------------- 結果
 console.log('\n' + '-'.repeat(50));
 console.log(`PASS ${pass} / FAIL ${fail} / WARN ${warn} / SKIP ${skip}`);

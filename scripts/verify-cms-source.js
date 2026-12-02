@@ -10,6 +10,8 @@ const TEXT_SOURCE_FILES = new Set([
   'src/data/taxonomy.json',
   // モンスター図鑑（P-008-4）。GASの monster_zukan シートからモンスター公開で書き出す
   'src/data/monster-zukan.json',
+  // 売却時。GASの monster_sale シートからモンスター公開で書き出す
+  'src/data/monster-sale.json',
 ]);
 const IMAGE_PATH = /^monster\/[0-9]{4}\.(jpg|png|webp)$/i;
 const GENERATED_FILES = new Set([

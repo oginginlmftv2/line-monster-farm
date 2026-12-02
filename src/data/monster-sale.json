@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "note": "売却時（ハート売却で得られるもの）。CMSの monster_sale シートが正で、モンスター公開でGASが書き出す。手で編集しない。",
+  "monsters": []
+}
