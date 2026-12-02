@@ -372,6 +372,9 @@ function monRenderEdit(){
     (m.limited ? ' checked' : '') + '> 限定モンスター</label>' +
     '<input type="text" id="mon_f_limitedLabel" value="' + esc(m.limitedLabel) +
     '" placeholder="限定ラベル（任意）" style="margin-top:4px"></div>';
+  html += '<div class="field" style="grid-column:1/-1"><label>売却時（ハートを売却したときに得られるもの）</label>' +
+    '<select id="mon_f_sale" disabled><option value="">読み込み中…</option></select>' +
+    '<div class="hint" id="mon_saleHint">基礎データのある体のページにだけ、特徴の最後に出ます。「未設定」ならページに出しません。「保存する」でいっしょに保存します。</div></div>';
   html += '<div class="field" style="grid-column:1/-1"><label>画像</label>' +
     '<input type="text" id="mon_f_imageCurrent" class="ro" value="' +
     esc(m.image || '（未設定）') + '" readonly>' +
@@ -395,9 +398,6 @@ function monRenderEdit(){
   html += '<h3>編成（JSON・空でも可）</h3>';
   html += '<textarea id="mon_f_formations" rows="4" placeholder=\'[{"title":"おすすめ編成①","rental":"カードID","cards":["カードID", ...]}]\'>' +
     esc(m.formations) + '</textarea>';
-
-  // 売却時（プシュケー／プシュケーの粉末）。解説とは別に保存する
-  html += '<h3>売却時</h3><div id="mon_saleBox"><div class="center">読み込み中…</div></div>';
 
   // モンスター図鑑（P-008-4）。中身は ui_zukan.html が描き、解説とは別に保存する
   html += '<h3>モンスター図鑑</h3><div id="mon_zukanBox"></div>';
@@ -453,28 +453,40 @@ function monRenderEdit(){
   monSaleMount(m);
 }
 
-// ---- 売却時（71_sale.gs）。選んで「売却時を保存」で保存する。「未設定」で保存すると登録を消す
+// ---- 売却時（71_sale.gs）。上の「保存する」でいっしょに保存する。「未設定」で保存すると登録を消す
+// MON.sale = { id, row（シートの行。無ければ null）, loaded }。読み込みが終わるまで選択欄は触れない
 function monSaleMount(m){
+  MON.sale = { id: m.id, row: null, loaded: false };
   call('api_saleGet', [m.id], function(data){
-    var box = el('mon_saleBox');
-    if (!box || !MON.current || MON.current.id !== m.id) return;
+    var select = el('mon_f_sale');
+    if (!select || !MON.current || MON.current.id !== m.id) return;
     var row = data.row;
-    var opts = '<option value="">未設定（ページに出さない）</option>' + data.options.map(function(o){
+    MON.sale = { id: m.id, row: row, loaded: true };
+    select.innerHTML = '<option value="">未設定（ページに出さない）</option>' + data.options.map(function(o){
       return '<option value="' + esc(o.value) + '"' + (row && row.sale === o.value ? ' selected' : '') + '>' + esc(o.label) + '</option>';
     }).join('');
-    box.innerHTML = '<div class="hint">ハートを売却したときに得られるもの。基礎データのある体のページにだけ、特徴の最後に出ます。' +
-      (row ? '　最終編集 ' + esc(row.lastEditor) + ' ' + esc(row.editedAt) : '') + '</div>' +
-      '<div class="field"><select id="mon_f_sale">' + opts + '</select></div>' +
-      '<div><button type="button" class="primary" id="mon_btnSale">売却時を保存</button> <span class="muted">上の「保存する」とは別に保存します。</span></div>';
-    el('mon_btnSale').addEventListener('click', function(){
-      var payload = {id: m.id, name: m.name, sale: el('mon_f_sale').value, baseEditedAt: row ? row.editedAt : ''};
-      call('api_saleSave', [payload], function(result){
-        show(result.row ? '売却時を保存しました。サイトへの反映は公開タブの「モンスターを公開」で行います。'
-          : '売却時を未設定にしました。サイトへの反映は公開タブの「モンスターを公開」で行います。', false);
-        monSaleMount(m);
-      });
-    });
+    select.disabled = false;
+    if (row) el('mon_saleHint').textContent += '　最終編集 ' + row.lastEditor + ' ' + row.editedAt;
   });
+}
+
+// 選択が読み込み時から変わっていれば売却時を保存して done(メッセージ) を呼ぶ。変わっていなければ何もせず done('')
+function monSaleSaveIfChanged(m, done){
+  var select = el('mon_f_sale');
+  var sale = MON.sale;
+  if (!select || !sale || !sale.loaded || sale.id !== m.id) { done(''); return; }
+  var value = select.value;
+  if (value === (sale.row ? sale.row.sale : '')) { done(''); return; }
+  var payload = { id: m.id, name: m.name, sale: value, baseEditedAt: sale.row ? sale.row.editedAt : '' };
+  google.script.run
+    .withSuccessHandler(function(result){
+      MON.sale = { id: m.id, row: result.row, loaded: true };
+      done(value ? '　売却時も保存しました。' : '　売却時を未設定にしました。');
+    })
+    .withFailureHandler(function(e){
+      show('解説などは保存しました。売却時の保存に失敗しました：' + (e && e.message ? e.message : e), true);
+    })
+    .api_saleSave(payload);
 }
 
 function monToggleReleasedAtType(){
@@ -721,8 +733,10 @@ function monSave(){
       }
       monRenderStats();
       monRenderList();
-      show('保存しました（' + res.kind + '）。著者：' + (res.author || '未設定') +
-        '　' + res.visibleChars + '字　' + (res.indexable ? 'インデックス対象' : 'noindex'));
+      var savedMessage = '保存しました（' + res.kind + '）。著者：' + (res.author || '未設定') +
+        '　' + res.visibleChars + '字　' + (res.indexable ? 'インデックス対象' : 'noindex');
+      show(savedMessage);
+      monSaleSaveIfChanged(MON.current, function(extra){ if (extra) show(savedMessage + extra); });
     })
     .withFailureHandler(function(e){
       monSetEditBusy(false);
