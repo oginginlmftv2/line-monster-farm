@@ -7606,8 +7606,8 @@
       "createdAt": "2026-04-30",
       "updatedAt": "2026-04-30",
       "releasedAt": "2025-05-31",
-      "baseline": 1385,
-      "current": 1669,
+      "baseline": 1391,
+      "current": 1675,
       "indexable": true
     },
     {
@@ -7631,8 +7631,8 @@
       "createdAt": "2026-04-30",
       "updatedAt": "2026-04-30",
       "releasedAt": "",
-      "baseline": 1305,
-      "current": 1594,
+      "baseline": 1311,
+      "current": 1600,
       "indexable": true
     },
     {
@@ -7643,8 +7643,8 @@
       "mon": "怪物",
       "mainBlood": "ワーム",
       "subBlood": "レアモン",
-      "limited": false,
-      "limitedLabel": "",
+      "limited": true,
+      "limitedLabel": "イベント限定",
       "image": "2352.jpg",
       "imageSource": "localImg",
       "gwImg": null,
@@ -7654,10 +7654,10 @@
       "author": "",
       "contributors": [],
       "createdAt": "",
-      "updatedAt": "",
-      "releasedAt": "",
-      "baseline": 1307,
-      "current": 1307,
+      "updatedAt": "2026-12-03",
+      "releasedAt": "2026-11-30",
+      "baseline": 1327,
+      "current": 1327,
       "indexable": true
     },
     {
