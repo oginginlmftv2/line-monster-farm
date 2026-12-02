@@ -4562,6 +4562,14 @@
     {
       "id": "1280",
       "name": "メカゴジラ",
+      "talent": {
+        "life": -5,
+        "power": 5,
+        "wisdom": 15,
+        "accuracy": 5,
+        "evasion": 0,
+        "defense": 10
+      },
       "gutsRecovery": "C",
       "moveSpeed": "D",
       "growthType": "ふつう",
@@ -4580,7 +4588,7 @@
         "near": "B",
         "zero": "D"
       },
-      "capturedAt": "2026-11-14"
+      "capturedAt": "2026-12-02"
     },
     {
       "id": "1290",
