@@ -417,6 +417,13 @@ function setup3_importZukanFromMain() {
   Logger.log(result);
   return result;
 }
+// 売却時（monster_sale）を、mainの monster-sale.json から初回だけ取り込む。行があれば何もしないので鍵は要らない
+function setup3_importSaleFromMain() {
+  var target = setupTarget_();
+  var result = target + '\n' + saleImportFromMain_();
+  Logger.log(result);
+  return result;
+}
 function setup4_checkAll() {
   var target = setupTarget_();
   var result = target + '\n[monster]\n' + monCheck_() + '\n[assist]\n' + JSON.stringify(asstCheck_(), null, 2);

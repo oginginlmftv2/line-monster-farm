@@ -86,6 +86,26 @@ function saleBuildPublishText_() {
   return JSON.stringify({ schemaVersion: 1, note: SALE_NOTE, monsters: monsters }, null, 2) + '\n';
 }
 
+// 初回だけ、mainの monster-sale.json をシートへ取り込む。シートに行があれば何もしない（上書きしない）
+function saleImportFromMain_() {
+  var sheet = saleSheet_();
+  if (sheet.getLastRow() >= 2) return SALE_SHEET + ' にはすでに行があります。取り込みは行いませんでした。';
+  var doc = asstFetchJson_(RAW_BASE + 'monster-sale.json');
+  var namesById = saleMonsterNames_();
+  var editedAt = nowIso_();
+  var seen = {};
+  var values = (doc.monsters || []).map(function (entry, index) {
+    var where = 'monster-sale.json の ' + (index + 1) + ' 件目';
+    var row = saleNormalizeRow_(entry, namesById, where);
+    if (seen[row.id]) throw new Error(where + ': ' + row.id + ' が重複しています');
+    seen[row.id] = true;
+    return [row.id, row.name, row.sale, 'import', editedAt];
+  });
+  if (!values.length) return 'monster-sale.json に行がありません。取り込みは行いませんでした。';
+  sheet.getRange(2, 1, values.length, values[0].length).setNumberFormat('@').setValues(values);
+  return SALE_SHEET + ' に ' + values.length + ' 行を取り込みました。';
+}
+
 function saleLock_() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) throw new Error('他の保存処理と重なりました。少し待ってからやり直してください。');
