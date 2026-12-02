@@ -1,7 +1,7 @@
 {
   "generatedFrom": "CMS spreadsheet via GAS",
-  "exportedAt": "2026-12-02T12:10:28Z",
-  "count": 127,
+  "exportedAt": "2026-12-02T16:12:16Z",
+  "count": 128,
   "monsters": {
     "1080": {
       "id": "1080",
@@ -732,6 +732,16 @@
       "author": "自称ワーム愛好家",
       "createdAt": "2026-04-30",
       "updatedAt": "2026-04-30"
+    },
+    "2352": {
+      "id": "2352",
+      "name": "ツリーダマシ",
+      "arrayIndex": 370,
+      "explanation": "",
+      "explanationLength": 0,
+      "formations": [],
+      "updatedAt": "2026-12-03",
+      "releasedAt": "2026-11-30"
     },
     "2450": {
       "id": "2450",
