@@ -22,6 +22,12 @@
   .zukan-table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
   .zukan-table th,.zukan-table td{border-bottom:1px solid var(--line);padding:4px;text-align:left;vertical-align:top}
   .zukan-text{white-space:pre-wrap}
+  /* スマホでは共通CSSが「一覧で選ぶまで編集欄を隠す」。図鑑タブは選ぶ行が無いので、貼り付け欄を上・一覧を下に両方出す */
+  @media (max-width:860px){
+    #zukan_root .wrap{display:flex;flex-direction:column;gap:12px}
+    #zukan_root .col-list,#zukan_root .col-edit{display:block!important}
+    #zukan_root .col-edit{order:-1}
+  }
 </style>
 </section><script>
 var ZUKAN_UI={rows:[],byId:{},owner:'運営者',today:'',payload:null,mon:null};
