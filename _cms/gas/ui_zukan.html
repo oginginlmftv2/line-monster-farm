@@ -111,11 +111,10 @@ function zukanRenderMonster(){
   html+='<div class="field"><label>撮影日</label><input type="date" id="zukan_f_capturedAt" value="'+esc(row.capturedAt)+'"></div>';
   html+='</div>';
   html+='<label id="zukan_f_consentBox" style="display:none;font-weight:400"><input type="checkbox" id="zukan_f_consent"> 提供者の名前をページに載せることを、本人が了解済みです</label>';
-  html+='<div style="margin-top:8px"><button type="button" class="primary" id="zukan_btnSave">図鑑を保存</button> '+(m.row?'<button type="button" id="zukan_btnDelete">図鑑を消す</button>':'')+' <span class="muted">図鑑は上の「保存する」とは別に保存します。</span></div>';
+  html+='<div style="margin-top:8px">'+(m.row?'<button type="button" id="zukan_btnDelete">図鑑を消す</button> ':'')+'<span class="muted">文章・提供者・撮影日は、上の「保存する」でいっしょに保存します（変えたときだけ保存）。</span></div>';
   html+='</div>';
   el('mon_zukanBox').innerHTML=html;
   el('zukan_f_provider').addEventListener('input',zukanSyncOwner);
-  el('zukan_btnSave').addEventListener('click',zukanSaveMonster);
   if(m.row)el('zukan_btnDelete').addEventListener('click',zukanDeleteMonster);
   zukanSyncOwner();
 }
@@ -126,19 +125,41 @@ function zukanSyncOwner(){
   var kept=row&&row.provider===el('zukan_f_provider').value.trim()&&row.providerConsentAt;
   el('zukan_f_consentBox').style.display=isOwner||kept?'none':'block';
 }
-function zukanSaveMonster(){
-  var m=ZUKAN_UI.mon,text=el('zukan_f_text').value;
-  if(/[<>\t]/.test(text)){show('図鑑の文章にタブと < > は入れられません。',true);return;}
-  var provider=el('zukan_f_provider').value.trim();
+// 図鑑欄が開いた時点から変わっているか（モンスター編集画面の「保存する」が使う）。未登録の体は、文章が入っていれば変更あり
+function zukanFormChanged(){
+  var m=ZUKAN_UI.mon;
+  if(!m||!MON.current||m.id!==MON.current.id||!el('zukan_f_text'))return false;
+  var text=el('zukan_f_text').value;
+  if(!m.row)return text.trim()!=='';
+  return text!==m.row.text||el('zukan_f_provider').value.trim()!==m.row.provider||el('zukan_f_capturedAt').value!==m.row.capturedAt;
+}
+// 変わっているときの入力検査。問題があればメッセージを返す（「保存する」はここで止め、何も保存しない）
+function zukanCheckMonster(){
+  if(!zukanFormChanged())return '';
+  var text=el('zukan_f_text').value;
+  if(!text.replace(/\n/g,'').trim())return '図鑑の文章が空です。図鑑を消すときは「図鑑を消す」を押してください。';
+  if(/[<>\t]/.test(text))return '図鑑の文章にタブと < > は入れられません。';
   var consentShown=el('zukan_f_consentBox').style.display!=='none';
-  if(consentShown&&!el('zukan_f_consent').checked){show('提供者の名前を載せることを本人が了解済みか確かめ、チェックを入れてください。',true);return;}
-  var payload={id:m.id,name:m.name,text:text,provider:provider,capturedAt:el('zukan_f_capturedAt').value,
+  if(consentShown&&!el('zukan_f_consent').checked)return '図鑑の提供者の名前を載せることを本人が了解済みか確かめ、チェックを入れてください。';
+  return '';
+}
+// 変わっていれば図鑑を保存して done(メッセージ, 失敗したか) を呼ぶ。変わっていなければ何もせず done('', false)
+function zukanSaveIfChanged(done){
+  if(!zukanFormChanged()){done('',false);return;}
+  var m=ZUKAN_UI.mon;
+  var consentShown=el('zukan_f_consentBox').style.display!=='none';
+  var payload={id:m.id,name:m.name,text:el('zukan_f_text').value,provider:el('zukan_f_provider').value.trim(),capturedAt:el('zukan_f_capturedAt').value,
     consent:consentShown&&el('zukan_f_consent').checked,baseEditedAt:m.row?m.row.editedAt:''};
-  call('api_zukanSave',[payload],function(result){
-    m.row=result.row;ZUKAN_UI.byId[result.row.id]=result.row;
-    zukanRenderMonster();
-    show('図鑑を保存しました。サイトへの反映は公開タブの「モンスターを公開」で行います。',false);
-  });
+  google.script.run
+    .withSuccessHandler(function(result){
+      m.row=result.row;ZUKAN_UI.byId[result.row.id]=result.row;
+      zukanRenderMonster();
+      done('　図鑑も保存しました。',false);
+    })
+    .withFailureHandler(function(e){
+      done('　【図鑑の保存に失敗しました：'+(e&&e.message?e.message:e)+'】',true);
+    })
+    .api_zukanSave(payload);
 }
 // 消すときも confirm() を使わず、1回目の押下でボタンを「もう一度押すと消す」に変える（10秒で元に戻す）
 function zukanDeleteMonster(){
