@@ -11,6 +11,8 @@ const repo = path.resolve(__dirname, '..');
 const idsJson = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/monster-ids.json'), 'utf8'));
 const lib = require('../src/lib/monster-sale');
 const TODAY = '2099-12-31';
+// 公開前（monster-ids.json に無い）でも monsters シートにある体は、図鑑・売却時を先に入れられる
+const PENDING_MONSTERS = [{ id: '9998', name: 'ミコウカイ' }];
 
 // SpreadsheetAppのシートを2次元配列で模擬する（1始まりの行・列）
 function mockSheet(rows) {
@@ -48,10 +50,12 @@ function loadGas(sheet) {
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   };
   vm.createContext(context);
-  for (const file of ['00_core.gs', '71_sale.gs']) {
+  for (const file of ['00_core.gs', '10_monster.gs', '71_sale.gs']) {
     vm.runInContext(fs.readFileSync(path.join(repo, '_cms/gas', file), 'utf8'), context);
   }
   Object.assign(context, {
+    // monsters シート（採番前の体だけを置く。採番済みの体は monster-ids.json から来る）
+    monReadAll_: () => PENDING_MONSTERS,
     book_: () => ({ getSheetByName: name => (name === 'monster_sale' ? sheet : null) }),
     requireScope_: scope => {
       assert.strictEqual(scope, 'monster');
@@ -103,7 +107,12 @@ assert.strictEqual(gas.api_saleSave({ ...base, sale: 'psyche', baseEditedAt: sav
 throwsWith(() => gas.api_saleSave({ ...base, baseEditedAt: 'old' }), '他の人が');
 throwsWith(() => gas.api_saleSave({ ...base, sale: 'gold', baseEditedAt: gas.api_saleGet(first.id).row.editedAt }), '不正');
 throwsWith(() => gas.api_saleSave({ ...base, name: 'だれか', baseEditedAt: gas.api_saleGet(first.id).row.editedAt }), `id ${first.id} は`);
-throwsWith(() => gas.api_saleSave({ ...base, id: '9999', baseEditedAt: '' }), '公開済みのモンスターにありません');
+throwsWith(() => gas.api_saleSave({ ...base, id: '9999', baseEditedAt: '' }), 'モンスターにありません');
+// 採番前の体（monsters シートにだけある）も保存でき、公開の書き出しに入る。名前が違えば止まる
+throwsWith(() => gas.api_saleSave({ id: '9998', name: 'だれか', sale: 'psyche', baseEditedAt: '' }), 'id 9998 は');
+const pending = gas.api_saleSave({ id: '9998', name: 'ミコウカイ', sale: 'psyche', baseEditedAt: '' }).row;
+assert(JSON.parse(gas.saleBuildPublishText_()).monsters.some(entry => entry.id === '9998'));
+gas.api_saleSave({ id: '9998', name: 'ミコウカイ', sale: '', baseEditedAt: pending.editedAt });
 gas.api_saleSave({ id: second.id, name: second.name, sale: 'powder', baseEditedAt: '' });
 const ids = JSON.parse(gas.saleBuildPublishText_()).monsters.map(entry => entry.id);
 assert.deepStrictEqual(ids, [first.id, second.id].sort());

@@ -47,12 +47,9 @@ function saleReadAll_() {
   }).filter(function (row) { return row.id; });
 }
 
-// 確定したIDと名前は main の monster-ids.json が正（採番前の予測IDの体には入れさせない）
+// IDと名前は monKnownNamesById_（10_monster.gs）。採番前の体も monsters シートのIDで入れられる
 function saleMonsterNames_() {
-  var source = asstFetchJson_(RAW_BASE + 'monster-ids.json');
-  var byId = {};
-  (source.monsters || []).forEach(function (monster) { byId[String(monster.id)] = String(monster.name); });
-  return byId;
+  return monKnownNamesById_();
 }
 
 /** 入力1行を検査して { id, name, sale } にそろえる。規則は src/lib/monster-sale.js の normalizeDb と同じ。違えば Error */
@@ -62,7 +59,7 @@ function saleNormalizeRow_(input, namesById, where) {
   var name = saleText_(input.name);
   var sale = saleText_(input.sale);
   if (!/^\d{4}$/.test(id)) throw new Error(where + ': id が4桁の数字ではありません「' + id + '」');
-  if (!namesById[id]) throw new Error(where + ': id ' + id + ' は公開済みのモンスターにありません（公開して採番が確定してから入れてください）');
+  if (!namesById[id]) throw new Error(where + ': id ' + id + ' はモンスターにありません（先にモンスターを登録してください）');
   if (namesById[id] !== name) throw new Error(where + ': id ' + id + ' は「' + namesById[id] + '」です（入力は「' + name + '」）');
   if (!saleValid_(sale)) throw new Error(where + '「' + name + '」の売却時が不正です「' + sale + '」');
   return { id: id, name: name, sale: sale };

@@ -856,7 +856,7 @@ for f in img/blood/*.png; do s=$(basename "$f" .png); sips -s format jpeg -s for
   同じ1コミットで `cms/publish` → generate-ids → ID照合 → build.js → verify.js → main。シートが空の間は書き出さず main のJSONを残す。
   JSONは手で編集しない。`scripts/verify-cms-source.js` の許可リストに入っている
 - 規則は `src/lib/monster-zukan.js`（id と name が `monster-ids.json` と一致・文章は空でなくHTML・タブを含まない・同じ体は1行・ID順）。
-  GASの `70_zukan.gs` も同じ規則で保存時に止め、入れられるのは main の `monster-ids.json` にある（採番が確定した）体だけ。GASは育成記録を書き出さない。
+  GASの `70_zukan.gs` も同じ規則で保存時に止め、入れられるのは main の `monster-ids.json` にある体と、CMSの monsters シートにある体（採番前・準備中も含む。IDは次の公開で採番と照合される）。GASは育成記録を書き出さない。
   provider が運営者以外の体は「本人の了解済み」の確認がないと保存できない（確認日時を `providerConsentAt` に残す。JSONには出さない）
 - 候補の検査：スキル `monster-zukan-capture` の候補TSV（改行は `\n`。育成記録の3列は空欄）を
   `node scripts/check-zukan-payload.js <tsv> --emit <json>` で検査し（育成記録が入っていればFAIL）、
