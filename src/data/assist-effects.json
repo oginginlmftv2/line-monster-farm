@@ -5,9 +5,9 @@
   ],
   "generatedAt": null,
   "counts": {
-    "cards": 104,
+    "cards": 105,
     "cardsWithEffects": 103,
-    "cardsDraft": 1,
+    "cardsDraft": 2,
     "effects": 1134
   },
   "cards": {
@@ -11321,6 +11321,10 @@
           "conditions": null
         }
       ]
+    },
+    "c0012-MR": {
+      "status": "draft",
+      "effects": []
     }
   }
 }
