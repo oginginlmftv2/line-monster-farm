@@ -14,6 +14,8 @@ const zukanJson = JSON.parse(zukanText);
 const idsJson = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/monster-ids.json'), 'utf8'));
 const lib = require('../src/lib/monster-zukan');
 const TODAY = '2099-12-31';
+// 公開前（monster-ids.json に無い）でも monsters シートにある体は、図鑑・売却時を先に入れられる
+const PENDING_MONSTERS = [{ id: '9998', name: 'ミコウカイ' }];
 
 // SpreadsheetAppのシートを2次元配列で模擬する（1始まりの行・列）
 function mockSheet(rows) {
@@ -51,10 +53,12 @@ function loadGas(sheet) {
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   };
   vm.createContext(context);
-  for (const file of ['00_core.gs', '70_zukan.gs']) {
+  for (const file of ['00_core.gs', '10_monster.gs', '70_zukan.gs']) {
     vm.runInContext(fs.readFileSync(path.join(repo, '_cms/gas', file), 'utf8'), context);
   }
   Object.assign(context, {
+    // monsters シート（採番前の体だけを置く。採番済みの体は monster-ids.json から来る）
+    monReadAll_: () => PENDING_MONSTERS,
     book_: () => ({ getSheetByName: name => (name === 'monster_zukan' ? sheet : null) }),
     requireScope_: scope => {
       assert.strictEqual(scope, 'monster');
@@ -112,7 +116,12 @@ throwsWith(() => gas.api_zukanSave({ ...base, text: ' \n ', baseEditedAt: now() 
 throwsWith(() => gas.api_zukanSave({ ...base, capturedAt: '2100-01-01', baseEditedAt: now() }), '未来');
 throwsWith(() => gas.api_zukanSave({ ...base, capturedAt: '12/1', baseEditedAt: now() }), 'YYYY-MM-DD');
 throwsWith(() => gas.api_zukanSave({ ...base, name: 'だれか', baseEditedAt: now() }), `id ${sample.id} は`);
-throwsWith(() => gas.api_zukanSave({ ...base, id: '9999', baseEditedAt: '' }), '公開済みのモンスターにありません');
+throwsWith(() => gas.api_zukanSave({ ...base, id: '9999', baseEditedAt: '' }), 'モンスターにありません');
+// 採番前の体（monsters シートにだけある）も保存できる。名前が違えば止まる
+throwsWith(() => gas.api_zukanSave({ ...base, id: '9998', baseEditedAt: '' }), 'id 9998 は');
+const pendingRow = gas.api_zukanSave({ ...base, id: '9998', name: 'ミコウカイ', baseEditedAt: '' }).row;
+assert(JSON.parse(gas.zukanBuildPublishText_()).monsters.some(entry => entry.id === '9998'));
+gas.api_zukanDelete({ id: '9998', baseEditedAt: pendingRow.editedAt });
 
 // 運営者以外の提供（了解あり）。了解の日時が残り、同じ提供者のままなら次から確認は要らない
 const provided = gas.api_zukanSave({ ...base, provider: 'たろう', consent: true, baseEditedAt: now() }).row;

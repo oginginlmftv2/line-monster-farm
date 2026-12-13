@@ -110,6 +110,20 @@ function monReadAll_() {
   });
 }
 
+// 図鑑・売却時の照合に使う ID→名前。main の monster-ids.json（採番確定）に、
+// monsters シートの体（登録時に決まったID。採番前・準備中も含む）を重ねる。
+// シートのIDは次の公開で generate-ids.js が採番し、Actionsの Verify CMS predicted IDs が一致を確かめるので、
+// 採番前の体にも先に入れておける。名前はIDと同じく変えられない
+function monKnownNamesById_() {
+  var byId = {};
+  var source = asstFetchJson_(RAW_BASE + 'monster-ids.json');
+  (source.monsters || []).forEach(function (monster) { byId[String(monster.id)] = String(monster.name); });
+  monReadAll_().forEach(function (monster) {
+    if (/^\d{4}$/.test(monster.id) && monster.name) byId[monster.id] = monster.name;
+  });
+  return byId;
+}
+
 function monBaselineMap_() {
   var cache = CacheService.getScriptCache();
   var hit = cache.get('baseline');

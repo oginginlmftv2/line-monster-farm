@@ -53,12 +53,9 @@ function zukanReadAll_() {
   }).filter(function (row) { return row.id; });
 }
 
-// 確定したIDと名前は main の monster-ids.json が正（採番前の予測IDの体には入れさせない）
+// IDと名前は monKnownNamesById_（10_monster.gs）。採番前の体も monsters シートのIDで入れられる
 function zukanMonsterNames_() {
-  var source = asstFetchJson_(RAW_BASE + 'monster-ids.json');
-  var byId = {};
-  (source.monsters || []).forEach(function (monster) { byId[String(monster.id)] = String(monster.name); });
-  return byId;
+  return monKnownNamesById_();
 }
 
 /** 入力1行を検査して、シートに書く形（文字列。text は改行を残し各行の前後空白を除く）にそろえる。
@@ -68,7 +65,7 @@ function zukanNormalizeRow_(input, namesById, where) {
   var id = zukanText_(input.id);
   var name = zukanText_(input.name);
   if (!/^\d{4}$/.test(id)) throw new Error(where + ': id が4桁の数字ではありません「' + id + '」');
-  if (!namesById[id]) throw new Error(where + ': id ' + id + ' は公開済みのモンスターにありません（公開して採番が確定してから入れてください）');
+  if (!namesById[id]) throw new Error(where + ': id ' + id + ' はモンスターにありません（先にモンスターを登録してください）');
   if (namesById[id] !== name) throw new Error(where + ': id ' + id + ' は「' + namesById[id] + '」です（入力は「' + name + '」）');
   var label = where + '「' + name + '」';
   var text = String(input.text == null ? '' : input.text).replace(/\r\n?/g, '\n').split('\n')
