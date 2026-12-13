@@ -1,7 +1,7 @@
 {
   "note": "build.js が生成。sitemap.xml の lastmod（可視テキストが最後に変わった日・JST）と可視テキストのハッシュ。手で編集しない（build-spec 5-4）",
   "urls": {
-    "/": {"lastmod":"2026-11-30","hash":"bf8a634f3407eec0"},
+    "/": {"lastmod":"2026-12-13","hash":"1b4b1957eb74d8e1"},
     "/monsters.html": {"lastmod":"2026-12-03","hash":"af3b63b98de88a2c"},
     "/assist.html": {"lastmod":"2026-11-30","hash":"ad049c825a627fab"},
     "/ikusei/sogo.html": {"lastmod":"2026-10-20","hash":"6a1c95bc04077e6c"},
@@ -510,6 +510,6 @@
     "/cards/c0009-SSR.html": {"lastmod":"2026-11-15","hash":"a5d194945b9b4a39"},
     "/cards/c0010-MR.html": {"lastmod":"2026-11-30","hash":"b945b581cfba688c"},
     "/cards/c0011-SSR.html": {"lastmod":"2026-11-30","hash":"e0a5344afaf08ff8"},
-    "/gacha/": {"lastmod":"2026-11-30","hash":"fe7c9eec60f24d5b"}
+    "/gacha/": {"lastmod":"2026-12-13","hash":"f301b25767c105ac"}
   }
 }
