@@ -85,7 +85,7 @@
   "ノーブル": 80,
   "ロード種": 90
  },
- "count": 371,
+ "count": 372,
  "monsters": [
   {
    "id": "0101",
@@ -6907,6 +6907,25 @@
    "localImg": "S__111239186_0.jpg",
    "url": "/monsters/muki/illumine/3251.html",
    "image": "img/monster/3251.jpg"
+  },
+  {
+   "id": "3252",
+   "sortOrder": 3252,
+   "isNew": true,
+   "name": "キャロル",
+   "arrayIndex": 371,
+   "mon": "無機",
+   "monSlug": "muki",
+   "blood": "イルミネ",
+   "bloodSlug": "illumine",
+   "subBlood": "レアモン",
+   "aura": "緑",
+   "limited": true,
+   "limitedLabel": "冬限定",
+   "gwImg": null,
+   "localImg": null,
+   "url": "/monsters/muki/illumine/3252.html",
+   "image": "img/monster/3252.jpg"
   },
   {
    "id": "3290",
