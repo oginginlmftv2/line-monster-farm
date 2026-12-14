@@ -108,6 +108,8 @@ function createScorer(rubric) {
           for (let k = 1; k <= B.skillsPerBattle; k++) { n = Math.min(cap, n + 1); if (n >= reset) { n = 0; continue; } sum += 1 - Math.pow(1 - p, n); }
           return { kind: 'state', lv: pctToLv(sum / B.skillsPerBattle * 100) * C.special * C.defense };
         }
+        // 「相手の命中率<X%>分を被ダメブロックの軽減率に変換」は相手の命中率（基準値 hitRate）×X%（ベルブロック II）
+        if (/相手命中率換算/.test(t) && e.unit !== 'Lv') return { kind: 'state', lv: pctToLv((v || 0) * B.hitRate / 100) * C.special * C.defense };
         const step = String(raw).match(/<(\d+)%>ずつ減少/);
         const pct = step && e.unit !== 'Lv' ? Math.max(0, (v || 0) - Number(step[1]) * (hitsPerBattle - 1) / 2) : v;
         return { kind: 'state', lv: (e.unit === 'Lv' ? pct : pctToLv(pct || 0)) * C.special * C.defense };
@@ -450,13 +452,15 @@ function createScorer(rubric) {
       } : line0;
       const condsFor = atomList => (atomList.includes('食いしばり') ? { ...line.conditions, life: [] } : line.conditions);
       const underGrant = ctx && ctx.grant && line0.duration == null;
-      const persistentGrant = underGrant || (/付与/.test(line.raw) && line.duration == null && !/秒>/.test(line.raw));
+      // 「次に自身が発動する技に[業物Lv8]付与<1回>」は次の技1発だけ。試合中ずっと続く付与と読まない（ベルブロック II）
+      const nextSkillGrant = /次に自身が発動する技に/.test(line.raw);
+      const persistentGrant = !nextSkillGrant && (underGrant || (/付与/.test(line.raw) && line.duration == null && !/秒>/.test(line.raw)));
       const sc = persistentGrant ? { ...line.skillCond, rank: undefined, type: undefined, range: undefined } : line.skillCond;
       // 内訳（scripts/ability-review-report.js が採点方法として見せる）
       const why = { cond: conditionFactor(condsFor(line.effects.map(e => e.atom))), skill: skillCondFactor(sc, monsterCtx), trigger: line.trigger ? MOD.trigger[line.trigger] || 1 : 1, random: randomShare.get(lineIndex) || 1 };
       why.floored = why.cond * why.skill * why.trigger < MOD.floor;
       const factor = why.random * Math.max(MOD.floor, why.cond * why.skill * why.trigger);
-      const isNext = /次の技/.test(line.raw) && !/発動技と次の技/.test(line.raw);
+      const isNext = nextSkillGrant || (/次の技/.test(line.raw) && !/発動技と次の技/.test(line.raw));
       const grantStacks = underGrant && typeof ctx.limit === 'number' ? ctx.limit : 1;
       const perUse = /技の発動回数に応じて/.test(line.raw);
       const stackBoost = (line.maxStack ? 1 + (line.maxStack - 1) * 0.5 : 1) * (1 + (grantStacks - 1) * (C.grantStackCredit ?? 0.5));

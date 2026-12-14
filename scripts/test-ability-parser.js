@@ -254,4 +254,10 @@ const atoms = line => line.effects.map(e => e.atom);
   assert.deepStrictEqual(atoms(kiryu.lines[0]).sort(), ['クリ無効', 'ガッツダメ低下', '被ダメブロック'].sort());
 }
 
+// --- クリスマス神殿祭（2026-12-14）：相手の命中率ぶんの被ダメブロック・被クリティカル率
+{
+  const bell = parse('ベルブロック II', '[前半][自身緑]相手技発動時、次の効果<br>・相手の命中率＜５０％＞分を自身の被ダメブロックの軽減率に変換<br>・被クリティカル率＜－８０％＞<br>・次に自身が発動する技に[業物Lv8]付与＜１回＞');
+  assert.deepStrictEqual(bell.lines.slice(1, 3).map(l => [atoms(l).join(), l.effects[0].value, l.residual]), [['被ダメブロック', 50, ''], ['クリ無効', 80, '']]);
+}
+
 console.log('test-ability-parser: OK');
