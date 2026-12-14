@@ -4334,18 +4334,18 @@
       "aura": "緑",
       "cardType": "ガード",
       "monType": "無機",
-      "image": "",
+      "image": "assist-cards/c0012-MR.jpg",
       "event2": null,
       "releasedAt": "2026/12/14",
       "accessoryStatus": "yes",
       "stats": [
         {
-          "value": "+30%",
-          "label": "応援効果"
+          "label": "応援効果",
+          "value": "+30%"
         },
         {
-          "label": "得意率",
-          "value": "+40%"
+          "value": "+40%",
+          "label": "得意率"
         },
         {
           "label": "初期ガード",
