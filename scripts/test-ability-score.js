@@ -126,6 +126,13 @@ close(power(nine, 'x', { bestRange: 'B', rangeCount: 2, rangeRanks: { 遠: 'B', 
   close(shield(200) / noCap, 200 / rubric.coefficients.shieldCap, 0.1);
 }
 
+// --- 相手の命中率<X%>分の被ダメブロックは、基準の命中率ぶん（命中率上昇と読まない）。次の技への付与は1発分（ベルブロック II・2026-12-14）
+{
+  const hit = rubric.battle.hitRate;
+  close(power('相手の命中率<50%>分を自身の被ダメブロックの軽減率に変換'), power('被ダメブロック<' + 50 * hit / 100 + '%>'), 0.05);
+  assert.ok(power('相手技発動時、次の効果<br>・次に自身が発動する技に[業物Lv8]付与<1回>') < power('相手技発動時、次の効果<br>・[業物Lv8]付与<1回>') / 3, '次の技1発だけ');
+}
+
 // --- 集計：同名・同説明は1種、Tier境界は全体の上位10/25/50%
 {
   const abilities = [
