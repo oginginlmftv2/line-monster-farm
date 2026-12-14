@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 778
+    "abilities": 780
   },
   "abilities": [
     {
@@ -9575,6 +9575,30 @@
       "tags": [],
       "buffs": [],
       "sortOrder": 778,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0779",
+      "name": "共振：プリズムノヴァ",
+      "version": 1,
+      "baseName": "共振：プリズムノヴァ",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・自身を[プラズマ]状態にする＜重複不可＞、次の技命中時[プラズマ]を解除\n・相手丈夫さを＜15%＞、相手[楔]中なら＜30%＞無視\n・有利オーラに変換＜2回＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 779,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0780",
+      "name": "連撃：プリズムノヴァ",
+      "version": 1,
+      "baseName": "連撃：プリズムノヴァ",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・ダメージ＜20%＞の追撃を＜5回＞与える\n・相手[楔]中、ダメージ＜10%＞の追撃を＜5回＞与える",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 780,
       "status": "verified"
     }
   ]
