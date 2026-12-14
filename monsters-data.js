@@ -373,5 +373,5 @@ const monstersData = [
   { name: 'ヴェルデロッサ', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: '0156.jpg', mon: '魔族', mainMon: 'ピクシー', subMon: 'レアモン' },
   { name: 'レプラコーン', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: '1554.jpg', mon: '魔族', mainMon: 'スエゾー', subMon: 'レアモン' },
   { name: 'ツリーダマシ', aura: '緑', limited: true, limitedLabel: 'イベント限定', gwImg: null, localImg: '2352.jpg', mon: '怪物', mainMon: 'ワーム', subMon: 'レアモン' },
-  { name: 'キャロル', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: null, mon: '無機', mainMon: 'イルミネ', subMon: 'レアモン' },
+  { name: 'キャロル', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: '3252.jpg', mon: '無機', mainMon: 'イルミネ', subMon: 'レアモン' },
 ];
