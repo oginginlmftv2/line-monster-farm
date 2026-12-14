@@ -1,6 +1,6 @@
 {
   "generatedFrom": "CMS spreadsheet via GAS",
-  "exportedAt": "2026-12-13T14:27:48Z",
+  "exportedAt": "2026-12-14T06:10:40Z",
   "count": 129,
   "monsters": {
     "1080": {
@@ -1286,9 +1286,8 @@
       "explanation": "",
       "explanationLength": 0,
       "formations": [],
-      "updatedAt": "2026-12-13",
-      "releasedAt": "2026-12-14",
-      "hidden": true
+      "updatedAt": "2026-12-14",
+      "releasedAt": "2026-12-14"
     },
     "3290": {
       "id": "3290",
