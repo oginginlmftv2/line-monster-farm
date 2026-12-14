@@ -1,7 +1,7 @@
 {
   "note": "build.js が生成。管理画面（GAS）の初期データ用。手で編集しない",
   "threshold": 1000,
-  "count": 371,
+  "count": 372,
   "monsters": [
     {
       "id": "0101",
@@ -9826,8 +9826,8 @@
       "createdAt": "2026-04-30",
       "updatedAt": "2026-04-30",
       "releasedAt": "2025-11-14",
-      "baseline": 1355,
-      "current": 2552,
+      "baseline": 1356,
+      "current": 2553,
       "indexable": true
     },
     {
@@ -9851,9 +9851,34 @@
       "createdAt": "2025-05-31",
       "updatedAt": "2025-05-31",
       "releasedAt": "2025-05-31",
-      "baseline": 1486,
-      "current": 1626,
+      "baseline": 1504,
+      "current": 1644,
       "indexable": true
+    },
+    {
+      "id": "3252",
+      "arrayIndex": 371,
+      "name": "キャロル",
+      "aura": "緑",
+      "mon": "無機",
+      "mainBlood": "イルミネ",
+      "subBlood": "レアモン",
+      "limited": true,
+      "limitedLabel": "冬限定",
+      "image": null,
+      "imageSource": null,
+      "gwImg": null,
+      "url": "/monsters/muki/illumine/3252.html",
+      "explanation": "",
+      "formations": [],
+      "author": "",
+      "contributors": [],
+      "createdAt": "",
+      "updatedAt": "2026-12-14",
+      "releasedAt": "2026-12-14",
+      "baseline": 819,
+      "current": 819,
+      "indexable": false
     },
     {
       "id": "3290",
@@ -9876,8 +9901,8 @@
       "createdAt": "2026-09-01",
       "updatedAt": "2026-10-26",
       "releasedAt": "2026-08-31",
-      "baseline": 1298,
-      "current": 2908,
+      "baseline": 1294,
+      "current": 2904,
       "indexable": true
     },
     {
