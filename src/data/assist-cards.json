@@ -6,7 +6,7 @@
   "generatedAt": null,
   "counts": {
     "cards": 105,
-    "withStats": 69,
+    "withStats": 70,
     "withExplanation": 98,
     "withFormations": 5
   },
@@ -4338,13 +4338,25 @@
       "event2": null,
       "releasedAt": "2026/12/14",
       "accessoryStatus": "yes",
-      "stats": [],
+      "stats": [
+        {
+          "value": "+30%",
+          "label": "応援効果"
+        },
+        {
+          "label": "得意率",
+          "value": "+40%"
+        },
+        {
+          "label": "初期ガード",
+          "value": "+30"
+        }
+      ],
       "limitBreak": null,
       "ratings": null,
       "explanation": "",
       "formations": [],
-      "sapoRef": null,
-      "hidden": true
+      "sapoRef": null
     }
   ]
 }
