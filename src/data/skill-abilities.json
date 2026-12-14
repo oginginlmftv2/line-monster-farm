@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 780
+    "abilities": 781
   },
   "abilities": [
     {
@@ -9599,6 +9599,18 @@
       "tags": [],
       "buffs": [],
       "sortOrder": 780,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0781",
+      "name": "アーススパイク",
+      "version": 1,
+      "baseName": "アーススパイク",
+      "level": null,
+      "description": "対象技命中時、次の効果を付与＜1回＞\n・相手を[楔]状態にする＜重複不可＞\n・自身に被ダメブロック＜20%＞＜20秒＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 781,
       "status": "verified"
     }
   ]
