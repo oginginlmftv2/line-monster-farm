@@ -180,13 +180,13 @@ test('emit はCMS貼り付け形（schemaVersion 1・action付き・abilityIdは
 // ---------------------------------------------------------------- 2. GASとの判定一致
 
 const HEADERS = {
-  cards: ['sourceOrder','cardId','name','rarity','aura','cardType','monType','image','event2','releasedAt','accessoryStatus','statsJson','limitBreakJson','ratingsJson','explanation','formationsJson','sapoRefJson','version','updatedAt','updatedBy','hidden'],
+  cards: ['sourceOrder','cardId','name','rarity','aura','cardType','monType','image','event2','releasedAt','accessoryStatus','statsJson','limitBreakJson','ratingsJson','explanation','formationsJson','sapoRefJson','version','updatedAt','updatedBy','hidden','author','contributors','createdAt','explanationUpdatedAt'],
   assist_effects: ['cardId','effectId','name','description','unlockRank','sortOrder','updatedAt','updatedBy'],
   abilities: ['sourceOrder','abilityId','legacyId','cardId','sourceName','name','description','source','rarity','tagsJson','sortOrder','linkStatus','flagsJson','status','version','updatedAt','updatedBy'],
   ability_external_refs: ['provider','candidateKey','externalNumericId','firstSeenSha','lastSeenSha','externalFingerprint','comparisonFingerprint','externalSnapshotJson','disposition','abilityId','importedAt','importedBy','decidedAt','decidedBy','reviewFlagsJson','note','version'],
   assist_log: ['timestamp','user','action','result','detail'],
 };
-const GAS_FILES = ['20_assist.gs', '23_assist_hidden.gs', '25_lmfdb_write.gs', '26_ability_capture.gs'];
+const GAS_FILES = ['20_assist.gs', '23_assist_hidden.gs', '24_assist_author.gs', '25_lmfdb_write.gs', '26_ability_capture.gs'];
 
 class Sheet {
   constructor(name, rows, harness) { this.name = name; this.rows = rows; this.harness = harness; }

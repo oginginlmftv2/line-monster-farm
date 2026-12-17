@@ -2685,6 +2685,68 @@ head('29. 売却時（プシュケー／プシュケーの粉末）');
   }
 }
 
+// ---------------------------------------------------------------- 30
+// カード詳細の節の順番・著者の行・能力が登場するモンスター解説（P-013-1・build-spec 12-3・12-6）。
+// そのカードだけの文章（解説）を、ほかのカードと共通の部分が多い能力・アシスト効果より上に置く
+head('30. カード詳細ページの h2 の順番・著者の行・能力が登場するモンスター解説');
+{
+  const MENTION_TITLE = 'このカードの能力が登場するモンスター解説';
+  const ORDER = ['基本情報', 'ステータス', '管理者による評価', '管理者による解説', MENTION_TITLE,
+    '能力', 'アシスト効果', 'おすすめ編成', '登場ガチャ', 'アシストカード一覧'];
+  try {
+    const { renderByline } = require('../src/lib/byline');
+    const { MAX_MONSTERS, findCardMentions } = require('../src/lib/card-mentions');
+    const cards = JSON.parse(read('src/data/assist-cards.json')).cards.filter(card => card.hidden !== true);
+    const abilities = JSON.parse(read('src/data/assist-abilities.json')).abilities;
+    const editorial = JSON.parse(read('src/data/monsters-editorial.json')).monsters;
+    const publicMonsters = JSON.parse(read('src/data/monster-ids.json')).monsters
+      .filter(monster => !(editorial[monster.id] && editorial[monster.id].hidden === true));
+    const urlById = new Map(publicMonsters.map(monster => [monster.id, monster.url]));
+    const mentions = findCardMentions(abilities, publicMonsters.map(monster => ({
+      id: monster.id,
+      explanation: (editorial[monster.id] || {}).explanation,
+      releasedAt: (editorial[monster.id] || {}).releasedAt,
+    })));
+    const orderBad = [];
+    const bylineBad = [];
+    const mentionBad = [];
+    let withByline = 0;
+    let withMentions = 0;
+    for (const card of cards) {
+      const file = `cards/${card.cardId}.html`;
+      if (!exists(file)) continue; // 有無は検査14が見る
+      const html = read(file);
+      const titles = [...html.matchAll(/<h2 class="section-title">([^<]*)<\/h2>/g)].map(match => match[1].trim());
+      const ranks = titles.map(title => ORDER.indexOf(title));
+      const sources = [...html.matchAll(/<article class="assist-ability-card[^>]*data-source="([^"]*)"/g)].map(match => match[1]);
+      const firstOther = sources.findIndex(source => source !== 'イベント');
+      if (ranks.some((rank, index) => rank < 0 || (index > 0 && rank <= ranks[index - 1]))
+        || titles[0] !== '基本情報' || titles[titles.length - 1] !== 'アシストカード一覧'
+        || titles.includes('管理者による解説') !== Boolean(card.explanation)
+        || (firstOther >= 0 && sources.slice(firstOther).includes('イベント'))) {
+        orderBad.push(`${file}（${titles.join(' → ')}）`);
+      }
+
+      const expectedByline = renderByline(card, '../');
+      const actualByline = (html.match(/<p class="byline">.*<\/p>/) || [''])[0];
+      if (actualByline !== expectedByline) bylineBad.push(file);
+      if (expectedByline) withByline++;
+
+      const expectedLinks = (mentions.get(card.cardId) || []).slice(0, MAX_MONSTERS).map(hit => `..${urlById.get(hit.id)}`);
+      const section = (html.match(/<section class="section assist-mentions">[\s\S]*?<\/section>/) || [''])[0];
+      const actualLinks = [...section.matchAll(/<a class="mon-card" href="([^"]*)"/g)].map(match => match[1]);
+      if (Boolean(section) !== expectedLinks.length > 0 || actualLinks.join() !== expectedLinks.join()) mentionBad.push(file);
+      if (section) withMentions++;
+    }
+    if (orderBad.length) ng(`カード詳細の h2 が決めた順番（${ORDER.join(' → ')}）になっていない ${orderBad.length}件: ${orderBad.slice(0, 3).join(' / ')}`);
+    else ok(`カード詳細 ${cards.length}件の h2 が決めた順番どおり（能力はイベントが先）`);
+    if (bylineBad.length) ng(`カード解説の著者の行がデータと違う ${bylineBad.length}件: ${bylineBad.slice(0, 5).join(', ')}`);
+    else ok(`カード解説の著者の行はデータどおり（あり ${withByline}件・解説か著者が無いカードには出ていない）`);
+    if (mentionBad.length) ng(`「${MENTION_TITLE}」がモンスター解説と違う ${mentionBad.length}件: ${mentionBad.slice(0, 5).join(', ')}`);
+    else ok(`「${MENTION_TITLE}」は ${withMentions}件に出ていて、登場する体が無いカードには節が無い`);
+  } catch (error) { ng(`カード詳細の節の検査に失敗: ${error.message}`); }
+}
+
 // ---------------------------------------------------------------- 結果
 console.log('\n' + '-'.repeat(50));
 console.log(`PASS ${pass} / FAIL ${fail} / WARN ${warn} / SKIP ${skip}`);

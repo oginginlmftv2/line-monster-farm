@@ -21,6 +21,8 @@ jobs:
       - run: node scripts/test-mon-type-gas.js
       - run: node scripts/test-zukan-gas.js
       - run: node scripts/test-sale-gas.js
+      - run: node scripts/test-assist-author-gas.js
+      - run: node scripts/test-card-mentions.js
       - run: node scripts/test-verify-assist-cms.js
       - run: node scripts/test-github-app-auth.js
       - run: node scripts/test-sitemap-lastmod.js

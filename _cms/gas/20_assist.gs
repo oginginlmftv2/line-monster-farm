@@ -9,7 +9,7 @@ var ASST_SHEET_PUBLISH_LOG = 'assist_publish_log';
 var ASST_IMAGE_MAX_BYTES = 2 * 1024 * 1024;
 var ASST_IMAGE_MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 var ASST_HEADERS = {};
-ASST_HEADERS[ASST_SHEET_CARDS] = ['sourceOrder','cardId','name','rarity','aura','cardType','monType','image','event2','releasedAt','accessoryStatus','statsJson','limitBreakJson','ratingsJson','explanation','formationsJson','sapoRefJson','version','updatedAt','updatedBy','hidden'];
+ASST_HEADERS[ASST_SHEET_CARDS] = ['sourceOrder','cardId','name','rarity','aura','cardType','monType','image','event2','releasedAt','accessoryStatus','statsJson','limitBreakJson','ratingsJson','explanation','formationsJson','sapoRefJson','version','updatedAt','updatedBy','hidden','author','contributors','createdAt','explanationUpdatedAt'];
 ASST_HEADERS[ASST_SHEET_EFFECTS] = ['cardId','effectId','name','description','unlockRank','sortOrder','updatedAt','updatedBy','conditional','conditionsJson'];
 ASST_HEADERS[ASST_SHEET_ABILITIES] = ['sourceOrder','abilityId','legacyId','cardId','sourceName','name','description','source','rarity','tagsJson','sortOrder','linkStatus','flagsJson','status','version','updatedAt','updatedBy'];
 ASST_HEADERS[ASST_SHEET_ABILITY_EXTERNAL_REFS] = ['provider','candidateKey','externalNumericId','firstSeenSha','lastSeenSha','externalFingerprint','comparisonFingerprint','externalSnapshotJson','disposition','abilityId','importedAt','importedBy','decidedAt','decidedBy','reviewFlagsJson','note','version'];
@@ -245,7 +245,8 @@ function asstCardCreateRow_(card, sourceOrder, updatedAt, updatedBy) {
     aura: card.aura, cardType: card.cardType, monType: card.monType || '', image: '', event2: '',
     releasedAt: '', accessoryStatus: 'unknown', statsJson: asstJsonCell_([]), limitBreakJson: asstJsonCell_(null),
     ratingsJson: asstJsonCell_(null), explanation: '', formationsJson: asstJsonCell_([]),
-    sapoRefJson: asstJsonCell_(null), version: 1, updatedAt: updatedAt, updatedBy: updatedBy, hidden: asstHiddenCell_(card.hidden)
+    sapoRefJson: asstJsonCell_(null), version: 1, updatedAt: updatedAt, updatedBy: updatedBy, hidden: asstHiddenCell_(card.hidden),
+    author: '', contributors: '', createdAt: '', explanationUpdatedAt: ''
   };
   return ASST_HEADERS[ASST_SHEET_CARDS].map(function (header) { return row[header]; });
 }
@@ -1011,7 +1012,7 @@ function api_asstAuditExternalAbilities(payload) {
 }
 
 function asstCardFromRow_(row) {
-  return asstWithHidden_({
+  return asstWithAuthor_(asstWithHidden_({
     cardId: asstText_(row.cardId),
     name: asstText_(row.name),
     rarity: asstText_(row.rarity),
@@ -1028,7 +1029,7 @@ function asstCardFromRow_(row) {
     explanation: asstText_(row.explanation),
     formations: asstParseJsonCell_(row.formationsJson, [], row.cardId + '/formationsJson'),
     sapoRef: asstParseJsonCell_(row.sapoRefJson, null, row.cardId + '/sapoRefJson')
-  }, row);
+  }, row), row);
 }
 
 function asstEffectFromRow_(row) {
@@ -1621,6 +1622,8 @@ function api_asstSaveCard(payload) {
       formationsJson: asstJsonCell_(card.formations), sapoRefJson: asstJsonCell_(currentCard.sapoRef),
       version: currentVersion + 1, updatedAt: nowIso_(), updatedBy: user.nickname, hidden: asstHiddenCell_(card.hidden)
     };
+    var authorUpdate = asstAuthorUpdate_(card, row);
+    Object.keys(authorUpdate).forEach(function (key) { update[key] = authorUpdate[key]; });
     Object.keys(update).forEach(function (key) { values[ASST_HEADERS[ASST_SHEET_CARDS].indexOf(key)] = update[key]; });
     asstSheet_(ASST_SHEET_CARDS).getRange(row._row, 1, 1, values.length).setValues([values]);
     asstAppendLog_(user, 'save-card', 'PASS', row.cardId + ' version=' + (currentVersion + 1));

@@ -49,10 +49,10 @@ function asstNullableText(id){ var value=el(id).value.trim();return value===''?n
 function asstNullableNumber(id,label){ var value=el(id).value.trim();if(value==='')return null;var number=Number(value);if(!isFinite(number))throw new Error(label+'は数値で入力してください。');return number; }
 function asstCheckedValues(name){ return Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(function(input){return input.value;}); }
 function asstBoot(){ call('api_asstBootstrap',[],function(data){
-  ASST.cards=data.cards; el('app_who').textContent=data.user.nickname+' / '+data.user.role;
+  ASST.cards=data.cards; ASST.me=data.user.nickname; el('app_who').textContent=data.user.nickname+' / '+data.user.role;
   ASST.ocrConfigured=Boolean(data.ocr&&data.ocr.configured);
   ASST.imageUploadConfigured=Boolean(data.imageUpload&&data.imageUpload.configured);
-  asstPopulateCardFilters();el('asst_btnCreateCard').disabled=false;el('asst_createHint').textContent='新規行はdraft相当で保存され、公開されません';el('asst_btnExport').disabled=false; asstRenderList();
+  asstPopulateCardFilters();el('asst_btnCreateCard').disabled=false;el('asst_createHint').textContent='新規行はdraft相当で保存され、公開されません';el('asst_btnExport').disabled=false; asstRenderList(); asstLoadAuthorNames();
 }); }
 function asstBootLocalPreview(){
   Promise.all([fetch('/src/data/assist-cards.json').then(function(response){return response.json();}),fetch('/src/data/assist-effects.json').then(function(response){return response.json();})]).then(function(docs){
@@ -658,8 +658,22 @@ function asstRenderCardForm(d){
     asstRenderAccessoryField(c.accessoryStatus)+asstRenderRatingsFields(c.ratings)+asstRenderStatsFields(c.stats)+
     asstSourceManagedField('凸データ','参照専用（元データをそのまま保持）')+
     asstRenderFormationsField(c.formations)+asstSourceManagedField('SAPO参照',c.sapoRef?'参照専用（'+c.sapoRef.type+' / index '+c.sapoRef.sapoIndex+'）':'参照なし')+
-    '<div class="asstField wide"><label>管理者解説</label><textarea id="asst_f_explanation" rows="12">'+esc(c.explanation)+'</textarea></div>'+
+    '<div class="asstField wide"><label>管理者解説</label><textarea id="asst_f_explanation" rows="12">'+esc(c.explanation)+'</textarea></div>'+asstRenderAuthorFields(c)+
     '</div><div class="actions"><button class="primary" id="asst_btnSaveCard"'+(APP_LOCAL_PREVIEW?' disabled':'')+'>カードを保存</button><span class="muted">version '+d.version+' / cardIdは変更不可</span></div>';
+}
+// 解説の著者・加筆（24_assist_author.gs）。日付は保存時にサーバーが決めるので、ここでは表示だけ
+function asstRenderAuthorFields(card){
+  var me=ASST.me||'',hasExplanation=Boolean(String(card.explanation||'').trim());
+  var dates=(card.createdAt?'公開 '+esc(card.createdAt)+' ／ ':'')+'更新 '+esc(card.updatedAt||'（記録なし）');
+  return '<div class="asstField"><label>解説の著者</label><input id="asst_f_author" type="text" list="asst_authorNames" maxlength="30" value="'+esc(hasExplanation?card.author||'':me)+'"></div>'+
+    '<div class="asstField"><label>加筆した人（複数は「、」で区切る）</label><input id="asst_f_contributors" type="text" value="'+esc((card.contributors||[]).join('、'))+'"></div>'+
+    '<datalist id="asst_authorNames">'+(ASST.authorNames||[]).map(function(name){return '<option value="'+esc(name)+'"></option>';}).join('')+'</datalist>'+
+    '<div class="asstField wide"><p class="muted">'+(hasExplanation?dates+'。':'')+'更新日は、解説の本文を変えて保存したときだけ今日になります（評価や画像の変更では変わりません）。解説が空のカードには著者を記録しません。</p></div>';
+}
+function asstLoadAuthorNames(){
+  if(ASST.authorNames||APP_LOCAL_PREVIEW)return;
+  ASST.authorNames=[];
+  call('api_asstAuthorNames',[],function(names){ASST.authorNames=names;var list=el('asst_authorNames');if(list)list.innerHTML=names.map(function(name){return '<option value="'+esc(name)+'"></option>';}).join('');});
 }
 // 実装日はモンスター編集と同じ<input type="date">。シートはYYYY/MM/DDなので入出力で変換する。
 function asstReleasedAtInputValue(value){var text=String(value==null?'':value).trim();if(/^\d{4}\/\d{2}\/\d{2}$/.test(text))return text.replace(/\//g,'-');return /^\d{4}-\d{2}-\d{2}$/.test(text)?text:'';}
@@ -750,7 +764,9 @@ function asstSaveCard(){
       releasedAt:asstReleasedAtValue(),stats:asstCollectStats(),limitBreak:c.limitBreak,
       accessoryStatus:el('asst_f_accessoryStatus').value,
       ratings:asstCollectRatings(),explanation:el('asst_f_explanation').value,formations:asstCollectFormations(),
-      sapoRef:c.sapoRef,hidden:el('asst_f_hidden').checked};
+      sapoRef:c.sapoRef,hidden:el('asst_f_hidden').checked,
+      author:el('asst_f_author').value.trim(),contributors:el('asst_f_contributors').value.split(/[,、]/)};
+    if(card.explanation.trim()&&!card.author)throw new Error('解説があるカードは、著者を入れてください。');
     if(c.hidden===true&&!card.hidden&&!confirm('準備中を外します。次の公開で詳細ページが作られ、一覧・ガチャのピックアップにリンクが付きます。\n公開後は準備中に戻せません。よろしいですか？'))return;
     call('api_asstSaveCard',[{cardId:c.cardId,version:ASST.detail.version,card:card}],function(result){
       ASST.cards.forEach(function(item){if(item.cardId===c.cardId)item.hidden=result.hidden===true;});
