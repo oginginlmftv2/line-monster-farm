@@ -1,7 +1,7 @@
 {
   "note": "build.js が生成。sitemap.xml の lastmod（可視テキストが最後に変わった日・JST）と可視テキストのハッシュ。手で編集しない（build-spec 5-4）",
   "urls": {
-    "/": {"lastmod":"2026-12-16","hash":"dbaef412747f22b9"},
+    "/": {"lastmod":"2026-12-17","hash":"4683b8eaa5e55e19"},
     "/monsters.html": {"lastmod":"2026-12-17","hash":"9afb06eb87d14a95"},
     "/assist.html": {"lastmod":"2026-12-14","hash":"3fc485bf45e10343"},
     "/ikusei/sogo.html": {"lastmod":"2026-10-20","hash":"6a1c95bc04077e6c"},
@@ -399,11 +399,11 @@
     "/monsters/kemono/liger/0951.html": {"lastmod":"2026-12-16","hash":"261226ab1b4fc9eb"},
     "/monsters/kemono/liger/0990.html": {"lastmod":"2026-12-03","hash":"04913b15eefcbac1"},
     "/monsters/mazoku/": {"lastmod":"2026-12-17","hash":"6651331e976961ae"},
-    "/monsters/kemono/": {"lastmod":"2026-12-17","hash":"06e041981583b762"},
+    "/monsters/kemono/": {"lastmod":"2026-12-17","hash":"a59056327bf0a0c3"},
     "/monsters/muki/": {"lastmod":"2026-12-17","hash":"853943a830f4f52f"},
     "/monsters/kaibutsu/": {"lastmod":"2026-12-17","hash":"6ec65bb8dbf7d06d"},
     "/monsters/souzou/": {"lastmod":"2026-12-17","hash":"d485158fdbba792c"},
-    "/monsters/genrei/": {"lastmod":"2026-12-17","hash":"054ad69b4c091518"},
+    "/monsters/genrei/": {"lastmod":"2026-12-17","hash":"825e981abf113a83"},
     "/monsters/mazoku/pixie/": {"lastmod":"2026-11-30","hash":"68b954ce0908b2f1"},
     "/monsters/mazoku/dragon/": {"lastmod":"2026-11-30","hash":"1914c54fe3426416"},
     "/monsters/kemono/centaur/": {"lastmod":"2026-11-14","hash":"61a71ece9d4b5c84"},
@@ -438,9 +438,14 @@
     "/monsters/muki/illumine/": {"lastmod":"2026-12-14","hash":"73925dbdef84401c"},
     "/monsters/genrei/arc/": {"lastmod":"2026-10-31","hash":"b592cae6bb5c08c5"},
     "/monsters/souzou/zan/": {"lastmod":"2026-11-14","hash":"9254b0cea5838bfb"},
+    "/cards/g1-MR-serafina.html": {"lastmod":"2026-12-17","hash":"c7db2be273ebe53d"},
+    "/cards/g2-SSR-monodasu.html": {"lastmod":"2026-12-17","hash":"35bc19731d03a0b0"},
+    "/cards/g3-MR-jingorou.html": {"lastmod":"2026-12-17","hash":"9c20328c88e94aa2"},
     "/cards/c20k-MR-teosu.html": {"lastmod":"2026-12-17","hash":"eb026566374c79ed"},
     "/cards/d24k-SSR-rupinasu.html": {"lastmod":"2026-12-17","hash":"22bbd694de0f668e"},
     "/cards/d23k-MR-eiru.html": {"lastmod":"2026-12-17","hash":"897aa0b36ee80c33"},
+    "/cards/c28j-SSR-rokusho.html": {"lastmod":"2026-12-17","hash":"cd1716c5003d42bc"},
+    "/cards/c27j-MR-godemperor.html": {"lastmod":"2026-12-17","hash":"caa708feb6d1a77f"},
     "/cards/c25j-SSR-metabee.html": {"lastmod":"2026-12-17","hash":"a7241d7eea45c9ba"},
     "/cards/c24j-MR-ikki.html": {"lastmod":"2026-12-17","hash":"b8e5436895a2b2ca"},
     "/cards/a13i-MR-nishiki.html": {"lastmod":"2026-12-17","hash":"635ea2f2778283fd"},
@@ -495,6 +500,7 @@
     "/cards/e17g-MR-kyatoru.html": {"lastmod":"2026-12-17","hash":"ffebbeca29646577"},
     "/cards/a6j-SSR-akazonaenusi.html": {"lastmod":"2026-12-17","hash":"35bfecb664dbc37a"},
     "/cards/f15k-MR-tanatosu.html": {"lastmod":"2026-12-17","hash":"8fa74d538b28a7d7"},
+    "/cards/c14k-MR-suzuka.html": {"lastmod":"2026-12-17","hash":"5d04ce57f0dfa95d"},
     "/cards/f6g-SSR-momonandhamusuke.html": {"lastmod":"2026-12-17","hash":"b640f477281a256a"},
     "/cards/f10h-MR-rucas.html": {"lastmod":"2026-12-17","hash":"e82f26cbf83056be"},
     "/cards/f5h-SSR-tyakkuru.html": {"lastmod":"2026-12-17","hash":"8ec4517fd3cf448f"},
@@ -511,6 +517,7 @@
     "/cards/c0009-SSR.html": {"lastmod":"2026-12-17","hash":"072d203cca7119c9"},
     "/cards/c0010-MR.html": {"lastmod":"2026-12-17","hash":"26d2491ef3a1782e"},
     "/cards/c0011-SSR.html": {"lastmod":"2026-12-17","hash":"c34fc02fbc3cbad8"},
+    "/cards/c0012-MR.html": {"lastmod":"2026-12-17","hash":"0e7be83ad3bed9ba"},
     "/gacha/": {"lastmod":"2026-12-14","hash":"abe1af3484f91f5d"}
   }
 }

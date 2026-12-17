@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://line-monster-farm-tetteikouryaku.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -2211,6 +2211,21 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://line-monster-farm-tetteikouryaku.com/cards/g1-MR-serafina.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://line-monster-farm-tetteikouryaku.com/cards/g2-SSR-monodasu.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://line-monster-farm-tetteikouryaku.com/cards/g3-MR-jingorou.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://line-monster-farm-tetteikouryaku.com/cards/c20k-MR-teosu.html</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
@@ -2222,6 +2237,16 @@
   </url>
   <url>
     <loc>https://line-monster-farm-tetteikouryaku.com/cards/d23k-MR-eiru.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://line-monster-farm-tetteikouryaku.com/cards/c28j-SSR-rokusho.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://line-monster-farm-tetteikouryaku.com/cards/c27j-MR-godemperor.html</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
@@ -2496,6 +2521,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://line-monster-farm-tetteikouryaku.com/cards/c14k-MR-suzuka.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://line-monster-farm-tetteikouryaku.com/cards/f6g-SSR-momonandhamusuke.html</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
@@ -2572,6 +2602,11 @@
   </url>
   <url>
     <loc>https://line-monster-farm-tetteikouryaku.com/cards/c0011-SSR.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://line-monster-farm-tetteikouryaku.com/cards/c0012-MR.html</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
