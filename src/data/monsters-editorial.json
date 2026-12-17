@@ -1,6 +1,6 @@
 {
   "generatedFrom": "CMS spreadsheet via GAS",
-  "exportedAt": "2026-12-17T00:07:42Z",
+  "exportedAt": "2026-12-17T00:20:39Z",
   "count": 275,
   "monsters": {
     "1080": {
@@ -48,7 +48,7 @@
       "author": "ぎん",
       "authorUrl": "/profile.html",
       "createdAt": "2026-07-14",
-      "updatedAt": "2026-07-14",
+      "updatedAt": "2026-12-17",
       "releasedAt": "2026-07-14"
     },
     "1106": {
@@ -2464,9 +2464,12 @@
       "formations": [],
       "author": "ぎん",
       "authorUrl": "/profile.html",
+      "contributors": [
+        "ソラシド"
+      ],
       "createdAt": "2025-05-31",
-      "updatedAt": "2025-05-31",
-      "releasedAt": "2025-05-31"
+      "updatedAt": "2026-12-17",
+      "releasedAt": "2026-05-31"
     },
     "3252": {
       "id": "3252",
@@ -4000,7 +4003,7 @@
       ],
       "author": "くろご",
       "createdAt": "2026-04-30",
-      "updatedAt": "2026-04-30"
+      "updatedAt": "2026-12-17"
     },
     "0906": {
       "id": "0906",
