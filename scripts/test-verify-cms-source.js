@@ -135,6 +135,8 @@ function expect(name, result, success, pattern) {
   write(repo, 'monsters.html', 'generated\n');
   write(repo, 'monsters/0001.html', 'generated detail\n');
   write(repo, 'gacha/20260831-1.html', 'generated gacha detail\n');
+  // カードの「能力が登場するモンスター解説」はモンスターの解説から作る（P-013-1）
+  write(repo, 'cards/card-1.html', 'generated card detail\n');
   write(repo, 'index.html', 'generated top\n');
   write(repo, 'reroll.html', 'generated reroll\n');
   expect('モンスター更新に伴うガチャ生成差分', run(repo, ['generated']), true, /PASS:/);

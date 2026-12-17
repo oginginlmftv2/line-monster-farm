@@ -20,6 +20,7 @@ const SUPPORT_FILES = {
   lmfdbWriteGas: '_cms/gas/25_lmfdb_write.gs',
   statusGas: '_cms/gas/22_assist_status.gs',
   hiddenGas: '_cms/gas/23_assist_hidden.gs',
+  authorGas: '_cms/gas/24_assist_author.gs',
   captureGas: '_cms/gas/26_ability_capture.gs',
   captureHtml: '_cms/gas/ui_ability_capture.html',
   setupGas: '_cms/gas/40_setup.gs',
@@ -139,13 +140,14 @@ function validateRoot(root) {
   const lmfdbWriteGas = read(root, SUPPORT_FILES.lmfdbWriteGas);
   const statusGas = read(root, SUPPORT_FILES.statusGas);
   const hiddenGas = read(root, SUPPORT_FILES.hiddenGas);
+  const authorGas = read(root, SUPPORT_FILES.authorGas);
   const captureGas = read(root, SUPPORT_FILES.captureGas);
   const captureHtml = read(root, SUPPORT_FILES.captureHtml);
   const setupGas = read(root, SUPPORT_FILES.setupGas);
   const shell = read(root, SUPPORT_FILES.shell);
   const commonHtml = read(root, SUPPORT_FILES.commonHtml);
   const monsterHtml = read(root, SUPPORT_FILES.monsterHtml);
-  const allAssistGas = `${core}\n${gas}\n${lmfdbWriteGas}\n${statusGas}\n${hiddenGas}\n${captureGas}\n${setupGas}`;
+  const allAssistGas = `${core}\n${gas}\n${lmfdbWriteGas}\n${statusGas}\n${hiddenGas}\n${authorGas}\n${captureGas}\n${setupGas}`;
   const assistPageBuilder = read(root, ASSIST_PAGE_BUILDER);
   const lmfdbWriteSafetyTest = read(root, LMFDB_WRITE_SAFETY_TEST);
   const cardCreateApiTest = read(root, CARD_CREATE_API_TEST);
@@ -217,7 +219,7 @@ function validateRoot(root) {
     'api_asstOcrEffectImage', 'api_asstUploadCardImage', 'api_asstAuditExternalAbilities',
     'api_asstCreateAbilityFromExternalCandidate', 'api_asstSetExternalCandidateDisposition',
     'api_asstCreateAbilitiesFromExternalCandidates', 'api_asstReorderCardAbilities', 'api_asstSetAbilityStatuses',
-    'api_asstUnlinkAbility',
+    'api_asstUnlinkAbility', 'api_asstAuthorNames', 'setup5_upgradeAssistCardAuthorColumns',
   ]) {
     if (!new RegExp(`function\\s+${fn}\\s*\\(`).test(allAssistGas)) issues.push(`必須関数がない: ${fn}`);
   }
@@ -940,6 +942,19 @@ function validateRoot(root) {
           typeof row.value !== 'string' || !/^\+\d+(?:\.\d+)?%?$/.test(row.value)) ||
         duplicates((card.stats || []).map(row => row && row.label)).length) {
       issues.push(`${card.cardId}: statsの構造が不正`);
+    }
+  }
+  // 解説の著者・日付（P-013-1）。解説があるカードにだけ付き、空の項目は書かない
+  for (const card of cardsDoc.cards) {
+    const keys = ['author', 'authorUrl', 'contributors', 'createdAt', 'updatedAt'].filter(key => key in card);
+    if (!keys.length) continue;
+    if (!String(card.explanation || '').trim()) issues.push(`${card.cardId}: 解説が無いのに著者情報がある`);
+    if ('author' in card && (typeof card.author !== 'string' || !card.author.trim() || card.author.length > 30)) issues.push(`${card.cardId}: author不正`);
+    if ('authorUrl' in card && (!card.author || !/^(?:https?:\/\/|\/)\S+$/.test(card.authorUrl))) issues.push(`${card.cardId}: authorUrl不正`);
+    if ('contributors' in card && (!Array.isArray(card.contributors) || !card.contributors.length ||
+        card.contributors.some(name => typeof name !== 'string' || !name.trim() || name.length > 30))) issues.push(`${card.cardId}: contributors不正`);
+    for (const key of ['createdAt', 'updatedAt']) {
+      if (key in card && !/^\d{4}-\d{2}-\d{2}$/.test(card[key])) issues.push(`${card.cardId}: ${key}はYYYY-MM-DD`);
     }
   }
   const ruri = cardsDoc.cards.find(card => card.cardId === 'b17h-MR-ruri');

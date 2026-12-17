@@ -12,7 +12,7 @@ const NOW = '2026-09-28T12:00:00+09:00';
 function loadGas({ rows, headerHidden = true, pageStatus = 404 }) {
   const context = { console, JSON, Number, Object, String, Array, Date, Math, RegExp, Map, Set, isNaN, isFinite };
   vm.createContext(context);
-  for (const file of ['20_assist.gs', '23_assist_hidden.gs']) {
+  for (const file of ['20_assist.gs', '23_assist_hidden.gs', '24_assist_author.gs']) {
     vm.runInContext(fs.readFileSync(path.join(repo, '_cms/gas', file), 'utf8'), context);
   }
   const headers = context.ASST_HEADERS[context.ASST_SHEET_CARDS];
@@ -22,6 +22,7 @@ function loadGas({ rows, headerHidden = true, pageStatus = 404 }) {
     getMaxColumns: () => headers.length + 5,
     getRange(rowNumber, column, rowCount = 1, columnCount = 1) {
       return {
+        getValues: () => [context.ASST_AUTHOR_HEADERS],
         getValue: () => (rowNumber === 1 && column === headers.indexOf('hidden') + 1 && headerHidden ? 'hidden' : ''),
         setValues: values => { written.push({ rowNumber, column, values }); },
       };

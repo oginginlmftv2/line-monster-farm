@@ -287,7 +287,8 @@ function asstImportFromMain_() {
         index + 1, card.cardId, card.name, card.rarity, card.aura, card.cardType,
         card.monType || '', card.image, card.event2 || '', card.releasedAt || '', card.accessoryStatus, asstJsonCell_(card.stats),
         asstJsonCell_(card.limitBreak), asstJsonCell_(card.ratings), card.explanation || '',
-        asstJsonCell_(card.formations || []), asstJsonCell_(card.sapoRef), 1, '', '', asstHiddenCell_(card.hidden)
+        asstJsonCell_(card.formations || []), asstJsonCell_(card.sapoRef), 1, '', '', asstHiddenCell_(card.hidden),
+        card.author || '', (card.contributors || []).join(', '), card.createdAt || '', card.updatedAt || ''
       ];
     });
 
@@ -451,6 +452,12 @@ function setup5_upgradeAssistEffectColumns() {
 function setup5_upgradeMonsterHiddenColumn() {
   var target = setupTarget_();
   var result = target + '\n' + monUpgradeHiddenColumn_();
+  Logger.log(result);
+  return result;
+}
+function setup5_upgradeAssistCardAuthorColumns() {
+  var target = setupTarget_();
+  var result = target + '\n' + asstUpgradeCardAuthorColumns_();
   Logger.log(result);
   return result;
 }

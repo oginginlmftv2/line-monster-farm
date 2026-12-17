@@ -164,7 +164,9 @@ function generatedPaths() {
 
 function verifyGenerated() {
   const paths = generatedPaths();
+  // cards/ はモンスターの解説に出てくる能力名から作る節があるため、モンスター公開でも変わる（P-013-1）
   const unexpected = paths.filter(path => !path.startsWith('monsters/')
+    && !path.startsWith('cards/')
     && !path.startsWith('gacha/')
     && !GENERATED_FILES.has(path));
   for (const path of unexpected) fail(`build後に許可外の変更があります: ${path}`);

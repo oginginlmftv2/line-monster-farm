@@ -14,7 +14,7 @@ ENVIRONMENTはproductionまたはrehearsal、SPREADSHEET_IDは対応bookを指�
 
 ## P12-19 新規カード登録の反映と確認
 
-リポジトリ内の実装対象は `20_assist.gs`、`22_assist_status.gs`（能力の状態まとめ更新API・カード紐付け解除API）、`23_assist_hidden.gs`（カードの準備中）、`25_lmfdb_write.gs`（lMfDB追加・処置API）、`26_ability_capture.gs`（能力のスクショ取り込みAPI）と `ui_assist.html`・`ui_ability_capture.html` です。管理者がGASへ反映するときは、この2ファイルを同名ファイルへ同期して保存し、必要なリハーサルを終えてからdeploymentを更新します。CodexはApps Scriptエディタ、スプレッドシート、Drive、deploymentを操作しません。
+リポジトリ内の実装対象は `20_assist.gs`、`22_assist_status.gs`（能力の状態まとめ更新API・カード紐付け解除API）、`23_assist_hidden.gs`（カードの準備中）、`24_assist_author.gs`（解説の著者・日付）、`25_lmfdb_write.gs`（lMfDB追加・処置API）、`26_ability_capture.gs`（能力のスクショ取り込みAPI）と `ui_assist.html`・`ui_ability_capture.html` です。管理者がGASへ反映するときは、この2ファイルを同名ファイルへ同期して保存し、必要なリハーサルを終えてからdeploymentを更新します。CodexはApps Scriptエディタ、スプレッドシート、Drive、deploymentを操作しません。
 
 反映後は次を手動確認します。
 
@@ -261,3 +261,24 @@ GitHub Appを使う場合、定期的なtoken更新はありません。PAT（GI
 2. 「デプロイ」→「デプロイを管理」→「編集」→「新しいバージョン」→「デプロイ」で再deploymentする
 3. 管理画面を開き直し、公開タブで「モンスターを公開」を押すと、下に「モンスターを公開しますか？」と「やめる」「公開する」が出ることを確認する
 4. 「やめる」を押すと確認画面が閉じ、何も送られないことを確認する（アシスト・ガチャも同じ）。確認のために「公開する」は押さない
+
+## P-013-1 アシストカードの解説の著者・日付の反映
+
+アシストのカード編集画面に「解説の著者」「加筆した人」の欄を足し、カード詳細の解説に著者・加筆・公開日・更新日を出します。
+`cards`シートの末尾に`author`・`contributors`・`createdAt`・`explanationUpdatedAt`の4列を追加します（既存の`updatedAt`列は行全体の保存日時なので別に持つ）。
+
+**順番：リポジトリのPRを`main`へマージしてから**GASへ反映します。
+**4列を足すsetupは、デプロイより前に実行します。**列が無いままデプロイすると、カードの保存がsetupの実行を促して止まり、外部能力DBの監査も`cards`シートのヘッダー不一致で止まります。
+
+`24_assist_author.gs`は新しいファイルです。GASエディタの「＋」→「スクリプト」で`24_assist_author`という名前のファイルを先に作ってから貼ります。
+
+1. `24_assist_author`を新規作成して貼る。`20_assist.gs`・`40_setup.gs`・`ui_assist.html`も同名のGASファイルへ同期して保存する
+2. `setup5_upgradeAssistCardAuthorColumns`を実行し、`author / contributors / createdAt / explanationUpdatedAt 列を追加しました`と`著者「ぎん」を98枚に入れました（対象 98枚）`が出ることを確認する。既存の列は変更しないため`ALLOW_DESTRUCTIVE_SETUP`は不要
+3. 「デプロイ」→「デプロイを管理」→「編集」→「新しいバージョン」→「デプロイ」で再deploymentする
+4. 管理画面を開き直し、解説のあるカードを1枚開いて、「解説の著者」に「ぎん」が入っていることを確認する
+5. adminが「アシストを公開」→「公開成功」。カード詳細の解説の下に「著者：ぎん」が出る
+
+- 著者「ぎん」を入れるのは、2026-12-17の時点（commit `1cbe9cbf`）で解説があった98枚だけです。それより後に書かれた解説は`★著者が未設定の解説があります`と出るので、カード編集で入れます。再実行しても、著者が入っている行は変えません
+- 公開日は記録が無いので空のままです。更新日は解説の本文を変えて保存したときだけ、公開日は解説を空から書いたときだけ、その日になります
+- 著者名のリンク先は`members`シートの`profileUrl`です（モンスターの解説と同じ）
+- 保存・日付・setupの規則は`scripts/test-assist-author-gas.js`が確かめます

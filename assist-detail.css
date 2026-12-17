@@ -279,3 +279,25 @@
     display: none;
   }
 }
+
+/* このカードの能力が登場するモンスター解説 */
+.assist-mentions .mon-card-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.assist-mentions .mon-card-meta {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.assist-mentions-rest {
+  margin-top: 10px;
+  color: #666;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .assist-mentions .mon-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

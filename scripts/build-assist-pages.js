@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { renderByline } = require('../src/lib/byline');
 
 const REPO = path.resolve(__dirname, '..');
 const SITE_URL = 'https://line-monster-farm-tetteikouryaku.com';
@@ -184,10 +185,12 @@ ${blocks.join('\n')}
 
 function renderExplanation(card) {
   if (!card.explanation) return '';
+  const byline = renderByline(card, '../');
   return `
   <section class="section">
     <h2 class="section-title">管理者による解説</h2>
-    <div class="explanation-body">${escapeHtml(card.explanation)}</div>
+    <div class="explanation-body">${escapeHtml(card.explanation)}</div>${byline ? `
+    ${byline}` : ''}
   </section>`;
 }
 
@@ -202,19 +205,19 @@ ${card.formations.map(formation => `    <h3 class="assist-subtitle">${escapeHtml
   </section>`;
 }
 
-function renderPage(card, effects, abilities, cardById, indexable, gachaAppearances = '') {
+function renderPage(card, effects, abilities, cardById, indexable, gachaAppearances = '', monsterMentions = '') {
   const canonical = `${SITE_URL}/cards/${card.cardId}.html`;
   const title = `${card.name}（${card.rarity}・${card.aura}）| LINEモンスターファーム徹底攻略`;
   const robotsMeta = indexable ? '' : '\n  <meta name="robots" content="noindex,follow">';
   const adsense = indexable ? `\n  ${ADSENSE_TAG}` : '';
   const basicRows = [
     ['レアリティ', card.rarity],
+    ['実装日', card.releasedAt],
     ['オーラ', card.aura],
     ['カードタイプ', card.cardType],
     ['アクセサリー', card.accessoryStatus === 'yes' ? '○' : card.accessoryStatus === 'no' ? 'なし' : null],
     ['モン類', card.monType],
     ['イベント2', card.event2],
-    ['実装日', card.releasedAt],
   ].filter(([, value]) => value !== null && (!Array.isArray(value) || value.length));
   return `<!-- このファイルは build.js が自動生成しています。直接編集しないでください。 -->
 <!-- 元データ: src/data/assist-cards.json / src/data/assist-effects.json / src/data/assist-abilities.json -->
@@ -255,7 +258,7 @@ function renderPage(card, effects, abilities, cardById, indexable, gachaAppearan
     <table class="assist-detail-table assist-detail-table--pairs">
 ${renderPairRows(basicRows)}
     </table>
-  </section>${renderRatings(card)}${renderStats(card)}${renderEffects(effects)}${renderAbilities(abilities)}${renderExplanation(card)}${renderFormations(card, cardById)}${gachaAppearances}
+  </section>${renderStats(card)}${renderRatings(card)}${renderExplanation(card)}${monsterMentions}${renderAbilities(abilities)}${renderEffects(effects)}${renderFormations(card, cardById)}${gachaAppearances}
 
   <section class="section">
     <h2 class="section-title">アシストカード一覧</h2>
@@ -272,7 +275,7 @@ ${renderPairRows(basicRows)}
 `;
 }
 
-function buildCardArtifact(card, effects, allAbilities, cardById, gachaAppearances = '') {
+function buildCardArtifact(card, effects, allAbilities, cardById, gachaAppearances = '', monsterMentions = '') {
   const abilities = allAbilities.filter(ability =>
     ability.linkStatus === 'resolved' && ability.status === 'verified' && ability.cardId === card.cardId)
     .sort((a, b) => a.sortOrder - b.sortOrder);
@@ -283,7 +286,7 @@ function buildCardArtifact(card, effects, allAbilities, cardById, gachaAppearanc
   const indexable = visible >= INDEXABLE_VISIBLE_CHARS
     && explanationChars >= INDEXABLE_EXPLANATION_CHARS;
   return {
-    html: renderPage(card, effects, abilities, cardById, indexable, gachaAppearances),
+    html: renderPage(card, effects, abilities, cardById, indexable, gachaAppearances, monsterMentions),
     report: { cardId: card.cardId, visible, explanation: explanationChars, indexable },
   };
 }
@@ -433,6 +436,9 @@ function buildAssistPages(options = {}) {
   const gachaAppearancesFor = typeof options.gachaAppearancesFor === 'function'
     ? options.gachaAppearancesFor
     : () => '';
+  const monsterMentionsFor = typeof options.monsterMentionsFor === 'function'
+    ? options.monsterMentionsFor
+    : () => '';
   const cardData = readJson(INPUTS.cards);
   const effectData = readJson(INPUTS.effects);
   const abilityData = readJson(INPUTS.abilities);
@@ -459,7 +465,7 @@ function buildAssistPages(options = {}) {
 
   for (const card of cards) {
     const effects = effectsByCard[card.cardId].effects;
-    const artifact = buildCardArtifact(card, effects, abilityData.abilities, cardById, gachaAppearancesFor(card.cardId));
+    const artifact = buildCardArtifact(card, effects, abilityData.abilities, cardById, gachaAppearancesFor(card.cardId), monsterMentionsFor(card.cardId));
     counts[writeIfChanged(`cards/${card.cardId}.html`, artifact.html, dryRun)]++;
     reports.push(artifact.report);
   }

@@ -6,6 +6,7 @@
     "20_assist.gs",
     "22_assist_status.gs",
     "23_assist_hidden.gs",
+    "24_assist_author.gs",
     "25_lmfdb_write.gs",
     "26_ability_capture.gs",
     "30_publish.gs",

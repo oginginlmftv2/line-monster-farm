@@ -9,6 +9,8 @@ const basics = require('./src/lib/monster-basics');
 const zukan = require('./src/lib/monster-zukan');
 const sale = require('./src/lib/monster-sale');
 const sitemapLastmod = require('./src/lib/sitemap-lastmod');
+const { hasAuthoredExplanation, contributorNames, renderByline } = require('./src/lib/byline');
+const { MAX_MONSTERS: MAX_MENTION_MONSTERS, findCardMentions } = require('./src/lib/card-mentions');
 const abilityParser = require('./src/lib/ability-parser');
 const { computeAbilityScores, createScorer: createAbilityScorer } = require('./src/lib/ability-score');
 const { recommendAbilities } = require('./src/lib/ability-recommend');
@@ -303,7 +305,7 @@ function renderBadgeRow({ aura, mon = '', limitedLabel = '', small = false, comp
 }
 
 // 縦型モンスターカード。モン類一覧の解説なし枠・詳細の「同じ血統のモンスター」で共有する。
-function renderMonCard({ href, image, name, aura, mon, subBlood, limitedLabel, indent = '        ', extraClass = '', attrs = '' }) {
+function renderMonCard({ href, image, name, aura, mon, subBlood, limitedLabel, indent = '        ', extraClass = '', attrs = '', meta = `副血統：${subBlood}` }) {
   const inner = `${indent}  `;
   const imgBlock = image
     ? `\n${inner}<div class="mon-card-img-wrap">\n${inner}  <img class="mon-card-img" src="${escapeHtml(image)}" alt="${escapeHtml(name)}" loading="lazy">${limitedLabel ? `\n${inner}  <span class="mon-card-limited">${escapeHtml(limitedLabel)}</span>` : ''}\n${inner}</div>`
@@ -312,7 +314,7 @@ function renderMonCard({ href, image, name, aura, mon, subBlood, limitedLabel, i
 ${inner}<div class="mon-card-info">
 ${inner}  <div class="mon-card-name">${escapeHtml(name)}</div>
 ${inner}  ${renderBadgeRow({ aura, mon, compact: true, indent: `${inner}  ` })}
-${inner}  <div class="mon-card-meta">副血統：${escapeHtml(subBlood)}</div>
+${inner}  <div class="mon-card-meta">${escapeHtml(meta)}</div>
 ${inner}</div>
 ${indent}</a>`;
 }
@@ -1268,48 +1270,11 @@ function breadcrumbJson(monster, context) {
   });
 }
 
-function hasAuthoredExplanation(entry) {
-  return Boolean(String(entry.author || '').trim() && String(entry.explanation || '').trim());
-}
-
-function formatJapaneseDate(value) {
-  const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!match) return '';
-  return `${match[1]}年${Number(match[2])}月${Number(match[3])}日`;
-}
-
-function relativeAuthorUrl(authorUrl) {
-  const value = String(authorUrl || '').trim();
-  if (!value) return '';
-  if (/^https?:\/\//.test(value)) return value;
-  return `${ROOT_PREFIX}${value.replace(/^\//, '')}`;
-}
-
 function absoluteAuthorUrl(authorUrl) {
   const value = String(authorUrl || '').trim();
   if (!value) return '';
   if (/^https?:\/\//.test(value)) return value;
   return `${SITE_URL}/${value.replace(/^\//, '')}`;
-}
-
-function renderByline(entry) {
-  if (!hasAuthoredExplanation(entry)) return '';
-  const authorUrl = relativeAuthorUrl(entry.authorUrl);
-  const author = authorUrl
-    ? `<a href="${escapeHtml(authorUrl)}">${escapeHtml(String(entry.author).trim())}</a>`
-    : escapeHtml(String(entry.author).trim());
-  const contributors = Array.isArray(entry.contributors)
-    ? entry.contributors.map(name => String(name || '').trim()).filter(Boolean)
-    : [];
-  const createdAt = formatJapaneseDate(entry.createdAt);
-  const updatedAt = formatJapaneseDate(entry.updatedAt);
-  const contributorText = contributors.length
-    ? `（加筆：${contributors.map(escapeHtml).join('・')}）`
-    : '';
-  const dateText = updatedAt
-    ? ` ／ ${createdAt ? `${createdAt} 公開・` : ''}${updatedAt} 更新`
-    : '';
-  return `<p class="byline">著者：${author}${contributorText}${dateText}</p>`;
 }
 
 function articleJson(monster, entry) {
@@ -1327,9 +1292,7 @@ function articleJson(monster, entry) {
     headline: `${monster.name}（${monster.blood}・${monster.mon}）`,
     author,
   };
-  const contributors = Array.isArray(entry.contributors)
-    ? entry.contributors.map(name => String(name || '').trim()).filter(Boolean)
-    : [];
+  const contributors = contributorNames(entry);
   if (contributors.length) {
     article.contributor = contributors.map(name => ({ '@type': 'Person', name }));
   }
@@ -1404,6 +1367,44 @@ function renderFormation(formation, context) {
 function isEmptyFormation(formation) {
   const cards = formation.cards || [];
   return cards.every(id => !id) && !formation.rental;
+}
+
+// カード詳細の「このカードの能力が登場するモンスター解説」（build-spec 12-6）。cardId → 節のHTML。
+// 解説の本文は転載せず、登場する能力の名前とリンクだけを出す。
+function createCardMentionRenderer(abilities, context) {
+  const mentions = findCardMentions(abilities, context.monsters.map(monster => {
+    const entry = context.editorialById.get(monster.id) || {};
+    return { id: monster.id, explanation: entry.explanation, releasedAt: entry.releasedAt };
+  }));
+  return cardId => {
+    const hits = mentions.get(cardId) || [];
+    if (!hits.length) return '';
+    const cards = hits.slice(0, MAX_MENTION_MONSTERS).map(({ id, names }) => {
+      const monster = context.monsterById.get(id);
+      const runtime = context.runtimeById.get(id);
+      const href = monster.url.replace(/^\//, '');
+      addLink(context, href);
+      return renderMonCard({
+        href: `../${href}`,
+        image: resolveImage(id, context, '../').url,
+        name: monster.name,
+        aura: runtime ? runtime.aura : monster.aura,
+        mon: monster.mon,
+        limitedLabel: limitedLabelOf(runtime || monster),
+        indent: '      ',
+        meta: names.join('・'),
+      });
+    }).join('\n');
+    const rest = hits.length - MAX_MENTION_MONSTERS;
+    return `
+  <section class="section assist-mentions">
+    <h2 class="section-title">このカードの能力が登場するモンスター解説</h2>
+    <div class="mon-card-grid">
+${cards}
+    </div>${rest > 0 ? `
+    <p class="assist-mentions-rest">ほか${rest}体の解説にも登場します。</p>` : ''}
+  </section>`;
+  };
 }
 
 function relatedMonsters(monster, context) {
@@ -1825,7 +1826,7 @@ function renderDetail(entry, context) {
   const nonEmptyFormations = (entry.formations || []).filter(formation => {
     return !isEmptyFormation(formation);
   });
-  const byline = renderByline(entry);
+  const byline = renderByline(entry, ROOT_PREFIX);
   const article = articleJson(monster, entry);
   const formations = nonEmptyFormations.length
     ? `
@@ -3613,6 +3614,7 @@ function main() {
     gachaAppearancesFor: cardId => renderGachaAppearances(
       publishedGachas(inputs.gachasJson), 'card', cardId, '../'
     ),
+    monsterMentionsFor: createCardMentionRenderer(readJson('src/data/assist-abilities.json').abilities, context),
   });
   const gachaBuild = buildGachaPages({
     root: REPO,
