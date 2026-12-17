@@ -1,0 +1,142 @@
+<style>
+  .asst-stats-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+  .asst-stats-table th,.asst-stats-table td{border-bottom:1px solid var(--line);padding:5px;text-align:left;vertical-align:top}
+  .asst-stats-table tr.changed td{background:#fff8e6}
+  .asst-stats-choice{display:block;margin:6px 0}
+</style>
+<script>
+// アシストカードのステータス（3項目）のスクショ取り込み。サーバー側は 27_assist_stats.gs。
+//   効果OCRタブ: 貼り付けたJSONに stats があれば、効果の候補といっしょに今の値と並べて見せ、効果とまとめて保存する
+//   ステータスをまとめて取り込む: ステータスだけのJSON（複数カード可）を確かめてから、全部書くか何も書かない
+// 貼り付けた内容はメモリだけに置く。確認は confirm() を使わずページの中で取る（アプリ内ブラウザは confirm() を出せない）。
+var ASST_STATS_KIND='lmf-assist-stats';
+var ASST_STATS_UI={text:'',payload:null,preview:null};
+function asstStatsText(stats){return stats&&stats.length?stats.map(function(row){return row.label+' '+row.value;}).join('／'):'（空）';}
+function asstStatsSame(left,right){return left.length===right.length&&left.every(function(row){return right.some(function(other){return other.label===row.label&&other.value===row.value;});});}
+
+// ---------------------------------------------------------------- 効果OCRタブ（1枚ぶん。ui_assist.html から呼ぶ）
+// 貼り付けたJSONの stats を検査して候補にする。stats が無いJSON（今までの形）は null
+function asstParsePastedStats(payload,card){
+  if(payload.stats===undefined)return null;
+  var level=String(payload.level||'').match(/^(\d+)\/(\d+)$/);
+  if(!level||level[1]!==level[2]||payload.limitBreak!==4)throw new Error('ステータスは、4凸でLvが最大のスクショから読んだものだけ取り込めます（Lv '+String(payload.level)+' / '+String(payload.limitBreak)+'凸）。');
+  if(!Array.isArray(payload.stats)||payload.stats.length!==3)throw new Error('ステータスは3件ちょうどです（初期親密度は入れません）。');
+  var seen={};
+  var stats=payload.stats.map(function(row){
+    var label=String(row&&row.label||'').trim(),value=String(row&&row.value||'').trim();
+    if(!label||!/^\+\d+(?:\.\d+)?%?$/.test(value))throw new Error('ステータスの値は +数値 か +数値% です: '+label+' '+value);
+    if(seen[label])throw new Error('ステータスの項目名が重複しています: '+label);
+    seen[label]=true;
+    if(label==='初期親密度')throw new Error('初期親密度は入れません。');
+    if(/^初期/.test(label)&&label!=='初期'+card.cardType)throw new Error('「'+label+'」がカードタイプ（'+card.cardType+'）と違います。');
+    return{label:label,value:value};
+  });
+  var current=card.stats||[];
+  // 空のカードはそのまま候補にし、登録済みと違うときは選ぶまで反映できない（choiceが空）
+  return{cardId:card.cardId,level:String(payload.level),stats:stats,choice:!current.length?'new':asstStatsSame(current,stats)?'keep':'',applied:false};
+}
+function asstPendingStats(){return ASST.pendingStats&&ASST.pendingStats.cardId===ASST.selectedId?ASST.pendingStats:null;}
+function asstStatsCompareTable(current,next){
+  var labels=next.map(function(row){return row.label;});
+  current.forEach(function(row){if(labels.indexOf(row.label)<0)labels.push(row.label);});
+  function valueOf(stats,label){var row=stats.filter(function(item){return item.label===label;})[0];return row?row.value:'—';}
+  return '<table class="asst-stats-table"><tr><th>項目</th><th>今の値</th><th>新しい値</th></tr>'+labels.map(function(label){
+    var before=valueOf(current,label),after=valueOf(next,label);
+    return '<tr'+(current.length&&before!==after?' class="changed"':'')+'><td>'+esc(label)+'</td><td>'+esc(before)+'</td><td>'+esc(after)+'</td></tr>';
+  }).join('')+'</table>';
+}
+function asstRenderStatsCandidate(){
+  var pending=asstPendingStats();if(!pending||pending.applied)return '';
+  var current=ASST.detail.card.stats||[],note;
+  if(!current.length)note='<p class="muted">今は空です。下の「効果編集へ反映」で、効果といっしょに入ります。</p>';
+  else if(asstStatsSame(current,pending.stats))note='<p class="muted">登録済みの値と同じです。ステータスは変わりません。</p>';
+  else note='<p>登録済みの値と違います。どちらにするか選んでください。</p>'+[['new','新しい値にする'],['keep','今の値のままにする']].map(function(item){
+    return '<label class="asst-stats-choice"><input type="radio" name="asst_statsChoice" value="'+item[0]+'"'+(pending.choice===item[0]?' checked':'')+'> '+item[1]+'</label>';}).join('');
+  return '<fieldset><legend>ステータス（Lv '+esc(pending.level)+'）</legend>'+asstStatsCompareTable(current,pending.stats)+note+'<p class="muted">読み違いがあれば、直したJSONを貼り直してください。</p>'+asstStatsDropButton()+'</fieldset>';
+}
+function asstStatsDropButton(){return '<button type="button" id="asst_btnDropStats">ステータスは取り込まない</button>';}
+function asstBindStatsCandidate(){
+  // 編集中の効果・候補は残したまま、ステータスだけを外す
+  if(el('asst_btnDropStats'))el('asst_btnDropStats').onclick=function(){
+    if(ASST.tab==='effects')ASST.detail.effects=asstCollectEffects(false);else asstCaptureOcrCandidateEdits();
+    ASST.pendingStats=null;asstRenderEditor();show('ステータスの取り込みをやめました。効果はそのままです。',false);
+  };
+  document.querySelectorAll('input[name="asst_statsChoice"]').forEach(function(input){input.onchange=function(){var pending=asstPendingStats();if(pending&&input.checked)pending.choice=input.value;};});
+}
+// 「効果編集へ反映」のとき。選んでいなければ止める。今の値のままなら候補を捨てる
+function asstApplyStatsCandidate(){
+  var pending=asstPendingStats();if(!pending)return;
+  if(!pending.choice)throw new Error('ステータスが登録済みの値と違います。「新しい値にする」か「今の値のままにする」を選んでください。');
+  if(pending.choice==='new')pending.applied=true;else ASST.pendingStats=null;
+}
+// 効果タブの上に出す、まだ保存していないステータス
+function asstRenderPendingStats(){
+  var pending=asstPendingStats();if(!pending||!pending.applied)return '';
+  return '<fieldset><legend>ステータス（未保存）</legend>'+asstStatsCompareTable(ASST.detail.card.stats||[],pending.stats)+'<p class="muted">下の「効果とステータスを保存」で、効果といっしょに保存します。</p>'+asstStatsDropButton()+'</fieldset>';
+}
+function asstSaveEffectsAndStats(effects){
+  var pending=asstPendingStats();
+  call('api_asstSaveEffectsAndStats',[{cardId:ASST.selectedId,version:ASST.detail.version,effects:effects,stats:pending.stats,overwriteStats:pending.choice==='new'}],function(result){
+    ASST.pendingStats=null;
+    asstOpenCard(ASST.selectedId,'効果 '+result.count+'件とステータス（'+asstStatsText(result.stats)+'）を保存しました。');
+  });
+}
+
+// ---------------------------------------------------------------- ステータスをまとめて取り込む
+function asstOpenStatsImport(text){
+  if(asstPendingStats()){show('保存していないステータスがあります。先に「効果とステータスを保存」を押すか、「ステータスは取り込まない」を押してください。',true);return;}
+  ASST.selectedId='';ASST.detail=null;ASST.audit.active=false;
+  ASST_STATS_UI={text:typeof text==='string'?text:'',payload:null,preview:null};
+  document.body.classList.add('editing');asstRenderList();asstRenderStatsImport();
+  if(ASST_STATS_UI.text)asstPreviewStatsImport();
+}
+function asstRenderStatsImport(){
+  var state=ASST_STATS_UI,preview=state.preview;
+  var html='<button class="mobile-back" id="asst_btnBackStats">← カード一覧</button><div class="message"></div><h2>ステータスをまとめて取り込む</h2>'+
+    '<p class="muted">スキル assist-effect-capture でスクショを読み、check-assist-effect-payload.js --emit が出した「ステータスだけ」のJSONを貼ります。何枚ぶんでもまとめて貼れます。保存は全部書くか、何も書かないかのどちらかです。変わるのはステータスだけです。</p>'+
+    '<div class="asstField wide"><textarea id="asst_statsPasteText" rows="8" placeholder=\'{"kind":"lmf-assist-stats","schemaVersion":1,"cards":[...]}\'>'+esc(state.text)+'</textarea></div>'+
+    '<p><button type="button" id="asst_btnStatsPreview"'+(APP_LOCAL_PREVIEW?' disabled':'')+'>確かめる</button> <span class="muted">まだ保存されません</span></p>';
+  if(preview)html+=asstRenderStatsPreview(preview);
+  el('asst_editor').innerHTML=html;
+  el('asst_btnBackStats').onclick=function(){document.body.classList.remove('editing');};
+  el('asst_btnStatsPreview').onclick=asstPreviewStatsImport;
+  if(el('asst_btnStatsImport'))el('asst_btnStatsImport').onclick=asstRunStatsImport;
+}
+function asstStatsImportCounts(results){var counts={added:0,changed:0,same:0};results.forEach(function(result){counts[result.kind]++;});return counts;}
+function asstRenderStatsPreview(preview){
+  var labels={added:'新規',changed:'上書き',same:'変化なし'},counts=asstStatsImportCounts(preview.results),writes=counts.added+counts.changed;
+  var html='<h3>新規 '+counts.added+'枚 / 上書き '+counts.changed+'枚 / 変化なし '+counts.same+'枚</h3>'+
+    '<table class="asst-stats-table"><tr><th>判定</th><th>カード</th><th>今の値</th><th>新しい値</th></tr>'+preview.results.map(function(result){
+      return '<tr'+(result.kind==='changed'?' class="changed"':'')+'><td>'+labels[result.kind]+'</td><td>'+esc(result.name)+'（'+esc(result.rarity)+' / '+esc(result.cardType)+'）<div class="muted">'+esc(result.cardId)+'</div></td><td>'+esc(asstStatsText(result.current))+'</td><td>'+esc(asstStatsText(result.next))+
+        result.warnings.map(function(warning){return '<div class="warnbox">要確認: '+esc(warning)+'</div>';}).join('')+'</td></tr>';
+    }).join('')+'</table>';
+  if(preview.empty.length)html+='<p class="muted">取り込んだあともステータスが空のカード '+preview.empty.length+'枚: '+esc(preview.empty.map(function(card){return card.name+'（'+card.rarity+'）';}).join('、'))+'</p>';
+  if(!writes)return html+'<p>保存するものはありません（全部、登録済みの値と同じです）。</p>';
+  if(counts.changed)html+='<label class="asst-stats-choice"><input type="checkbox" id="asst_statsOverwrite"> 登録済みの '+counts.changed+'枚を、新しい値で上書きする</label>';
+  return html+'<div class="actions"><label><input type="checkbox" id="asst_statsConfirmed"> スクショと全部見比べた</label><button type="button" class="primary" id="asst_btnStatsImport">'+writes+'枚のステータスを保存</button></div>';
+}
+function asstPreviewStatsImport(){
+  var state=ASST_STATS_UI;state.text=el('asst_statsPasteText').value.trim();state.payload=null;state.preview=null;
+  try{
+    if(!state.text)throw new Error('JSONを貼り付けてください。');
+    var payload;try{payload=JSON.parse(state.text);}catch(error){throw new Error('JSONとして読めません: '+error.message);}
+    if(!payload||payload.kind!==ASST_STATS_KIND)throw new Error(payload&&payload.effects?'効果つきのJSONです。カードを開いて「効果OCR」タブに貼ってください。':'ステータスだけのJSONではありません（kind: '+ASST_STATS_KIND+'）。');
+    state.payload=payload;
+  }catch(error){asstRenderStatsImport();show(error.message,true);return;}
+  asstRenderStatsImport();
+  call('api_asstPreviewStats',[state.payload],function(result){state.preview=result;asstRenderStatsImport();show(result.results.length+'枚を確かめました。今の値と新しい値を見比べてください。',false);});
+}
+function asstRunStatsImport(){
+  var state=ASST_STATS_UI,preview=state.preview;if(!preview)return;
+  if(el('asst_statsPasteText').value.trim()!==state.text){show('貼り付け欄が変わっています。もう一度「確かめる」を押してください。',true);return;}
+  var changed=asstStatsImportCounts(preview.results).changed;
+  if(changed&&!el('asst_statsOverwrite').checked){show('登録済みの '+changed+'枚を上書きしてよければ、チェックを入れてください。上書きしないカードは、JSONから外して貼り直してください。',true);return;}
+  if(!el('asst_statsConfirmed').checked){show('スクショと見比べて、「スクショと全部見比べた」にチェックを入れてください。',true);return;}
+  var expected={};preview.results.forEach(function(result){expected[result.cardId]=result.version;});
+  call('api_asstImportStats',[{kind:state.payload.kind,schemaVersion:state.payload.schemaVersion,cards:state.payload.cards,expected:expected,overwrite:changed>0}],function(result){
+    ASST_STATS_UI={text:'',payload:null,preview:null};asstRenderStatsImport();
+    show('保存しました（新規 '+result.counts.added+'枚・上書き '+result.counts.changed+'枚・変化なし '+result.counts.same+'枚）。サイトには公開タブの「アシストを公開」で反映されます。',false);
+  });
+}
+el('asst_btnImportStats').onclick=function(){asstOpenStatsImport();};
+</script>

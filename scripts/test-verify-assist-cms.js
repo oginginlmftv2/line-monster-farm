@@ -353,6 +353,19 @@ expectFailure('能力取り込みAPIのScriptLockを外すと拒否', root => {
   breakCaptureSource(root, '_cms/gas/26_ability_capture.gs', 'var lock = asstAcquireScriptLock_();', 'var lock = null;');
 }, /ScriptLock/);
 
+expectFailure('ステータスのまとめて保存から上書き確認を外すと拒否', root => {
+  breakCaptureSource(root, '_cms/gas/27_assist_stats.gs', 'if (changed.length && payload.overwrite !== true) {', 'if (false) {');
+}, /ステータス取り込み/);
+expectFailure('ステータス取り込みの最大Lv限定を外すと拒否', root => {
+  breakCaptureSource(root, '_cms/gas/27_assist_stats.gs', '    asstStatsAssertMaxLevel_(entry, label);\n', '');
+}, /ステータス取り込み/);
+expectFailure('効果だけが保存されるのを止める確認を外すと拒否', root => {
+  breakCaptureSource(root, '_cms/gas/ui_assist.html', 'if(pending&&!pending.applied)throw new Error', 'if(false)throw new Error');
+}, /ステータス取り込み/);
+expectFailure('ステータス保存のScriptLockを外すと拒否', root => {
+  breakCaptureSource(root, '_cms/gas/27_assist_stats.gs', 'var lock = asstAcquireScriptLock_();', 'var lock = null;');
+}, /ScriptLock/);
+
 expectFailure('紐付け解除APIでstatusを書き換えると拒否', root => {
   const file = path.join(root, '_cms/gas/22_assist_status.gs');
   const source = fs.readFileSync(file, 'utf8');

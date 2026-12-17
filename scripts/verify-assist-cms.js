@@ -23,6 +23,8 @@ const SUPPORT_FILES = {
   authorGas: '_cms/gas/24_assist_author.gs',
   captureGas: '_cms/gas/26_ability_capture.gs',
   captureHtml: '_cms/gas/ui_ability_capture.html',
+  statsGas: '_cms/gas/27_assist_stats.gs',
+  statsHtml: '_cms/gas/ui_assist_stats.html',
   setupGas: '_cms/gas/40_setup.gs',
   shell: '_cms/gas/index.html',
   commonHtml: '_cms/gas/ui_common.html',
@@ -143,11 +145,13 @@ function validateRoot(root) {
   const authorGas = read(root, SUPPORT_FILES.authorGas);
   const captureGas = read(root, SUPPORT_FILES.captureGas);
   const captureHtml = read(root, SUPPORT_FILES.captureHtml);
+  const statsGas = read(root, SUPPORT_FILES.statsGas);
+  const statsHtml = read(root, SUPPORT_FILES.statsHtml);
   const setupGas = read(root, SUPPORT_FILES.setupGas);
   const shell = read(root, SUPPORT_FILES.shell);
   const commonHtml = read(root, SUPPORT_FILES.commonHtml);
   const monsterHtml = read(root, SUPPORT_FILES.monsterHtml);
-  const allAssistGas = `${core}\n${gas}\n${lmfdbWriteGas}\n${statusGas}\n${hiddenGas}\n${authorGas}\n${captureGas}\n${setupGas}`;
+  const allAssistGas = `${core}\n${gas}\n${lmfdbWriteGas}\n${statusGas}\n${hiddenGas}\n${authorGas}\n${captureGas}\n${statsGas}\n${setupGas}`;
   const assistPageBuilder = read(root, ASSIST_PAGE_BUILDER);
   const lmfdbWriteSafetyTest = read(root, LMFDB_WRITE_SAFETY_TEST);
   const cardCreateApiTest = read(root, CARD_CREATE_API_TEST);
@@ -220,6 +224,7 @@ function validateRoot(root) {
     'api_asstCreateAbilityFromExternalCandidate', 'api_asstSetExternalCandidateDisposition',
     'api_asstCreateAbilitiesFromExternalCandidates', 'api_asstReorderCardAbilities', 'api_asstSetAbilityStatuses',
     'api_asstUnlinkAbility', 'api_asstAuthorNames', 'setup5_upgradeAssistCardAuthorColumns',
+    'api_asstPreviewStats', 'api_asstImportStats', 'api_asstSaveEffectsAndStats',
   ]) {
     if (!new RegExp(`function\\s+${fn}\\s*\\(`).test(allAssistGas)) issues.push(`必須関数がない: ${fn}`);
   }
@@ -572,10 +577,32 @@ function validateRoot(root) {
       !/include_\('ui_ability_capture'\)/.test(shell)) {
     issues.push('能力スクショ取り込みの判定再計算・draft追加・本文不変・補償・読取専用プレビュー・lMfDB二重候補防止・画面の照合確認が不足');
   }
+  // ステータス取り込み（P-014）: 全件を検査してから全部書くか何も書かない。書くのはstatsと保存の記録だけ。
+  // 登録済みの値は確認なしに上書きせず、効果とステータスは1回の保存でいっしょに書く
+  const statsImportBlock = functionBlock(statsGas, 'api_asstImportStats');
+  const statsPreviewBlock = functionBlock(statsGas, 'api_asstPreviewStats');
+  const statsSaveBlock = functionBlock(statsGas, 'api_asstSaveEffectsAndStats');
+  if (!/ASST_STATS_WRITE_KEYS = \['statsJson', 'version', 'updatedAt', 'updatedBy'\]/.test(statsGas) ||
+      !/asstStatsEvaluate_\(payload, rows\)/.test(statsImportBlock) ||
+      !/changed\.length && payload\.overwrite !== true/.test(statsImportBlock) ||
+      !/expected\[result\.cardId\]/.test(statsImportBlock) ||
+      !/asstStatsAssertMaxLevel_\(entry, label\)/.test(functionBlock(statsGas, 'asstStatsEvaluate_')) ||
+      !/asstStatsRestore_\(user, restore, error\)/.test(functionBlock(statsGas, 'asstStatsWriteRows_')) ||
+      /asstAcquireScriptLock_|setValue|appendRow|asstStatsWriteRows_/.test(statsPreviewBlock) ||
+      !/current\.length && !same && payload\.overwriteStats !== true/.test(statsSaveBlock) ||
+      !/asstEffectSheetValues_\(user, cardId, payload\.effects\)/.test(statsSaveBlock) ||
+      !/asstEffectSheetValues_\(user, cardId, effects\)/.test(functionBlock(gas, 'api_asstSaveEffects')) ||
+      !/pending&&!pending\.applied\)throw new Error/.test(functionBlock(html, 'asstSaveEffects')) ||
+      !/asst_statsConfirmed'\)\.checked/.test(statsHtml) || !/asst_statsOverwrite'\)\.checked/.test(statsHtml) ||
+      !/id="asst_btnImportStats"/.test(html) ||
+      !/include_\('ui_assist_stats'\)/.test(shell)) {
+    issues.push('ステータス取り込みの全件検査・上書き確認・最大Lv限定・復旧・効果との同時保存の境界が不足');
+  }
   const assistLockFunctions = [
     ['api_asstUploadCardImage', gas], ['api_asstCreateCard', gas], ['api_asstSaveCard', gas], ['api_asstSaveEffects', gas],
     ['api_asstSaveAbility', gas], ['api_asstReorderCardAbilities', gas], ['api_asstSetAbilityStatuses', statusGas],
     ['api_asstUnlinkAbility', statusGas], ['api_asstApplyAbilityCapture', captureGas],
+    ['api_asstImportStats', statsGas], ['api_asstSaveEffectsAndStats', statsGas],
     ['api_asstCreateAbilityFromExternalCandidate', lmfdbWriteGas],
     ['api_asstCreateAbilitiesFromExternalCandidates', lmfdbWriteGas],
     ['api_asstSetExternalCandidateDisposition', lmfdbWriteGas], ['api_asstPublish', publishGas],

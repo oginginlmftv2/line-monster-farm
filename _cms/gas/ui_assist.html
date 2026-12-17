@@ -14,7 +14,7 @@
 #asst_editor .asst-audit-quick{padding:10px 12px;border:1px dashed var(--line);border-radius:8px}
 #asst_editor .asst-audit-quick p{flex:1 1 100%;margin:0}
 @media(max-width:860px){#asst_editor .asst-audit-page .grid,#asst_editor .asst-audit-detail .grid{grid-template-columns:minmax(0,1fr)}}
-</style><section class="domain-panel" id="asst_root"><div class="domain-tools"><span id="asst_summary">読み込み中…</span><button id="asst_btnExternalAbilityAudit">外部能力DBを確認</button><button id="asst_btnAbilitySearch">能力ID検索</button><button id="asst_btnExport" disabled>3DBを検証・export</button></div><main>
+</style><section class="domain-panel" id="asst_root"><div class="domain-tools"><span id="asst_summary">読み込み中…</span><button id="asst_btnExternalAbilityAudit">外部能力DBを確認</button><button id="asst_btnImportStats">ステータスをまとめて取り込む</button><button id="asst_btnAbilitySearch">能力ID検索</button><button id="asst_btnExport" disabled>3DBを検証・export</button></div><main>
   <aside class="panel sidebar">
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px">
       <button class="primary" id="asst_btnCreateCard" disabled>＋ 新規カード</button><span id="asst_createHint" class="muted">読み込み完了後に使用できます</span>
@@ -37,7 +37,7 @@
 </section><script>
 'use strict';
 var APP_LOCAL_PREVIEW=typeof google==='undefined';
-var ASST = { cards:[], selectedId:'', detail:null, abilityOrder:null, abilityStatusEdits:null, abilitySaving:false, tab:'card', busy:false, ability:null, abilityVersion:0, ocrConfigured:false, imageUploadConfigured:false, pendingCardImage:null, ocrFiles:[], ocrCandidates:[], localCardsDoc:null, localEffectsDoc:null,
+var ASST = { cards:[], selectedId:'', detail:null, abilityOrder:null, abilityStatusEdits:null, abilitySaving:false, tab:'card', busy:false, ability:null, abilityVersion:0, ocrConfigured:false, imageUploadConfigured:false, pendingCardImage:null, ocrFiles:[], ocrCandidates:[], pendingStats:null, localCardsDoc:null, localEffectsDoc:null,
   audit:{active:false,externalSha:null,expectedAbilitiesVersion:null,response:null,error:null,loading:false,showProcessed:false,requestedPage:1,fetchedPages:0,query:'',queryInput:'',viewPage:1,pending:[],pendingSeq:0,batch:null,messageTimer:null,detailIndex:null,detailDraftIndex:null,detailDraft:null,selected:{},lastOperation:null,foldOpen:false,tab:'card_match_candidate'} };
 var ASST_RATING_FIELDS=[['ikusei','総合力育成'],['karyo','火力'],['battle','バトル性能'],['ta','他オーラモン類']];
 
@@ -616,6 +616,8 @@ function asstCreateCard(){
   }catch(error){show(error.message,true);}
 }
 function asstOpenCard(cardId,openedMessage){
+  // 保存前のステータスは、カードを開き直すと効果の候補といっしょに消える。黙って消さずに伝える
+  if(ASST.pendingStats){openedMessage=(openedMessage?openedMessage+' ':'')+'保存していなかった取り込みのステータスは破棄しました。必要なら貼り直してください。';ASST.pendingStats=null;}
   ASST.selectedId=cardId; ASST.tab='card'; ASST.pendingCardImage=null;ASST.ocrFiles=[];ASST.ocrCandidates=[];ASST.abilityOrder=null;ASST.abilityStatusEdits=null;ASST.abilitySaving=false;asstRenderList();
   if(APP_LOCAL_PREVIEW){var card=ASST.localCardsDoc.cards.find(function(item){return item.cardId===cardId;}),group=ASST.localEffectsDoc.cards[cardId];ASST.detail={card:card,version:1,effects:group.effects||[],abilities:[]};document.body.classList.add('editing');asstRenderEditor();return;}
   call('api_asstGetCard',[cardId],function(detail){ ASST.detail=detail; document.body.classList.add('editing'); asstRenderEditor();if(openedMessage)show(openedMessage,false); });
@@ -644,6 +646,7 @@ function asstRenderEditor(){
   if(el('asst_ocrFiles'))asstBindEffectOcr();
   if(el('asst_capturePasteText'))asstBindAbilityCapture();
   asstBindAbilityRows();
+  if(asstPendingStats())asstBindStatsCandidate();
 }
 function asstOptionList(values,selected,blank){ return (blank?'<option value="">—</option>':'')+values.map(function(value){ return '<option value="'+esc(value)+'"'+(value===selected?' selected':'')+'>'+esc(cmsLabel(value))+'</option>'; }).join(''); }
 function asstRenderCardForm(d){
@@ -757,6 +760,7 @@ function asstCollectFormations(){
 }
 function asstSaveCard(){
   try{
+    if(ASST.pendingStats)throw new Error('取り込んだステータスと効果がまだ保存されていません。先に効果タブの「効果とステータスを保存」を押すか、「ステータスは取り込まない」を押してください。');
     var c=ASST.detail.card;
     var card={cardId:c.cardId,name:el('asst_f_name').value,rarity:el('asst_f_rarity').value,aura:el('asst_f_aura').value,
       cardType:el('asst_f_cardType').value,monType:el('asst_f_monType').value||null,image:el('asst_f_image').value,
@@ -791,8 +795,8 @@ function asstEffectRow(effect,index){
     asstEffectConditionFields(effect,index)+'</div>'+
     '<button type="button" data-effect-up>↑ 上へ</button> <button type="button" data-effect-down>↓ 下へ</button> <button type="button" data-effect-remove>削除</button></fieldset>';
 }
-function asstRenderEffectsForm(d){ return '<p class="muted">effectIdは変更不可、sortOrderは表示順から自動設定します。一致時限定効果は0/1フラグと一致条件（AND / OR）で記録します。</p><div id="asst_effectRows">'+d.effects.map(asstEffectRow).join('')+'</div><button type="button" id="asst_btnAddEffect">効果を追加</button>'+
-  '<div class="actions"><button class="primary" id="asst_btnSaveEffects"'+(APP_LOCAL_PREVIEW?' disabled':'')+'>効果を保存</button><span class="muted">0件で保存するとdraftになります</span></div>'; }
+function asstRenderEffectsForm(d){ return '<p class="muted">effectIdは変更不可、sortOrderは表示順から自動設定します。一致時限定効果は0/1フラグと一致条件（AND / OR）で記録します。</p>'+asstRenderPendingStats()+'<div id="asst_effectRows">'+d.effects.map(asstEffectRow).join('')+'</div><button type="button" id="asst_btnAddEffect">効果を追加</button>'+
+  '<div class="actions"><button class="primary" id="asst_btnSaveEffects"'+(APP_LOCAL_PREVIEW?' disabled':'')+'>'+(asstPendingStats()&&asstPendingStats().applied?'効果とステータスを保存':'効果を保存')+'</button><span class="muted">0件で保存するとdraftになります</span></div>'; }
 function asstCollectEffects(validate){
   return Array.from(document.querySelectorAll('[data-effect-row]')).map(function(row,index){
     var conditional=row.querySelector('[data-effect-conditional]').value==='1'?1:0;
@@ -819,7 +823,10 @@ function asstBindEffectsForm(){
     row.querySelector('[data-effect-remove]').onclick=function(){var effects=asstCollectEffects(false);effects.splice(index,1);asstRerenderEffects(effects);};
   });
 }
-function asstSaveEffects(){ try{ var effects=asstCollectEffects(true);call('api_asstSaveEffects',[{cardId:ASST.selectedId,effects:effects}],function(){show('効果を保存しました。',false);asstOpenCard(ASST.selectedId);});}catch(error){show(error.message,true);} }
+function asstSaveEffects(){ try{ var effects=asstCollectEffects(true),pending=asstPendingStats();
+  if(pending&&!pending.applied)throw new Error('効果OCRタブに、まだ反映していないステータスがあります。「効果編集へ反映」を押すか、「ステータスは取り込まない」を押してください。');
+  if(pending){asstSaveEffectsAndStats(effects);return;}
+  call('api_asstSaveEffects',[{cardId:ASST.selectedId,effects:effects}],function(){show('効果を保存しました。',false);asstOpenCard(ASST.selectedId);});}catch(error){show(error.message,true);} }
 // OCRテキスト正規化規則の正は scripts/assist-effect-ocr.js。両実装を同時に更新する。
 function asstOcrNormalizeText(value){var input=String(value||''),usedCharacters=new Set(Array.from(input)),protectedCharacters=new Map(),privateUseCodePoint=0xe000;function nextPlaceholder(){while(privateUseCodePoint<=0x10fffd){if(privateUseCodePoint===0xf900)privateUseCodePoint=0xf0000;if(privateUseCodePoint===0xffffe)privateUseCodePoint=0x100000;var placeholder=String.fromCodePoint(privateUseCodePoint);privateUseCodePoint+=1;if(usedCharacters.has(placeholder))continue;usedCharacters.add(placeholder);return placeholder;}throw new Error('OCR正規化の一時文字を確保できません');}var protectedText=Array.from(input,function(character){if(!/[（）Ⅰ-Ⅹⅰ-ⅹ]/u.test(character))return character;if(!protectedCharacters.has(character))protectedCharacters.set(character,nextPlaceholder());return protectedCharacters.get(character);}).join(''),restoredCharacters=new Map(Array.from(protectedCharacters,function(entry){return[entry[1],entry[0]];}));return Array.from(protectedText.normalize('NFKC').replace(/[\t\u00a0]+/g,' ').replace(/\s+/g,' ').trim(),function(character){return restoredCharacters.get(character)||character;}).join('');}
 function asstOcrSanitizeText(value){return asstOcrNormalizeText(value).replace(/[|｜]/g,'Ⅱ').replace(/MAX↑/g,'').replace(/^•\s*/,'').replace(/III/g,'Ⅲ').replace(/II/g,'Ⅱ').replace(/\(/g,'（').replace(/\)/g,'）').replace(/、 +/g,'、').replace(/ +（/g,'（');}
@@ -920,14 +927,14 @@ function asstOcrMergeCandidates(groups){
 function asstRenderEffectOcr(){
   var status=APP_LOCAL_PREVIEW?'ローカル画面確認：OCR実行はGAS版で行います':ASST.ocrConfigured?'Google Cloud Vision接続設定済み':'未設定：Script PropertiesへGOOGLE_CLOUD_VISION_API_KEYが必要';
   return '<h2>アシスト効果OCR</h2><p class="muted">画像とOCR候補はこの画面を開いている間だけブラウザ内に保持します。Driveやスプレッドシートには保存せず、ページの再読み込み・カード切替・候補破棄で消えます。</p><div class="message show">'+esc(status)+'</div>'+
-    '<fieldset><legend>候補JSONを貼り付け（Claude読取）</legend><p class="muted">スクショをClaudeのスキル assist-effect-capture で読み取り、scripts/check-assist-effect-payload.js の --emit が出したJSONを貼ります。貼り付けただけでは保存されず、下のOCR候補と同じ確認・反映・保存の手順を通ります。</p>'+
+    '<fieldset><legend>候補JSONを貼り付け（Claude読取）</legend><p class="muted">スクショをClaudeのスキル assist-effect-capture で読み取り、scripts/check-assist-effect-payload.js の --emit が出したJSONを貼ります。貼り付けただけでは保存されず、下のOCR候補と同じ確認・反映・保存の手順を通ります。ステータスも入ったJSONなら、今の値と並べて出し、効果といっしょに保存します。</p>'+
     '<div class="asstField wide"><textarea id="asst_ocrPasteText" rows="6" placeholder=\'{"schemaVersion":1,"cardId":"'+esc(ASST.selectedId)+'","effects":[...]}\'></textarea></div><p><button type="button" id="asst_btnPasteOcrJson">貼り付けたJSONを候補にする</button> <span class="muted">表示中の候補は置き換わります</span></p></fieldset>'+
     '<div class="asstField"><label>スクロール画像（JPEG / PNG / WebP、複数可、1枚8MB以下）</label><input id="asst_ocrFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple></div>'+
     '<div id="asst_ocrPreviews">'+ASST.ocrFiles.map(function(file){return '<figure style="display:inline-block;margin:10px 10px 10px 0"><img src="'+file.dataUrl+'" alt="'+esc(file.name)+'" style="max-width:180px;max-height:260px;display:block"><figcaption class="muted">'+esc(file.name)+'</figcaption></figure>';}).join('')+'</div>'+
     '<p><button type="button" class="primary" id="asst_btnRunOcr"'+(!ASST.ocrConfigured||!ASST.ocrFiles.length?' disabled':'')+'>選択画像をOCR</button> <button type="button" id="asst_btnOcrDemo">既存効果で画面を試す</button></p>'+
-    '<div id="asst_ocrCandidates">'+(ASST.ocrCandidates.length?ASST.ocrCandidates.map(asstRenderOcrCandidate).join(''):'<div class="empty">画像を選択してOCRを実行してください。</div>')+'</div>'+
+    asstRenderStatsCandidate()+'<div id="asst_ocrCandidates">'+(ASST.ocrCandidates.length?ASST.ocrCandidates.map(asstRenderOcrCandidate).join(''):'<div class="empty">画像を選択してOCRを実行してください。</div>')+'</div>'+
     '<div class="asst-ocr-actions"><button type="button" id="asst_btnAddOcrCandidate">候補を追加</button><span class="muted">OCRで拾えなかった効果を手で足せます</span></div>'+
-    (ASST.ocrCandidates.length?'<fieldset><legend>原画像確認</legend><label><input type="checkbox" id="asst_ocrSourceConfirmed"> 表示中の原画像と全候補の文字・背景・解放段階・発動条件を照合しました</label><p class="muted">チェック後に効果編集へ反映できます。未反映の候補はブラウザを閉じると破棄されます。</p></fieldset><div class="actions"><button type="button" class="primary" id="asst_btnApplyOcr">効果編集へ反映（未保存）</button><button type="button" id="asst_btnDiscardOcr">候補を破棄</button><span class="muted">反映後に効果タブで再確認・保存</span></div>':'');
+    (ASST.ocrCandidates.length?'<fieldset><legend>原画像確認</legend><label><input type="checkbox" id="asst_ocrSourceConfirmed"> 表示中の原画像と全候補の文字・背景・解放段階・発動条件'+(asstPendingStats()?'・ステータス':'')+'を照合しました</label><p class="muted">チェック後に効果編集へ反映できます。未反映の候補はブラウザを閉じると破棄されます。</p></fieldset><div class="actions"><button type="button" class="primary" id="asst_btnApplyOcr">効果編集へ反映（未保存）</button><button type="button" id="asst_btnDiscardOcr">候補を破棄</button><span class="muted">反映後に効果タブで再確認・保存</span></div>':'');
 }
 function asstRenderOcrCandidate(candidate,index){
   var types=candidate.activationConditions?(candidate.activationConditions.expression.operands||[candidate.activationConditions.expression]).map(function(item){return item.type;}):[];
@@ -960,7 +967,7 @@ function asstBindEffectOcr(){
   if(el('asst_btnRunOcr'))el('asst_btnRunOcr').onclick=asstRunEffectOcr;
   if(el('asst_btnAddOcrCandidate'))el('asst_btnAddOcrCandidate').onclick=asstAddOcrCandidate;
   if(el('asst_btnApplyOcr'))el('asst_btnApplyOcr').onclick=asstApplyOcrCandidates;
-  if(el('asst_btnDiscardOcr'))el('asst_btnDiscardOcr').onclick=function(){if(!confirm('表示中のOCR候補を破棄しますか？'))return;ASST.ocrFiles=[];ASST.ocrCandidates=[];asstRenderEditor();show('OCR候補を破棄しました。',false);};
+  if(el('asst_btnDiscardOcr'))el('asst_btnDiscardOcr').onclick=function(){if(!confirm('表示中のOCR候補を破棄しますか？'))return;ASST.ocrFiles=[];ASST.ocrCandidates=[];ASST.pendingStats=null;asstRenderEditor();show('OCR候補を破棄しました。',false);};
 }
 // 削除・確認済み操作で再描画するため、検査せずに画面の編集内容を候補へ書き戻す。
 function asstCaptureOcrCandidateEdits(){
@@ -1017,13 +1024,16 @@ function asstParseOcrPastePayload(text,cardId){
       sourceScreenshots:sources.length?sources:['読取JSON'],issues:[],resolvedIssues:[]};
   });
 }
+// ステータスだけのJSONは「ステータスをまとめて取り込む」へ回す。読めないJSONの案内は asstParseOcrPastePayload が出す
+function asstIsStatsOnlyJson(text){try{var payload=JSON.parse(text);return Boolean(payload&&payload.kind===ASST_STATS_KIND);}catch(error){return false;}}
 function asstPasteOcrJson(){
   try{
     var text=el('asst_ocrPasteText').value.trim();if(!text)throw new Error('JSONを貼り付けてください。');
-    var candidates=asstParseOcrPastePayload(text,ASST.selectedId);
+    if(asstIsStatsOnlyJson(text)){asstOpenStatsImport(text);return;}
+    var candidates=asstParseOcrPastePayload(text,ASST.selectedId),pendingStats=asstParsePastedStats(JSON.parse(text),ASST.detail.card);
     if(ASST.ocrCandidates.length&&!confirm('表示中のOCR候補 '+ASST.ocrCandidates.length+'件を、貼り付けたJSONの '+candidates.length+'件で置き換えますか？'))return;
-    ASST.ocrFiles=[];ASST.ocrCandidates=candidates;asstRenderEditor();
-    show('読取JSONから候補 '+candidates.length+'件を作成しました。原画像と照合してから効果編集へ反映してください。',false);
+    ASST.ocrFiles=[];ASST.ocrCandidates=candidates;ASST.pendingStats=pendingStats;asstRenderEditor();
+    show('読取JSONから候補 '+candidates.length+'件'+(pendingStats?'とステータス':'')+'を作成しました。原画像と照合してから効果編集へ反映してください。',false);
   }catch(error){show(error.message,true);}
 }
 function asstAddOcrCandidate(){
@@ -1066,7 +1076,7 @@ function asstOcrConditionsToEffect(activation){
   if(!activation)return null;var expression=activation.expression,types=(expression.operands||[expression]).map(function(item){return item.type;});
   return types.length?{operator:expression.operator||'and',types:types}:null;
 }
-function asstApplyOcrCandidates(){try{if(!el('asst_ocrSourceConfirmed').checked)throw new Error('原画像と全候補を照合し、確認チェックを入れてください。');var candidates=asstCollectOcrCandidates();if(candidates.some(function(candidate){return candidate.issues&&candidate.issues.length;}))throw new Error('要確認項目が残っています。背景・発動条件・OCR文字列を原画像と照合してください。');if(!confirm('照合済みOCR候補 '+candidates.length+'件を効果編集へ反映します。まだ保存はされません。'))return;var existing=ASST.detail.effects.slice(),used={};var effects=candidates.map(function(candidate,index){var match=existing.find(function(effect){return !used[effect.effectId]&&asstOcrComparisonKey(effect.name)===asstOcrComparisonKey(candidate.name);});var id;if(match){id=match.effectId;used[id]=true;}else{id=asstNextEffectId(existing.concat(Object.keys(used).map(function(key){return{effectId:key};})));used[id]=true;}return{effectId:id,name:candidate.name,description:candidate.description,unlockRank:candidate.unlockRank,sortOrder:index+1,conditional:candidate.activationScope==='conditional'?1:0,conditions:asstOcrConditionsToEffect(candidate.activationConditions)};});ASST.detail.effects=effects;ASST.ocrFiles=[];ASST.ocrCandidates=[];ASST.tab='effects';asstRenderEditor();show('照合済みOCR候補を効果編集へ反映しました。内容確認後に保存してください。',false);}catch(error){show(error.message,true);}}
+function asstApplyOcrCandidates(){try{if(!el('asst_ocrSourceConfirmed').checked)throw new Error('原画像と全候補を照合し、確認チェックを入れてください。');var candidates=asstCollectOcrCandidates();if(candidates.some(function(candidate){return candidate.issues&&candidate.issues.length;}))throw new Error('要確認項目が残っています。背景・発動条件・OCR文字列を原画像と照合してください。');asstApplyStatsCandidate();var existing=ASST.detail.effects.slice(),used={};var effects=candidates.map(function(candidate,index){var match=existing.find(function(effect){return !used[effect.effectId]&&asstOcrComparisonKey(effect.name)===asstOcrComparisonKey(candidate.name);});var id;if(match){id=match.effectId;used[id]=true;}else{id=asstNextEffectId(existing.concat(Object.keys(used).map(function(key){return{effectId:key};})));used[id]=true;}return{effectId:id,name:candidate.name,description:candidate.description,unlockRank:candidate.unlockRank,sortOrder:index+1,conditional:candidate.activationScope==='conditional'?1:0,conditions:asstOcrConditionsToEffect(candidate.activationConditions)};});ASST.detail.effects=effects;ASST.ocrFiles=[];ASST.ocrCandidates=[];ASST.tab='effects';asstRenderEditor();show('照合済みOCR候補を効果編集へ反映しました。内容確認後に「'+(ASST.pendingStats?'効果とステータスを保存':'効果を保存')+'」を押してください。',false);}catch(error){show(error.message,true);}}
 function asstAbilityOrder(d){
   if(!ASST.abilityOrder||ASST.abilityOrder.cardId!==ASST.selectedId)ASST.abilityOrder={cardId:ASST.selectedId,abilityIds:d.abilities.map(function(a){return a.abilityId;})};
   return ASST.abilityOrder;

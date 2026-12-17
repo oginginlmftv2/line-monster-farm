@@ -1641,25 +1641,7 @@ function api_asstSaveEffects(payload) {
   var lock = asstAcquireScriptLock_();
   try {
     if (!asstRows_(ASST_SHEET_CARDS).some(function (row) { return row.cardId === cardId; })) throw new Error('未知cardIdです。');
-    if (!Array.isArray(effects)) throw new Error('effectsは配列です。');
-    var group = { status: effects.length ? 'verified' : 'draft', effects: effects };
-    var testDocs = asstBuildDocuments_();
-    testDocs.effects.cards[cardId] = group;
-    var issues = asstValidateDocuments_(testDocs.cards, testDocs.effects, testDocs.abilities)
-      .filter(function (issue) { return issue.indexOf(cardId) >= 0 || effects.some(function (effect) { return issue.indexOf(effect.effectId) >= 0; }); });
-    if (issues.length) throw new Error('効果検査FAIL: ' + issues.join(' / '));
-    var oldRows = asstRows_(ASST_SHEET_EFFECTS).filter(function (row) { return row.cardId !== cardId; });
-    var timestamp = nowIso_();
-    var replacement = effects.length ? effects.map(function (effect) {
-      var activation = asstNormalizeEffectConditions_(effect.conditional, effect.conditions, effect.effectId);
-      return [cardId, effect.effectId, effect.name, effect.description,
-        effect.unlockRank, effect.sortOrder, timestamp, user.nickname,
-        activation.conditional, activation.conditions === null ? '' : asstJsonCell_(activation.conditions)];
-    }) : [[cardId, '', '', '', '', '', timestamp, user.nickname, 0, '']];
-    var preserved = oldRows.map(function (row) {
-      return ASST_HEADERS[ASST_SHEET_EFFECTS].map(function (header) { return row[header]; });
-    });
-    asstRewriteSheet_(ASST_SHEET_EFFECTS, preserved.concat(replacement));
+    asstRewriteSheet_(ASST_SHEET_EFFECTS, asstEffectSheetValues_(user, cardId, effects)); // 27_assist_stats.gs
     asstAppendLog_(user, 'save-effects', 'PASS', cardId + ' effects=' + effects.length);
     return { ok: true, count: effects.length };
   } finally {
