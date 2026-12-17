@@ -21,14 +21,18 @@ const repo = path.resolve(__dirname, '..');
 const monsterDoc = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/monster-ids.json'), 'utf8'));
 const editorialDoc = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/monsters-editorial.json'), 'utf8'));
 const cardDoc = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/assist-cards.json'), 'utf8'));
-const editorial = Object.values(editorialDoc.monsters);
-const editorialById = new Map(editorial.map(entry => [entry.id, entry]));
+const sourceEditorial = Object.values(editorialDoc.monsters);
+const editorialById = new Map(sourceEditorial.map(entry => [entry.id, entry]));
 const monsters = monsterDoc.monsters
   .filter(monster => String(editorialById.get(monster.id)?.explanation || '').trim())
   .slice(0, PICKUP_SLOTS)
   .map((monster, index) => index === 0 ? { ...monster, name: '<モンスター> & "引用"' } : monster);
+// 実データは全部の体に解説がそろうことがあるので、解説なしの体は1体の解説を空にして作る（P-012）
 const monsterWithoutExplanation = monsterDoc.monsters
-  .find(monster => !String(editorialById.get(monster.id)?.explanation || '').trim());
+  .find(monster => monster.hidden !== true && !monsters.some(used => used.id === monster.id));
+const editorial = sourceEditorial.map(entry => (
+  entry.id === monsterWithoutExplanation?.id ? { ...entry, explanation: '' } : entry
+));
 const fixtureMonsters = monsters.concat(monsterWithoutExplanation ? [monsterWithoutExplanation] : []);
 const cards = cardDoc.cards
   .filter(card => String(card.explanation || '').trim())
