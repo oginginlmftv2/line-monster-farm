@@ -6,9 +6,9 @@
   "generatedAt": null,
   "counts": {
     "abilities": 1377,
-    "resolved": 855,
+    "resolved": 853,
     "ambiguous": 7,
-    "unlinked": 515,
+    "unlinked": 517,
     "duplicateCandidates": 44
   },
   "abilities": [
@@ -11552,7 +11552,7 @@
     {
       "abilityId": "ab-0655",
       "legacyId": 655,
-      "cardId": "f15k-MR-tanatosu",
+      "cardId": null,
       "sourceName": "タナトス",
       "name": "デスクイック I",
       "description": "[自身黒][序盤]相手より命中ステータスが高いと次の技が必ずクリティカル＜１回＞",
@@ -11563,8 +11563,8 @@
         "クリティカル",
         "序盤"
       ],
-      "sortOrder": 6,
-      "linkStatus": "resolved",
+      "sortOrder": null,
+      "linkStatus": "unlinked",
       "flags": [
         "duplicate-candidate"
       ],
@@ -11573,7 +11573,7 @@
     {
       "abilityId": "ab-0656",
       "legacyId": 656,
-      "cardId": "f15k-MR-tanatosu",
+      "cardId": null,
       "sourceName": "タナトス",
       "name": "デスクイック II",
       "description": "[自身黒][序盤]相手より命中ステータスが高いと次の技が必ずクリティカル＜１回＞＆ガッツ速度上昇Lv4",
@@ -11585,8 +11585,8 @@
         "ガッツ回復",
         "序盤"
       ],
-      "sortOrder": 7,
-      "linkStatus": "resolved",
+      "sortOrder": null,
+      "linkStatus": "unlinked",
       "flags": [
         "duplicate-candidate"
       ],
