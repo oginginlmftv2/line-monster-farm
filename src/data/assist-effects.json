@@ -6,9 +6,9 @@
   "generatedAt": null,
   "counts": {
     "cards": 105,
-    "cardsWithEffects": 104,
-    "cardsDraft": 1,
-    "effects": 1146
+    "cardsWithEffects": 105,
+    "cardsDraft": 0,
+    "effects": 1158
   },
   "cards": {
     "g1-MR-serafina": {
@@ -290,8 +290,149 @@
       ]
     },
     "g3-MR-jingorou": {
-      "status": "draft",
-      "effects": []
+      "status": "verified",
+      "effects": [
+        {
+          "effectId": "g3-MR-jingorou-e01",
+          "name": "血統オーラ上限解放 +60",
+          "description": "育成対象と主血統、副血統またはオーラが一致したとき、対象のすべての基礎ステータスを上限アップ\nまた主血統が一致したとき、オーラブリーダー/モン類ブリーダーの効果が発動する",
+          "unlockRank": "無凸",
+          "sortOrder": 1,
+          "conditional": 1,
+          "conditions": {
+            "operator": "or",
+            "types": [
+              "mainBloodlineMatch",
+              "subBloodlineMatch",
+              "auraMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "g3-MR-jingorou-e02",
+          "name": "モン類ブリーダー +60%",
+          "description": "育成対象とモン類が一致したとき、ブリーダーがトレーニングに出現する（最大3人まで）",
+          "unlockRank": "無凸",
+          "sortOrder": 2,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "monTypeMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "g3-MR-jingorou-e03",
+          "name": "トレ効果アップ +10%",
+          "description": "一緒にトレーニングしたとき、基礎ステータスの上昇量アップ",
+          "unlockRank": "無凸",
+          "sortOrder": 3,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "g3-MR-jingorou-e04",
+          "name": "大成功率アップ +10",
+          "description": "一緒にトレーニングしたとき、大成功の確率アップ",
+          "unlockRank": "無凸",
+          "sortOrder": 4,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "g3-MR-jingorou-e05",
+          "name": "ジャッジ上限アップ +120",
+          "description": "かしこさと回避の基礎ステータスを上限アップ",
+          "unlockRank": "無凸",
+          "sortOrder": 5,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "g3-MR-jingorou-e06",
+          "name": "モン類名声ボーナス +20%",
+          "description": "育成対象とモン類一致したとき、人気度、忠誠度の上昇量アップ\n人気度、忠誠度に応じて大会勝利イベントの効果量アップ（最大50%）（重複不可）",
+          "unlockRank": "1凸",
+          "sortOrder": 6,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "monTypeMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "g3-MR-jingorou-e07",
+          "name": "ジャッジボーナスⅡ +1",
+          "description": "かしこさ、回避の素質アップ+1%\n一緒にトレーニングしたとき、かしこさ、回避の上昇量アップ+1",
+          "unlockRank": "1凸",
+          "sortOrder": 7,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "g3-MR-jingorou-e08",
+          "name": "モン類トレ共鳴・幻霊 +3%",
+          "description": "育成対象とモン類が一致したとき、育成対象と一緒にトレーニングする幻霊の数に応じて、基礎ステータスの上昇量アップ（最大10%）（重複不可）",
+          "unlockRank": "2凸",
+          "sortOrder": 8,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "monTypeMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "g3-MR-jingorou-e09",
+          "name": "大成功率アップ +8",
+          "description": "一緒にトレーニングしたとき、大成功の確率アップ",
+          "unlockRank": "2凸",
+          "sortOrder": 9,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "g3-MR-jingorou-e10",
+          "name": "モン類ブリーダー・鍛錬",
+          "description": "ブリーダートレ出現率+15%\nブリーダーがトレーニングに出現時、発動中のトレ効果を25%上昇、応援効果+15%",
+          "unlockRank": "3凸",
+          "sortOrder": 10,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "monTypeMatch"
+            ]
+          }
+        },
+        {
+          "effectId": "g3-MR-jingorou-e11",
+          "name": "トレ効果アップ +8%",
+          "description": "一緒にトレーニングしたとき、基礎ステータスの上昇量アップ",
+          "unlockRank": "3凸",
+          "sortOrder": 11,
+          "conditional": 0,
+          "conditions": null
+        },
+        {
+          "effectId": "g3-MR-jingorou-e12",
+          "name": "モン類ブリーダー・継承",
+          "description": "ブリーダーが一緒にトレーニング時でも、アシスト効果が発動するようになる",
+          "unlockRank": "4凸",
+          "sortOrder": 12,
+          "conditional": 1,
+          "conditions": {
+            "operator": "and",
+            "types": [
+              "monTypeMatch"
+            ]
+          }
+        }
+      ]
     },
     "c20k-MR-teosu": {
       "status": "verified",
