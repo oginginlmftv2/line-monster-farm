@@ -268,11 +268,24 @@
   }
 }
 
+/* スマホでは2組並びをほどき、ステータスの表と同じ「項目名｜値」の1段にする */
 @media (max-width: 600px) {
+  .assist-detail-table--pairs tr {
+    display: grid;
+    grid-template-columns: max(36%, 100px) minmax(0, 1fr);
+  }
+
   .assist-detail-table--pairs th,
   .assist-detail-table--pairs td {
-    display: block;
     width: auto;
+    border-top: 1px solid #eee4d3;
+    border-bottom: none;
+    overflow-wrap: anywhere;
+  }
+
+  .assist-detail-table--pairs tr:first-child th:first-child,
+  .assist-detail-table--pairs tr:first-child th:first-child + td {
+    border-top: none;
   }
 
   .assist-detail-table--pairs td[colspan] {
