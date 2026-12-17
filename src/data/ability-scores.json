@@ -623,7 +623,7 @@
     {"abilityId":"ab-0499","name":"超必死","group":"ab-0499","source":"イベント","cardId":null,"releasedAt":null,"categories":["火力"],"power":0.9,"held":false,"mainAtoms":["クリ率上昇"],"reviewed":true,"tier":4},
     {"abilityId":"ab-0593","name":"超必死","group":"ab-0499","source":"イベント","cardId":"e18l-MR-rippii","releasedAt":"2025/03/31","categories":["火力"],"power":0.9,"held":false,"mainAtoms":["クリ率上昇"],"reviewed":true,"tier":4},
     {"abilityId":"ab-0653","name":"カラクリシールド II","group":"ab-0653","source":"イベント","cardId":null,"releasedAt":null,"categories":["回避・防御"],"power":0.9,"held":false,"mainAtoms":["シールド展開"],"reviewed":true,"tier":4},
-    {"abilityId":"ab-0656","name":"デスクイック II","group":"ab-0140","source":"イベント","cardId":"f15k-MR-tanatosu","releasedAt":"2024/05/31","categories":["火力","ガッツ"],"power":0.9,"held":false,"mainAtoms":["クリ確定","ガッツ回復"],"reviewed":true,"tier":4},
+    {"abilityId":"ab-0656","name":"デスクイック II","group":"ab-0140","source":"イベント","cardId":null,"releasedAt":null,"categories":["火力","ガッツ"],"power":0.9,"held":false,"mainAtoms":["クリ確定","ガッツ回復"],"reviewed":true,"tier":4},
     {"abilityId":"ab-0786","name":"エコールクリティカル II","group":"ab-0786","source":"イベント","cardId":null,"releasedAt":null,"categories":["火力"],"power":0.9,"held":false,"mainAtoms":["クリ率上昇"],"reviewed":true,"tier":4},
     {"abilityId":"ab-0796","name":"メロメロインパクト II","group":"ab-0796","source":"イベント","cardId":null,"releasedAt":null,"categories":["火力"],"power":0.9,"held":false,"mainAtoms":["与ダメ上昇"],"reviewed":true,"tier":4},
     {"abilityId":"ab-0825","name":"オイナリカース II","group":"ab-0825","source":"イベント","cardId":null,"releasedAt":null,"categories":["弱体"],"power":0.9,"held":false,"mainAtoms":["相手ステ低下"],"reviewed":true,"tier":4},
