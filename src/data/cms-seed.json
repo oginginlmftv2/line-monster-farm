@@ -2826,8 +2826,8 @@
       "createdAt": "2025-09-30",
       "updatedAt": "2025-09-30",
       "releasedAt": "2025-09-30",
-      "baseline": 1463,
-      "current": 1789,
+      "baseline": 1469,
+      "current": 1795,
       "indexable": true
     },
     {
@@ -2874,8 +2874,8 @@
       "createdAt": "2026-04-30",
       "updatedAt": "2026-04-30",
       "releasedAt": "",
-      "baseline": 1402,
-      "current": 1564,
+      "baseline": 1408,
+      "current": 1570,
       "indexable": true
     },
     {
@@ -2886,8 +2886,8 @@
       "mon": "怪物",
       "mainBlood": "アローヘッド",
       "subBlood": "レアモン",
-      "limited": false,
-      "limitedLabel": "",
+      "limited": true,
+      "limitedLabel": "イベント限定",
       "image": "S__93200730_0.jpg",
       "imageSource": "localImg",
       "gwImg": 208,
@@ -2909,10 +2909,10 @@
       "author": "くろご",
       "contributors": [],
       "createdAt": "2026-04-30",
-      "updatedAt": "2026-04-30",
+      "updatedAt": "2026-12-17",
       "releasedAt": "",
-      "baseline": 1456,
-      "current": 1662,
+      "baseline": 1468,
+      "current": 1675,
       "indexable": true
     },
     {
@@ -3600,7 +3600,7 @@
       "mainBlood": "ガリ",
       "subBlood": "ヘンガー",
       "limited": true,
-      "limitedLabel": "超神殿際限定",
+      "limitedLabel": "超神殿祭限定",
       "image": "S__30269443.jpg",
       "imageSource": "localImg",
       "gwImg": null,
@@ -3610,10 +3610,10 @@
       "author": "ぎん",
       "contributors": [],
       "createdAt": "2026-07-14",
-      "updatedAt": "2026-07-14",
+      "updatedAt": "2026-12-17",
       "releasedAt": "2026-07-14",
       "baseline": 1512,
-      "current": 1655,
+      "current": 1656,
       "indexable": true
     },
     {
@@ -9849,12 +9849,14 @@
       "explanation": "・メダロットコラボフェスモンスター\n・メダロット公式VTuberに抜擢されたモンスターで、声が可愛いがゲーム内での声は奪われているため聞くことはできない\n・登録技はランク4技だがかなり強くオリジナルランク5技も高スペック",
       "formations": [],
       "author": "ぎん",
-      "contributors": [],
+      "contributors": [
+        "ソラシド"
+      ],
       "createdAt": "2025-05-31",
-      "updatedAt": "2025-05-31",
-      "releasedAt": "2025-05-31",
+      "updatedAt": "2026-12-17",
+      "releasedAt": "2026-05-31",
       "baseline": 1504,
-      "current": 1644,
+      "current": 1654,
       "indexable": true
     },
     {
