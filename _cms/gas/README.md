@@ -14,7 +14,7 @@ ENVIRONMENTはproductionまたはrehearsal、SPREADSHEET_IDは対応bookを指�
 
 ## P12-19 新規カード登録の反映と確認
 
-リポジトリ内の実装対象は `20_assist.gs`、`22_assist_status.gs`（能力の状態まとめ更新API・カード紐付け解除API）、`23_assist_hidden.gs`（カードの準備中）、`24_assist_author.gs`（解説の著者・日付）、`25_lmfdb_write.gs`（lMfDB追加・処置API）、`26_ability_capture.gs`（能力のスクショ取り込みAPI）と `ui_assist.html`・`ui_ability_capture.html` です。管理者がGASへ反映するときは、この2ファイルを同名ファイルへ同期して保存し、必要なリハーサルを終えてからdeploymentを更新します。CodexはApps Scriptエディタ、スプレッドシート、Drive、deploymentを操作しません。
+リポジトリ内の実装対象は `20_assist.gs`、`22_assist_status.gs`（能力の状態まとめ更新API・カード紐付け解除API）、`23_assist_hidden.gs`（カードの準備中）、`24_assist_author.gs`（解説の著者・日付）、`25_lmfdb_write.gs`（lMfDB追加・処置API）、`26_ability_capture.gs`（能力のスクショ取り込みAPI）、`27_assist_stats.gs`（ステータスの取り込みAPI・効果シートの組み立て）と `ui_assist.html`・`ui_ability_capture.html`・`ui_assist_stats.html` です。管理者がGASへ反映するときは、この2ファイルを同名ファイルへ同期して保存し、必要なリハーサルを終えてからdeploymentを更新します。CodexはApps Scriptエディタ、スプレッドシート、Drive、deploymentを操作しません。
 
 反映後は次を手動確認します。
 
@@ -282,3 +282,25 @@ GitHub Appを使う場合、定期的なtoken更新はありません。PAT（GI
 - 公開日は記録が無いので空のままです。更新日は解説の本文を変えて保存したときだけ、公開日は解説を空から書いたときだけ、その日になります
 - 著者名のリンク先は`members`シートの`profileUrl`です（モンスターの解説と同じ）
 - 保存・日付・setupの規則は`scripts/test-assist-author-gas.js`が確かめます
+
+## P-014 アシストカードのステータスの取り込みの反映
+
+スクショから読んだステータス（応援効果・得意率・初期〇〇など3項目）を、効果と同じJSONで入れられるようにします。
+ステータスだけのJSONは、アシストタブの上の「ステータスをまとめて取り込む」で複数のカードぶんをまとめて入れます。
+シートの列追加・setup関数・Script Propertiesの変更は不要です。
+
+`27_assist_stats.gs`と`ui_assist_stats.html`は新しいファイルです。GASエディタの「＋」から、
+`27_assist_stats`（スクリプト）と`ui_assist_stats`（HTML）という名前のファイルを先に作ってから貼ります。
+
+1. `27_assist_stats`・`ui_assist_stats`を新規作成して貼る。`20_assist.gs`・`ui_assist.html`・`index.html`も同名のGASファイルへ同期して保存する
+2. **5つとも貼り終えてから**「デプロイ」→「デプロイを管理」→「編集」→「新しいバージョン」→「デプロイ」で再deploymentする。
+   `20_assist.gs`の「効果を保存」は`27_assist_stats.gs`の関数を呼ぶので、`27_assist_stats`が無いまま反映すると効果が保存できない
+3. 管理画面を開き直し、アシストタブの上に「ステータスをまとめて取り込む」が出ることを確認する
+4. ジンゴロウ（`g3-MR-jingorou`）のステータスだけのJSONを貼って「確かめる」を押し、「新規 1枚」と 応援効果 +30%／得意率 +40%／初期ジャッジ +30 が出ることを確認する。ここまでは何も保存されない
+5. 「スクショと全部見比べた」にチェック →「1枚のステータスを保存」。カードを開いて「ステータス（3項目）」に入っていることを確認する
+6. adminが「アシストを公開」→「公開成功」。カード詳細に「ステータス」の表が出る
+
+- 変わるのは`cards`シートの`statsJson`と、保存の記録（`version`・`updatedAt`・`updatedBy`）だけです。1枚でも検査に落ちれば何も書かず、途中で失敗したら元に戻します
+- 登録済みの値と違うときは、今の値と新しい値を並べて出し、確認のチェック（効果OCRタブでは選択）が無ければ上書きしません
+- 効果OCRタブの「効果編集へ反映」は、未保存の反映なので確認ダイアログを出さなくしました（アプリ内ブラウザは`confirm()`を出せないため）。照合のチェックは今までどおり要ります
+- 検査・保存・画面の規則は`scripts/test-assist-stats-gas.js`が確かめます

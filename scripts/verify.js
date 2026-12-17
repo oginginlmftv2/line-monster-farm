@@ -1727,6 +1727,15 @@ if (!exists('scripts/test-assist-ability-payload.js')) {
   if (result.status !== 0) ng(`アシスト能力読取JSONテストFAIL: ${(result.stdout || result.stderr).trim().split('\n').filter(line => /^FAIL|^\s/.test(line)).slice(0, 10).join(' / ')}`);
   else ok('能力読取JSONは表記規約と判定（登録済み・紐付け・新規）を検査し、GASの判定・取り込みAPIと一致');
 }
+if (!exists('scripts/test-assist-stats-gas.js')) {
+  ng('ステータス読取JSON（Claude読取→CMS取り込み）のテストがない');
+} else {
+  const result = childProcess.spawnSync(process.execPath, ['scripts/test-assist-stats-gas.js'], {
+    cwd: REPO, encoding: 'utf8',
+  });
+  if (result.status !== 0) ng(`ステータス読取JSONテストFAIL: ${(result.stderr || result.stdout).trim().split('\n').filter(line => /^FAIL/.test(line)).slice(0, 10).join(' / ')}`);
+  else ok('ステータス読取JSONは最大Lv・項目・カードタイプを検査し、GASは全部書くか何も書かず、登録済みの値を勝手に上書きしない');
+}
 
 // ---------------------------------------------------------------- 17
 head('17. ガチャDB');

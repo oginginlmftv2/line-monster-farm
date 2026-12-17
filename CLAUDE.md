@@ -225,13 +225,18 @@ Geminiに以下を貼り付けてYouTube URLを添えて送ります。出力の
 `cardAbilities/assignments`に保存されています。`ability-match.html`は現在書き込めないため、
 新規割り当てが必要になったら止まって相談してください。Firestoreルールは緩めません。
 
-### アシスト効果の登録はClaudeのスキルで読む
+### アシスト効果とステータスの登録はClaudeのスキルで読む
 
 カード詳細の「アシスト効果」タブのスクショは、スキル `assist-effect-capture` で読み取り、
 `scripts/check-assist-effect-payload.js --emit` が出したJSONをCMS「効果OCR」タブの
 「候補JSONを貼り付け」へ貼って保存します。PCのiPhoneミラーリングで撮る場合は、LMFShot を撮影モード `effects` で使い
-「フォルダの効果を読んで」と頼みます。DBの正はCMSのシートなので、
-`src/data/assist-effects.json`を直接編集しません。CMSのVision OCRは精度が低いため補助扱いです。
+「フォルダの効果を読んで」と頼みます。
+スクショの上に写っているステータス（応援効果・得意率・初期〇〇など3項目）も同じJSONに入り、CMSでは今の値と並べて見てから、
+効果といっしょに1回で保存します。**ステータスは4凸・Lv最大（MRは`Lv.60/60`）の画面だけが正です。**右下に「初期／最大」の切り替えが
+ある画面では「最大」にして撮ります。効果が登録済みでステータスだけ空のカードは、画面の上が写った1枚ずつを撮って
+「カードのステータスを読んで」と頼み、出たJSONをアシストタブの上の「ステータスをまとめて取り込む」へ貼ります（何枚でもまとめて貼れます）。
+DBの正はCMSのシートなので、
+`src/data/assist-effects.json`・`src/data/assist-cards.json`を直接編集しません。CMSのVision OCRは精度が低いため補助扱いです。
 
 ### 能力が増えたら、能力評価をClaudeのスキルで点検する
 

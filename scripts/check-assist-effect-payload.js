@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 
-// アシスト効果の読取結果（Claudeがスクショから起こしたJSON）を、CMSへ貼る前に検査する。
+// アシスト効果とステータスの読取結果（Claudeがスクショから起こしたJSON）を、CMSへ貼る前に検査する。
 //   node scripts/check-assist-effect-payload.js <payload.json> [--emit <out.json>]
 //
 // 入力（読取JSON）:
 //   { "cardId": "c20k-MR-teosu", "sourceScreenshots": ["a.png"],
-//     "effects": [{ "name", "description", "unlockRank", "conditional", "conditions" }] }
+//     "effects": [{ "name", "description", "unlockRank", "conditional", "conditions" }],
+//     "level": "60/60", "limitBreak": 4, "stats": [{ "label", "value" } ×3] }
+//   level・limitBreak・stats は省ける（効果だけ）。effects を省くとステータスだけになり、
+//   { "cards": [{ "cardId", "level", "limitBreak", "sourceScreenshots", "stats" }, …] } で複数カードをまとめられる。
 // 出力（--emit）:
-//   CMS「効果OCR」タブの「候補JSONを貼り付け」へそのまま貼れる形。effectIdはCMS側が採番する。
+//   効果つき: CMS「効果OCR」タブの「候補JSONを貼り付け」へそのまま貼れる形。effectIdはCMS側が採番する。
+//   ステータスだけ: CMS「ステータスをまとめて取り込む」へそのまま貼れる形（kind: lmf-assist-stats）。
 //
 // 表記規約の正は scripts/assist-effect-ocr.js のサニタイザ（効果名は「半角スペース1個 + 数値」、
 // 説明文は「空白なしの+」）。ここでは「サニタイザを通しても変わらない」ことを要求する。
@@ -27,6 +31,9 @@ const UNLOCK_RANKS = ['無凸', '1凸', '2凸', '3凸', '4凸'];
 const CONDITION_TYPES = ['mainBloodlineMatch', 'subBloodlineMatch', 'auraMatch', 'monTypeMatch', 'speciesMatch'];
 const CONDITION_OPERATORS = ['and', 'or'];
 const PAYLOAD_SCHEMA = 1;
+const STATS_PAYLOAD_KIND = 'lmf-assist-stats';
+const MAX_LIMIT_BREAK = 4;
+const MR_MAX_LEVEL = 60;
 
 function editDistance(left, right) {
   const previous = Array.from({ length: right.length + 1 }, (_, index) => index);
@@ -115,7 +122,103 @@ function similarNames(name, knownNames) {
   });
 }
 
+// ステータスの規則。GASの 27_assist_stats.gs（asstStatsNormalize_・asstStatsAssertMaxLevel_・asstStatsWarnings_）と同じにする。
+const statsText = rows => rows.map(row => `${row.label} ${row.value}`).join('／');
+const statsLabelKey = rows => rows.map(row => row.label).sort().join('・');
+const sameStats = (left, right) => left.length === right.length
+  && left.every(row => right.some(other => other.label === row.label && other.value === row.value));
+
+function checkLevel(entry, card, label, issues) {
+  const match = /^(\d+)\/(\d+)$/.test(String(entry.level)) ? String(entry.level).split('/').map(Number) : null;
+  if (!match) {
+    issues.fail.push(`${label}: level は画面の「Lv.60/60」を "60/60" の形で書く（${JSON.stringify(entry.level)}）`);
+  } else if (match[0] !== match[1]) {
+    issues.fail.push(`${label}: Lvが最大ではない（${entry.level}）。右下の切り替えを「最大」にするか、最大まで育てたカードで撮り直す`);
+  }
+  if (entry.limitBreak !== MAX_LIMIT_BREAK) {
+    issues.fail.push(`${label}: limitBreak（「上限解放」の青いコインの数）が ${MAX_LIMIT_BREAK} ではない（${JSON.stringify(entry.limitBreak)}）。`
+      + '凸が足りないとLvの上限が低く（MRは0凸で40）、上限まで育てても値が最大にならない');
+  }
+  if (match && card && card.rarity === 'MR' && match[1] !== MR_MAX_LEVEL) {
+    issues.warn.push(`${label}: MRの4凸のLv上限は${MR_MAX_LEVEL}のはずが ${match[1]}。読み直す`);
+  }
+}
+
+function checkStats(entry, card, cardsDoc, label, issues) {
+  checkLevel(entry, card, label, issues);
+  const stats = entry.stats;
+  if (!Array.isArray(stats) || stats.length !== 3) {
+    issues.fail.push(`${label}: stats は3件ちょうど（初期親密度は入れない）`);
+    return;
+  }
+  const seen = new Set();
+  let shapeOk = true;
+  for (const row of stats) {
+    if (!row || typeof row !== 'object' || Object.keys(row).sort().join() !== 'label,value'
+      || typeof row.label !== 'string' || typeof row.value !== 'string') {
+      issues.fail.push(`${label}: statsの1件は {"label","value"} の文字列2つ（${JSON.stringify(row)}）`);
+      shapeOk = false;
+      continue;
+    }
+    if (!row.label || row.label !== row.label.trim() || /[\s<>]/.test(row.label)) issues.fail.push(`${label}: 項目名が空か、空白・< > を含む（${JSON.stringify(row.label)}）`);
+    if (!/^\+\d+(?:\.\d+)?%?$/.test(row.value)) issues.fail.push(`${label}: ${row.label} の値は +数値% か +実数（${JSON.stringify(row.value)}）`);
+    if (seen.has(row.label)) issues.fail.push(`${label}: 項目名が重複 ${row.label}`);
+    seen.add(row.label);
+    if (row.label === '初期親密度') issues.fail.push(`${label}: 初期親密度は入れない（残りの3項目だけ）`);
+    else if (card && /^初期/.test(row.label) && row.label !== `初期${card.cardType}`) {
+      issues.fail.push(`${label}: 「${row.label}」がカードタイプ（${card.cardType}）と違う。カードの取り違えか読み違い`);
+    }
+  }
+  if (!card || !shapeOk) return;
+
+  const registered = (cardsDoc.cards || []).filter(item => item.cardId !== card.cardId && Array.isArray(item.stats) && item.stats.length === 3);
+  const knownSets = [...new Set(registered.filter(item => item.cardType === card.cardType).map(item => statsLabelKey(item.stats)))];
+  if (!knownSets.length) issues.info.push(`${label}: ${card.cardType}タイプはステータス登録済みのカードが無く、項目の組を比べられない`);
+  else if (!knownSets.includes(statsLabelKey(stats))) {
+    issues.warn.push(`${label}: 項目の組が登録済みの${card.cardType}カードと違う。今回=${statsLabelKey(stats)} / 登録済み=${knownSets.join(' または ')}`);
+  }
+  for (const row of stats) {
+    const units = new Set(registered.flatMap(item => item.stats).filter(item => item.label === row.label).map(item => item.value.endsWith('%')));
+    if (units.size === 1 && !units.has(row.value.endsWith('%'))) {
+      issues.warn.push(`${label}: ${row.label} は登録済みカードでは${units.has(true) ? '%つき' : '%なし'}（今回 ${row.value}）`);
+    }
+  }
+  const current = Array.isArray(card.stats) ? card.stats : [];
+  if (!current.length) issues.info.push(`${label}: 今は空 → ${statsText(stats)}`);
+  else if (sameStats(current, stats)) issues.info.push(`${label}: 登録済みの値と同じ（${statsText(stats)}）`);
+  else issues.warn.push(`${label}: 登録済みの値と違う。今の値=${statsText(current)} → 新しい値=${statsText(stats)}`);
+}
+
+// effects が無く stats（または cards）だけの読取JSON。カードの配列にそろえて返し、ステータスだけでなければ null
+function statsOnlyEntries(payload) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload) || payload.effects !== undefined) return null;
+  if (Array.isArray(payload.cards)) return payload.cards;
+  return payload.stats !== undefined ? [payload] : null;
+}
+
+function checkStatsPayload(entries, { cardsDoc }) {
+  const issues = { fail: [], warn: [], info: [] };
+  if (!entries.length) issues.fail.push('cards が空');
+  const seen = new Set();
+  entries.forEach((entry, index) => {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) { issues.fail.push(`${index + 1}件目: オブジェクトではない`); return; }
+    const cardId = String(entry.cardId || '');
+    const card = (cardsDoc.cards || []).find(item => item.cardId === cardId);
+    const label = card ? `${card.name}（${card.rarity} / ${card.cardType} / ${cardId}）` : `${index + 1}件目`;
+    if (!card) issues.fail.push(`${label}: 未知cardId ${JSON.stringify(cardId)}（src/data/assist-cards.json に無い）`);
+    if (seen.has(cardId)) issues.fail.push(`${label}: 同じカードが2回ある`);
+    seen.add(cardId);
+    const extra = Object.keys(entry).filter(key => !['cardId', 'level', 'limitBreak', 'sourceScreenshots', 'stats'].includes(key));
+    if (extra.length) issues.fail.push(`${label}: 未対応キー ${extra.join(', ')}`);
+    if (!Array.isArray(entry.sourceScreenshots) || !entry.sourceScreenshots.length) issues.warn.push(`${label}: sourceScreenshots が空。読んだ画像のファイル名を入れる`);
+    checkStats(entry, card, cardsDoc, label, issues);
+  });
+  return issues;
+}
+
 function checkPayload(payload, { cardsDoc, effectsDoc }) {
+  const statsEntries = statsOnlyEntries(payload);
+  if (statsEntries) return checkStatsPayload(statsEntries, { cardsDoc });
   const issues = { fail: [], warn: [], info: [] };
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     issues.fail.push('読取JSONはオブジェクト');
@@ -129,6 +232,11 @@ function checkPayload(payload, { cardsDoc, effectsDoc }) {
 
   if (!Array.isArray(payload.sourceScreenshots) || !payload.sourceScreenshots.length) {
     issues.warn.push('sourceScreenshots が空。読んだ画像のファイル名を入れる');
+  }
+  if (payload.stats !== undefined) checkStats(payload, card, cardsDoc, 'ステータス', issues);
+  else {
+    if (payload.level !== undefined || payload.limitBreak !== undefined) issues.warn.push('level・limitBreak があるのに stats が無い。ステータスは取り込まれない');
+    if (card && Array.isArray(card.stats) && !card.stats.length) issues.warn.push('このカードはステータスが空。スクショの上に写っていれば level・limitBreak・stats も入れる');
   }
   const effects = payload.effects;
   if (!Array.isArray(effects) || !effects.length) {
@@ -208,12 +316,32 @@ function checkPayload(payload, { cardsDoc, effectsDoc }) {
   return issues;
 }
 
+const statsPart = entry => ({
+  level: entry.level,
+  limitBreak: entry.limitBreak,
+  stats: entry.stats.map(row => ({ label: row.label, value: row.value })),
+});
+
 function toCmsPayload(payload) {
+  const statsEntries = statsOnlyEntries(payload);
+  if (statsEntries) {
+    return {
+      kind: STATS_PAYLOAD_KIND,
+      schemaVersion: PAYLOAD_SCHEMA,
+      source: 'claude-vision',
+      cards: statsEntries.map(entry => ({
+        cardId: entry.cardId,
+        sourceScreenshots: (entry.sourceScreenshots || []).map(String),
+        ...statsPart(entry),
+      })),
+    };
+  }
   return {
     schemaVersion: PAYLOAD_SCHEMA,
     source: 'claude-vision',
     cardId: payload.cardId,
     sourceScreenshots: (payload.sourceScreenshots || []).map(String),
+    ...(payload.stats !== undefined ? statsPart(payload) : {}),
     effects: payload.effects.map(effect => ({
       name: effect.name,
       description: effect.description,
@@ -242,10 +370,13 @@ function main() {
   if (emitPath) {
     fs.writeFileSync(emitPath, `${JSON.stringify(toCmsPayload(payload), null, 2)}\n`);
     console.log(`CMS貼り付け用JSONを書きました: ${emitPath}`);
+    console.log(statsOnlyEntries(payload)
+      ? '貼る場所: アシストタブの上の「ステータスをまとめて取り込む」'
+      : '貼る場所: カードを開いて「効果OCR」タブの「候補JSONを貼り付け」');
   }
 }
 
-module.exports = { checkPayload, toCmsPayload, looksConditional, UNLOCK_RANKS, CONDITION_TYPES, PAYLOAD_SCHEMA };
+module.exports = { checkPayload, toCmsPayload, looksConditional, UNLOCK_RANKS, CONDITION_TYPES, PAYLOAD_SCHEMA, STATS_PAYLOAD_KIND };
 
 if (require.main === module) {
   try { main(); }
