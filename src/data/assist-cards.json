@@ -6,7 +6,7 @@
   "generatedAt": null,
   "counts": {
     "cards": 105,
-    "withStats": 70,
+    "withStats": 71,
     "withExplanation": 105,
     "withFormations": 5
   },
@@ -92,7 +92,20 @@
       "event2": "調査中",
       "releasedAt": "2026/08/14",
       "accessoryStatus": "yes",
-      "stats": [],
+      "stats": [
+        {
+          "label": "応援効果",
+          "value": "+30%"
+        },
+        {
+          "label": "得意率",
+          "value": "+40%"
+        },
+        {
+          "label": "初期ジャッジ",
+          "value": "+30"
+        }
+      ],
       "limitBreak": {
         "1a": null,
         "1b": null,
