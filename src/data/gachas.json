@@ -293,6 +293,25 @@
       "rerollPriority": false,
       "status": "published",
       "publishedAt": "2026-12-13"
+    },
+    {
+      "gachaId": "20261220-1",
+      "name": "クリスマス記念ステップアップモンスターガチャ",
+      "gachaType": "ステップアップモンスターガチャ",
+      "image": "gacha-banner/20261220-1.jpg",
+      "startAt": "2026-12-20T15:00+09:00",
+      "endAt": "2026-12-31T14:59+09:00",
+      "explanation": "",
+      "pickupMonsters": [
+        {
+          "id": "2180",
+          "rate": null
+        }
+      ],
+      "pickupCards": [],
+      "rerollPriority": false,
+      "status": "published",
+      "publishedAt": "2026-12-20"
     }
   ]
 }
