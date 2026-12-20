@@ -85,7 +85,7 @@
   "ノーブル": 80,
   "ロード種": 90
  },
- "count": 372,
+ "count": 373,
  "monsters": [
   {
    "id": "0101",
@@ -4874,6 +4874,25 @@
    "localImg": "2152.jpg",
    "url": "/monsters/genrei/plant/2152.html",
    "image": "img/monster/2152.jpg"
+  },
+  {
+   "id": "2180",
+   "sortOrder": 2180,
+   "isNew": true,
+   "name": "エーデルロート",
+   "arrayIndex": 372,
+   "mon": "幻霊",
+   "monSlug": "genrei",
+   "blood": "プラント",
+   "bloodSlug": "plant",
+   "subBlood": "ノーブル",
+   "aura": "赤",
+   "limited": true,
+   "limitedLabel": "クリスマス限定",
+   "gwImg": null,
+   "localImg": "2180.jpg",
+   "url": "/monsters/genrei/plant/2180.html",
+   "image": "img/monster/2180.jpg"
   },
   {
    "id": "2206",

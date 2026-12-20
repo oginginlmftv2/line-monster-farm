@@ -1504,15 +1504,21 @@
     },
     {
       "id": "2151",
-      "baseline": 1395,
-      "current": 1832,
+      "baseline": 1420,
+      "current": 1857,
       "indexable": true
     },
     {
       "id": "2152",
-      "baseline": 1608,
-      "current": 1962,
+      "baseline": 1633,
+      "current": 1987,
       "indexable": true
+    },
+    {
+      "id": "2180",
+      "baseline": 674,
+      "current": 674,
+      "indexable": false
     },
     {
       "id": "2206",
