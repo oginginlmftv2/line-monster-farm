@@ -1,7 +1,7 @@
 {
   "generatedFrom": "CMS spreadsheet via GAS",
-  "exportedAt": "2026-12-17T15:07:28Z",
-  "count": 372,
+  "exportedAt": "2026-12-20T11:58:15Z",
+  "count": 373,
   "monsters": {
     "1001": {
       "id": "1001",
@@ -1755,6 +1755,17 @@
       "createdAt": "2026-10-31",
       "updatedAt": "2026-10-31",
       "releasedAt": "2026-10-31"
+    },
+    "2180": {
+      "id": "2180",
+      "name": "エーデルロート",
+      "arrayIndex": 372,
+      "explanation": "",
+      "explanationLength": 0,
+      "formations": [],
+      "author": "ソラシド",
+      "updatedAt": "2026-12-20",
+      "releasedAt": "2026-12-20"
     },
     "2206": {
       "id": "2206",
