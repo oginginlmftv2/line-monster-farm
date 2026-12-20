@@ -7815,6 +7815,37 @@
       "capturedAt": "2026-10-31"
     },
     {
+      "id": "2180",
+      "name": "エーデルロート",
+      "talent": {
+        "life": 15,
+        "power": 0,
+        "wisdom": 5,
+        "accuracy": 10,
+        "evasion": 0,
+        "defense": 0
+      },
+      "gutsRecovery": "A",
+      "moveSpeed": "C",
+      "growthType": "早熟",
+      "goodEvil": "ヨイ",
+      "size": "ふつう",
+      "terrain": {
+        "砂漠": "C",
+        "森林": "C",
+        "海岸": "C",
+        "雪山": "B",
+        "火山": "F"
+      },
+      "range": {
+        "far": "B",
+        "mid": "C",
+        "near": "B",
+        "zero": "E"
+      },
+      "capturedAt": "2026-12-20"
+    },
+    {
       "id": "2206",
       "name": "ジュラスウォール",
       "talent": {
