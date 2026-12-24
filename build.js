@@ -3352,8 +3352,8 @@ function renderSitemap(existingXml, pages, lastmodFor = null) {
     .map(match => match[0])
     .filter(block => !generatedUrlPattern.test(block));
 
-  if (existingBlocks.length !== 25) {
-    throw new Error(`sitemap.xml の手書きURLが25件ではありません: ${existingBlocks.length}件`);
+  if (existingBlocks.length !== 26) {
+    throw new Error(`sitemap.xml の手書きURLが26件ではありません: ${existingBlocks.length}件`);
   }
 
   const header = existingXml.slice(0, matches[0].index);

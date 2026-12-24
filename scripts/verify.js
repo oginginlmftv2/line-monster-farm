@@ -58,7 +58,7 @@ const PROTECTED_HTML = [
   'ikusei/road-hiden.html', 'ikusei/beginner.html', 'ikusei/hiden.html',
   'ikusei/sogo.html', 'ikusei/sogo-ikusei.html', 'ikusei/solomon.html',
   'ikusei/grand-slam.html', 'ikusei/grand-slam-chorenzen.html',
-  'ikusei/lord-of-masters.html', 'ikusei/hiden-kouka.html',
+  'ikusei/lord-of-masters.html', 'ikusei/hiden-kouka.html', 'ikusei/eiyu-tensho.html',
 ].filter(p => p !== 'ikusei/beginner.html');   // 存在しないものは除外
 
 // Search Console の所有権確認ファイル。削除すると計測権限を失う
@@ -2325,7 +2325,7 @@ head('23. 手書き記事の構造化データとllms.txt');
     'ikusei/grand-slam-chorenzen.html', 'ikusei/grand-slam.html', 'ikusei/hiden-kouka.html',
     'ikusei/hiden.html', 'ikusei/lord-of-masters.html', 'ikusei/road-hiden.html',
     'ikusei/sogo-ikusei.html', 'ikusei/sogo.html', 'ikusei/solomon.html',
-    'ikusei/story-torble.html', 'beginner.html', 'newbie.html', 'reroll.html',
+    'ikusei/story-torble.html', 'ikusei/eiyu-tensho.html', 'beginner.html', 'newbie.html', 'reroll.html',
   ];
   const stripTags = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const bad = [];
