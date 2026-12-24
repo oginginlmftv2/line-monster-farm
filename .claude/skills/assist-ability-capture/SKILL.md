@@ -82,6 +82,17 @@ mkdir -p ~/Pictures/lmf-capture/abilities/done/<YYYY-MM-DD>
 mv -n <ファイル> ~/Pictures/lmf-capture/abilities/done/<YYYY-MM-DD>/
 ```
 
+### 自動撮影のフォルダから読む（cardcap.py）
+
+撮るのを頼まれたら `tools/mirror-capture/README.md` の「アシストカードの自動撮影」の手順で回す（責任者のOKと phone.lock が先）。
+出力は `~/Pictures/lmf-capture/abilities/auto/<開始日時>/`。
+
+- **イベント詳細のカードは `manifest.tsv` の `cardId` を正とする。**どのカードから開いたかを撮るときに記録しているので、入力者に聞かなくてよい
+- `abilities-00`・`events-00` はタブの一覧。能力詳細の件数と名前が一覧と合うかを確かめ、足りなければ報告する
+- `source` は、`abilities` の画像を `閃き`、`events` の画像を `イベント` とする（上の「画面の読み方」と同じ）。同じ能力が両方に出たら入力者に聞く
+- `done` の行が無いカード・種類は途中で止まっているので読まない
+- 控えに貯めて「JSON作って」を待つ流れは同じ。JSONの検査が FAIL 0 になったら、フォルダごと `abilities/done/<取り込み日>/` へ移す
+
 ## 進め方：スクショを貯めて、指示が出てからJSONを作る
 
 スクショは1カードぶんが何回かに分けて届く（閃き8件は1枚ずつ、イベントは別画面）。

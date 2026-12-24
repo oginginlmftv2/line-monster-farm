@@ -11,6 +11,8 @@ MacのiPhoneミラーリングに映したゲーム画面を、ショートカ�
 | `launcher-main.swift` | LMFShot.app / LMFMode.app の本体（スクリプトを呼ぶだけ） |
 | `install.sh` | 上を `~/Pictures/lmf-capture/` へ入れ、`~/Applications/LMFMode.app` を作る |
 | `zukancap.py` | モンスター図鑑の自動撮影（右の矢印を押しては撮る）。下の「図鑑の自動撮影」 |
+| `cardcap.py` | アシストカード詳細の自動撮影（ステータス・効果・能力・イベント）。下の「アシストカードの自動撮影」 |
+| `cardcap_mock.py` | `cardcap.py --dry-run` が使う模擬のスマホ |
 
 正はこのフォルダ。実行時はworktreeが消えても動くよう、`install.sh` がリポジトリの外へコピーする。
 **ここを直したら `install.sh` を実行し直す。**
@@ -120,6 +122,82 @@ MacのiPhoneミラーリングに映したゲーム画面を、ショートカ�
 
 2026-11-30、責任者のスクショ（スエコ→ミーア→スエコ）で「撮影済みのスエコに戻った」、（スエコ→ミーア）で「ミーアのまま」で止まることを確かめた。
 2026-12-01、12/1 の撮影画像（クラスター→紅蓮弐式→ボルシャック→クレバス→ヴェルドラ）で、ボルシャックで止まらないこと・`--stop-at ヴェルドラ` で撮らずに止まることを確かめた。
+
+## アシストカードの自動撮影（cardcap.py）
+
+ゲームの「アシストカード一覧」から、対象のカードを開いて撮る。読み取りはスキル `assist-effect-capture`（ステータス・効果）と
+`assist-ability-capture`（能力・イベント）。ここは撮るところまで。
+
+1. レアリティとカードタイプで絞り込む
+2. 一覧にはカード名が出ないので、サイトの画像（`assist-cards/`）と絵柄を照合する
+   - 一致度 0.86 以上：そのカードとして開き、詳細のカード名でも確かめる
+   - 0.56〜0.86：開いて、カード名で決める
+   - 0.56 以下：開かず、manifest に「未登録・後で撮るかも」と残す
+3. 撮って「とじる」。全部終わったら絞り込みを解除する
+
+押してよい場所は `cardcap.py` の `ALLOW` だけ。**お気に入り（詳細の左上のハート）・戻る・下のメニューは押さない。**
+押すたびに見出しの文字認識で画面を確かめ、想定外なら何も押さずに止まる。段の間隔が飛んでいるとき（枠の見落とし）も止まる。
+
+- **ステータスは4凸・Lv上限のカードだけ撮る**（MRは60/60、SSRは50/50）。一覧から開いた詳細には「初期／最大」の切り替えが出ない。
+  撮れなかったカードは、最後に名前と理由が出る（manifest の `skip` の行にも残る）
+- 持っていないカードは一覧に出ない前提（所持カードの一覧のため）。ガチャの画面から手で開けば「最大」で撮れる
+
+### 撮る前に（相性検証チームとスマホを取り合わない）
+
+1. 責任者のOKをもらい、相性検証の監督員へ使う時間を伝える。01:30〜06:30 は使わない（`cardcap.py` も動かない）
+2. `ops/phone-ok` が `stop` であることを確かめる（監督員だけが変える）
+3. phone.lock を取る（「アシストカード」の文字が無いと動かない）。すでに鍵があるときは上書きせずに止まる
+
+   ```bash
+   ( set -C; printf 'アシストカードの自動撮影（責任者許可）\t%s\n' "$(date '+%Y-%m-%d %H:%M')" > ~/claude/lmf-aisho/ops/phone.lock )
+   ```
+
+4. ゲーム画面を「アシストカード一覧」にする
+
+**終わったら（途中で止まったときも）phone.lock を消し、監督員に連絡する。**鍵がある間は相性検証の計算も待っている。
+
+### 回す
+
+```bash
+~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/cardcap.py --cards 白凰 --kinds status
+~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/cardcap.py --empty-stats --kinds status --max 5
+~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/cardcap.py --cards フレリア:SSR,サフィン --kinds abilities,events
+```
+
+| 引数 | 意味 |
+|---|---|
+| `--cards` | カード名（サイトのDBの表記）か cardId をカンマ区切り。レアリティ違いは `フレリア:SSR` |
+| `--empty-stats` | サイトのDBでステータスが空のカード全部 |
+| `--kinds` | `status`・`effects`・`abilities`・`events` をカンマ区切り（既定 `status`） |
+| `--max` | この枚数を撮ったら止める |
+| `--resume` | 前の回のフォルダ名。撮り終えたカードと種類を飛ばして、同じフォルダへ続きを撮る |
+
+出力は `effects/auto/<開始日時>/`（ステータス・効果）と `abilities/auto/<開始日時>/`（能力・イベント）。
+
+```text
+<cardId>-status-01.png     カード詳細の上（ステータス）
+<cardId>-effects-NN.png    アシスト効果（上から順。となりの画像と重なる）
+<cardId>-abilities-00.png  能力タブの一覧。01 からが能力詳細（左上→右下の順）
+<cardId>-events-00.png     イベントタブの一覧。01 からがイベント詳細
+manifest.tsv               ファイル・cardId・カード名・レアリティ・種類・順番・文字認識・メモ
+```
+
+manifest の `kind` は、撮った種類のほかに `done`（その種類を撮り終えた。`order` は件数）と `skip`（撮れなかった・未登録）がある。
+**イベント詳細の画面にはカード名が出ないので、どのカードかは manifest の cardId を正とする。**
+
+### ドライラン（スマホに触らない）
+
+画面調べ（2026-12-24）の画像を使う模擬のスマホを相手に、絞り込みから撮影、解除までを回す。知らない場所を押すと失敗する。
+画像は撮ったMacにしか無い（公開リポジトリには入れない）。カードは白凰だけ。
+
+```bash
+~/claude/lmf-aisho/analysis/.venv/bin/python -u tools/mirror-capture/cardcap.py --cards 白凰 --kinds status,effects,abilities,events --dry-run
+```
+
+### サイトに未登録のカード（後で撮るかも）
+
+2026-12-24 の一覧の先頭に、サイトのDBに無いMRが6枚あった（紫の羽の印で、オーラは黒・白・緑・黄・青・赤が1枚ずつ）。
+絞り込みにはDBに無いタイプ「英雄」「天将」がある。どちらのタイプかは未確認。
 
 ## ショートカット
 

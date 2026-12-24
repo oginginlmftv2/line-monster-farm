@@ -63,6 +63,17 @@ mkdir -p ~/Pictures/lmf-capture/effects/done/<YYYY-MM-DD>
 mv -n <ファイル> ~/Pictures/lmf-capture/effects/done/<YYYY-MM-DD>/
 ```
 
+### 自動撮影のフォルダから読む（cardcap.py）
+
+撮るのを頼まれたら `tools/mirror-capture/README.md` の「アシストカードの自動撮影」の手順で回す（責任者のOKと phone.lock が先）。
+出力は `~/Pictures/lmf-capture/effects/auto/<開始日時>/`。手で撮った画像とはフォルダが別なので、上の一覧（`-maxdepth 1`）には出ない。
+
+- `manifest.tsv` の `file` と `cardId` で、画像とカードを対応させる。**画像のカード名・レアリティが manifest と合うかを1枚ずつ確かめ、違えば読まずに報告する**
+- `status` の画像は「ステータスだけを読む（穴埋め）」の形で、フォルダの全カードを1つのJSONにまとめる。Lvと凸は画像で読み直す（`label_ocr` は目安）
+- `effects` の画像は、これまでどおり1カードずつ読む。`done` の行が無いカードは途中で止まっているので読まない
+- `skip` の行（最大でない・見つからない・未登録）は、カード名と理由をそのまま報告する
+- 読み終えたら、フォルダごと `effects/done/<取り込み日>/` へ移す
+
 ## 進め方：1カード＝1メッセージ
 
 1. **カードを特定する。**画面上部のカード名（例「テオス」）とレアリティバッジ（MR/SSR）を読み、
