@@ -21,6 +21,7 @@
 - [総合力育成のコツ](https://line-monster-farm-tetteikouryaku.com/ikusei/sogo-ikusei.html): 陣営秘伝の選び方、忠誠度管理、超スパルタ、絶好調チャンスの使いどころ
 - [グランドスラム 攻略 〜決戦編〜](https://line-monster-farm-tetteikouryaku.com/ikusei/grand-slam.html): 選定・秘伝準備・育成・決戦編成・バトルの立ち回り
 - [グランドスラム 攻略 〜超連戦編〜](https://line-monster-farm-tetteikouryaku.com/ikusei/grand-slam-chorenzen.html): 決戦との違いを踏まえた超連戦の準備と立ち回り
+- [英雄・天将カードの使い方ガイド](https://line-monster-farm-tetteikouryaku.com/ikusei/eiyu-tensho.html): 英雄の最初の1枚の選び方、六英雄メダルの使い道、上限解放の順番、六英雄杯の出方、天将カードの取り方と効果
 - [ロードオブマスターズ 攻略](https://line-monster-farm-tetteikouryaku.com/ikusei/lord-of-masters.html): モンスター選定・アシカ編成・秘伝準備・育成のポイント
 - [ソロモンクエスト 攻略](https://line-monster-farm-tetteikouryaku.com/ikusei/solomon.html): ハイスコアを狙う秘伝準備・供モン育成・実践の立ち回り
 - [育成ストーリー解説：トーブルの護り手たち](https://line-monster-farm-tetteikouryaku.com/ikusei/story-torble.html): 陣営別トレーニング、陣営能力、EXトレ、ヴァルド能力、秘伝の実機検証
