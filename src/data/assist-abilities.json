@@ -5,10 +5,10 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 1377,
-    "resolved": 853,
+    "abilities": 1383,
+    "resolved": 949,
     "ambiguous": 7,
-    "unlinked": 517,
+    "unlinked": 427,
     "duplicateCandidates": 44
   },
   "abilities": [
@@ -793,7 +793,7 @@
     {
       "abilityId": "ab-0042",
       "legacyId": 42,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "完全決闘を開始する I",
       "description": "[有利]＜白＞技発動時、完全回避Lv2＜１回＞",
@@ -804,15 +804,15 @@
         "回避",
         "有利時"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 1,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0043",
       "legacyId": 43,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "完全決闘を開始する II",
       "description": "[有利]＜白＞技発動時、次の効果が発動<br>・完全回避Lv2＜１回＞<br>・追撃無効＜２０秒＞＜１回＞",
@@ -825,8 +825,8 @@
         "無効化",
         "有利時"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 2,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -1103,7 +1103,7 @@
       "cardId": null,
       "sourceName": "フレリア",
       "name": "古代トチカの教え I",
-      "description": "[獣族]技発動時、技のRに応じて次の能力を付与＜１回＞<br>・R3以上：[命中率＜＋１０％＞]付与<br>・R4以上：[弱気Lv1（攻撃ステータスとガッツ回復速度＜＋１０％＞）＜２０秒＞]付与",
+      "description": "[獣族]技発動時、技のRに応じて次の能力を付与＜１回＞<br>・R3以上：[命中率＜＋１０％＞]付与<br>・R4以上：[昂気Lv1（攻撃ステータスとガッツ回復速度＜＋１０％＞）＜２０秒＞]付与",
       "source": "イベント",
       "rarity": "SSR",
       "tags": [
@@ -1122,7 +1122,7 @@
       "cardId": null,
       "sourceName": "フレリア",
       "name": "古代トチカの教え II",
-      "description": "[獣族]技発動時、技のRに応じて次の能力を付与＜１回＞<br>・R3以上：[命中率＜＋１０％＞]<br>・R4以上：[弱気Lv1＜２０秒＞]<br>・R5以上：[増強Lv1（ライフ以外の全ステータス＜＋１０％＞）]",
+      "description": "[獣族]技発動時、技のRに応じて次の能力を付与＜１回＞<br>・R3以上：[命中率＜＋１０％＞]<br>・R4以上：[昂気Lv1＜２０秒＞]<br>・R5以上：[増強Lv1（ライフ以外の全ステータス＜＋１０％＞）]",
       "source": "イベント",
       "rarity": "SSR",
       "tags": [
@@ -1471,7 +1471,7 @@
     {
       "abilityId": "ab-0078",
       "legacyId": 78,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "最後にもう一度あなたに I",
       "description": "[自身赤]バトル開始時に最大ライフ＋１００<br>[前半][自身有利]自身の残りライフ５０％以上の時、被ダメブロックLv2",
@@ -1482,15 +1482,15 @@
         "被ダメ軽減",
         "前半"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 1,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0079",
       "legacyId": 79,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "最後にもう一度あなたに II",
       "description": "[自身赤]バトル開始時に最大ライフ＋３００<br>[前半][自身有利]自身の残りライフ３０％以上の時、被ダメブロックLv4",
@@ -1501,8 +1501,8 @@
         "被ダメ軽減",
         "前半"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 2,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -1863,7 +1863,7 @@
     {
       "abilityId": "ab-0099",
       "legacyId": 99,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "聖夜を駆けるブリーダー I",
       "description": "[自身黄][前半]人気度＜９０＞以上かつ間合い適性S以上技発動時、人気度９０を超えた分を命中率に加算＜最大２５％＞",
@@ -1874,15 +1874,15 @@
         "命中強化",
         "前半"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 1,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0100",
       "legacyId": 100,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "聖夜を駆けるブリーダー II",
       "description": "[自身黄][前半]人気度＜９０＞以上かつ間合い適性S以上技発動時、人気度９０を超えた分を命中率に加算＜最大５０％＞",
@@ -1893,8 +1893,8 @@
         "命中強化",
         "前半"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 2,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -2719,7 +2719,7 @@
     {
       "abilityId": "ab-0143",
       "legacyId": 143,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "伝説の好敵手 I",
       "description": "＜白＞技発動時、次の効果が発動<br>・ライフ２５％分の【シールド】を展開する＜２０秒＞＜１回＞",
@@ -2729,15 +2729,15 @@
         "オーラ白",
         "シールド"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 3,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0144",
       "legacyId": 144,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "伝説の好敵手 II",
       "description": "＜白＞技発動時、次の効果が発動<br>・ライフ２５％分の【シールド】を展開する＜２０秒＞＜１回＞<br>・相手の追撃与ダメージを５０％減少＜２０秒＞＜１回＞",
@@ -2749,8 +2749,8 @@
         "追撃",
         "デバフ"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 4,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -2793,7 +2793,7 @@
     {
       "abilityId": "ab-0147",
       "legacyId": 147,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "トーブルのエース I",
       "description": "[自身黄][前半]忠誠度＜９０＞以上かつ間合い適性S以上技発動時、忠誠度９０を超えた分を攻撃ステータスに加算＜最大２５％＞",
@@ -2804,15 +2804,15 @@
         "攻撃強化",
         "前半"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 3,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0148",
       "legacyId": 148,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "トーブルのエース II",
       "description": "[自身黄][前半]忠誠度＜９０＞以上かつ間合い適性S以上技発動時、忠誠度９０を超えた分を攻撃ステータスに加算＜最大５０％＞",
@@ -2823,8 +2823,8 @@
         "攻撃強化",
         "前半"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 4,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -4761,7 +4761,7 @@
     {
       "abilityId": "ab-0251",
       "legacyId": 251,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "＜本当の罪＞ってのは… I",
       "description": "＜オーラ＞技命中時、攻撃ステータスを５％上昇<br>さらに[自身赤]の時、相手のバトル中の丈夫さを３％ずつ低下＜最大１５％＞",
@@ -4772,15 +4772,15 @@
         "攻撃強化",
         "命中強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 3,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0252",
       "legacyId": 252,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "＜本当の罪＞ってのは… II",
       "description": "＜オーラ＞技命中時、攻撃ステータスを１０％上昇<br>さらに[自身赤]の時、相手のバトル中の丈夫さを５％ずつ低下＜最大３０％＞",
@@ -4791,8 +4791,8 @@
         "攻撃強化",
         "命中強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 4,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -8669,7 +8669,7 @@
     {
       "abilityId": "ab-0489",
       "legacyId": 489,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "プリンセスオーラ I",
       "description": "＜オーラ青技＞命中時、地形適性効果上昇Lv1",
@@ -8678,15 +8678,15 @@
       "tags": [
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 1,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0490",
       "legacyId": 490,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "プリンセスオーラ II",
       "description": "＜オーラ青技＞命中時、地形適性効果上昇Lv2",
@@ -8695,15 +8695,15 @@
       "tags": [
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 2,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0491",
       "legacyId": 491,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "元旦の思い出 I",
       "description": "[前半][自身青]相手のオーラ技命中時被ダメブロック１０％、さらにライフ５０％以上かつ[前衛]オーラ技を受けた時、間合い適性がS以上であれば最大ライフ５０％を超えた被ダメカット",
@@ -8713,15 +8713,15 @@
         "被ダメ軽減",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 3,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0492",
       "legacyId": 492,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "元旦の思い出 II",
       "description": "[前半][自身青]相手のオーラ技命中時被ダメブロック２０％、さらにライフ３０％以上かつ[前衛]オーラ技を受けた時、間合い適性がS以上であれば最大ライフ３０％を超えた被ダメカット",
@@ -8731,8 +8731,8 @@
         "被ダメ軽減",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 4,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -9108,7 +9108,7 @@
     {
       "abilityId": "ab-0514",
       "legacyId": 514,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "疾風の負けん気 I",
       "description": "[中盤]被ダメしたときガッツ回復Lv1＜何度でも＞",
@@ -9117,15 +9117,15 @@
       "tags": [
         "ガッツ回復"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 5,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0515",
       "legacyId": 515,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "疾風の負けん気 II",
       "description": "[中盤]被ダメしたときガッツ回復Lv3＜何度でも＞",
@@ -9134,15 +9134,15 @@
       "tags": [
         "ガッツ回復"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 6,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0516",
       "legacyId": 516,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "タイダルディフェンス I",
       "description": "相手よりも最大ライフが高く、相手が１つ前と同じ技を使用したとき被ダメ低下Lv5＜何度でも＞",
@@ -9151,15 +9151,15 @@
       "tags": [
         "被ダメ軽減"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 7,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0517",
       "legacyId": 517,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "タイダルディフェンス II",
       "description": "相手よりも最大ライフが高く、相手が１つ前と同じ技を使用したとき被ダメ低下Lv7＜何度でも＞",
@@ -9168,15 +9168,15 @@
       "tags": [
         "被ダメ軽減"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 8,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0518",
       "legacyId": 518,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "アオサギの見極め I",
       "description": "相手よりもかしこさが高く、相手が１つ前と同じ技を使用したとき回避率上昇Lv4",
@@ -9185,15 +9185,15 @@
       "tags": [
         "回避"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 9,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0519",
       "legacyId": 519,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "アオサギの見極め II",
       "description": "相手よりもかしこさが高く、相手が１つ前と同じ技を使用したとき回避率上昇Lv6",
@@ -9202,15 +9202,15 @@
       "tags": [
         "回避"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 10,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0521",
       "legacyId": 521,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "オボロドッジング I",
       "description": "自身＜大きい＞でオーラ技が命中したとき回避率上昇Lv3＆クリ率上昇Lv1＜２０秒＞",
@@ -9220,15 +9220,15 @@
         "回避",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 11,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0522",
       "legacyId": 522,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "オボロドッジング II",
       "description": "自身＜大きい＞でオーラ技が命中したとき回避率上昇Lv5＆クリ率上昇Lv2＜２０秒＞",
@@ -9238,15 +9238,15 @@
         "回避",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 12,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0523",
       "legacyId": 523,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "バールハイテンション I",
       "description": "[中距離]技発動後、命中上昇Lv3＆ガッツダメ上昇Lv1＜２０秒＞",
@@ -9256,15 +9256,15 @@
         "命中強化",
         "ガッツ回復"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 13,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0524",
       "legacyId": 524,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "バールハイテンション II",
       "description": "[中距離]技発動後、命中上昇Lv5＆ガッツダメ上昇Lv3＜２０秒＞",
@@ -9274,15 +9274,15 @@
         "命中強化",
         "ガッツ回復"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 14,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0525",
       "legacyId": 525,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "ツノマルリベンジ I",
       "description": "[終盤]劣勢のとき、クリ率上昇Lv3",
@@ -9291,15 +9291,15 @@
       "tags": [
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 15,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0526",
       "legacyId": 526,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "ツノマルリベンジ II",
       "description": "[終盤]劣勢のとき、クリ率上昇Lv5",
@@ -9308,15 +9308,15 @@
       "tags": [
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 16,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0527",
       "legacyId": 527,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "シーウェーブ I",
       "description": "[序盤]＜オーラ青＞技発動時、与ダメージ上昇Lv3",
@@ -9326,15 +9326,15 @@
         "攻撃強化",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 17,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0528",
       "legacyId": 528,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "シーウェーブ II",
       "description": "[序盤]＜オーラ青＞技発動時、与ダメージ上昇Lv6",
@@ -9344,15 +9344,15 @@
         "攻撃強化",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 18,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0529",
       "legacyId": 529,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "シーハッスル I",
       "description": "[自身青]＜オーラなし＞技が命中したときガッツ回復Lv2",
@@ -9362,15 +9362,15 @@
         "ガッツ回復",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 19,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0530",
       "legacyId": 530,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "シーハッスル II",
       "description": "[自身青]＜オーラなし＞技が命中したときガッツ回復Lv3",
@@ -9380,15 +9380,15 @@
         "ガッツ回復",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 20,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0531",
       "legacyId": 531,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "ボトルアディション I",
       "description": "[序盤]＜オーラ青＞技発動時、丈夫さの１０％を攻撃ステータスに加算する",
@@ -9398,15 +9398,15 @@
         "攻撃強化",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 21,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0532",
       "legacyId": 532,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "ボトルアディション II",
       "description": "[序盤]＜オーラ青＞技発動時、丈夫さの２０％を攻撃ステータスに加算する",
@@ -9416,15 +9416,15 @@
         "攻撃強化",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 22,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0533",
       "legacyId": 533,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "ボトルアキュレイション I",
       "description": "[自身青]＜オーラなし＞技発動時、丈夫さの５％を命中ステータスに加算する",
@@ -9434,15 +9434,15 @@
         "命中強化",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 23,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0534",
       "legacyId": 534,
-      "cardId": null,
+      "cardId": "b9-SSR-siena",
       "sourceName": "シエナ(ライバル)",
       "name": "ボトルアキュレイション II",
       "description": "[自身青]＜オーラなし＞技発動時、丈夫さの１０％を命中ステータスに加算する",
@@ -9452,8 +9452,8 @@
         "命中強化",
         "オーラ青"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 24,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -10787,7 +10787,7 @@
     {
       "abilityId": "ab-0613",
       "legacyId": 613,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ブリキノアディション I",
       "description": "＜オーラ黄＞技発動時、回避の１５％を攻撃ステータスに加算する",
@@ -10797,33 +10797,33 @@
         "オーラ黄",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 7,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0614",
       "legacyId": 614,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ブリキノアディション II",
-      "description": "＜オーラ黄＞技発動時、回避の１５％を攻撃ステータスに加算、さらに[自身黄]回避１０％を攻撃ステータス加算",
+      "description": "＜オーラ黄＞技発動時、回避の１５％を攻撃ステータス加算、さらに[自身黄]回避１０％を攻撃ステータス加算",
       "source": "閃き",
       "rarity": "SSR",
       "tags": [
         "オーラ黄",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 8,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0615",
       "legacyId": 615,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ブリキノレンジ I",
       "description": "[自身有利]相手より回避ステータスが高いと命中上昇Lv3",
@@ -10833,15 +10833,15 @@
         "命中強化",
         "有利時"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 9,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0616",
       "legacyId": 616,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ブリキノレンジ II",
       "description": "[自身有利]相手より回避ステータスが高いと命中上昇Lv6",
@@ -10851,15 +10851,15 @@
         "命中強化",
         "有利時"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 10,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0617",
       "legacyId": 617,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "修羅の盾 I",
       "description": "[自身黄]オーラ技発動時、ライフ１５％分の【シールド】を展開する＜２０秒＞＜１回＞",
@@ -10869,15 +10869,15 @@
         "オーラ黄",
         "シールド"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 11,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0618",
       "legacyId": 618,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "修羅の盾 II",
       "description": "[自身黄]オーラ技発動時、ライフ３０％分の【シールド】を展開する＜２０秒＞＜１回＞",
@@ -10887,15 +10887,15 @@
         "オーラ黄",
         "シールド"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 12,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0619",
       "legacyId": 619,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "修羅の追撃 I",
       "description": "[自身黄][序盤]遠距離技命中時、１０％の追撃ダメージ",
@@ -10906,15 +10906,15 @@
         "追撃",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 13,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0620",
       "legacyId": 620,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "修羅の追撃 II",
       "description": "[自身黄][序盤]遠距離技命中時、２０％の追撃ダメージ",
@@ -10925,15 +10925,15 @@
         "追撃",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 14,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0621",
       "legacyId": 621,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ハムハムチェイサー I",
       "description": "[序盤]＜オーラ黄＞技命中時、命中の１０％の追撃ダメージ",
@@ -10944,15 +10944,15 @@
         "追撃",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 15,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0622",
       "legacyId": 622,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ハムハムチェイサー II",
       "description": "[序盤]＜オーラ黄＞技命中時、命中の１０％の追撃ダメージ<br>さらに[自身黄]ライフの５％の追撃ダメージ",
@@ -10963,15 +10963,15 @@
         "追撃",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 16,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0623",
       "legacyId": 623,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ガンバーンブレイカー I",
       "description": "[序盤]＜オーラ黄＞技命中時、ガッツダメ上昇Lv5",
@@ -10981,15 +10981,15 @@
         "オーラ黄",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 17,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0624",
       "legacyId": 624,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ガンバーンブレイカー II",
       "description": "[序盤]＜オーラ黄＞技命中時、ガッツダメ上昇Lv7＆ガッツダメージの１０％ガッツ吸収",
@@ -11000,15 +11000,15 @@
         "ガッツ回復",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 18,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0625",
       "legacyId": 625,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ガッツアクセル I",
       "description": "[自身黄]相手よりもかしこさが高いと、クリダメ上昇Lv5",
@@ -11018,15 +11018,15 @@
         "オーラ黄",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 19,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0626",
       "legacyId": 626,
-      "cardId": null,
+      "cardId": "c9-SSR-safin",
       "sourceName": "サフィン(ライバル)",
       "name": "ガッツアクセル II",
       "description": "[自身黄]相手よりもかしこさが高いと、クリダメ上昇Lv5＆被ガッツダメ減少Lv3",
@@ -11037,8 +11037,8 @@
         "クリティカル",
         "被ダメ軽減"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 20,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -16542,7 +16542,7 @@
       "cardId": null,
       "sourceName": "ヒマワリ",
       "name": "晴れの日アドバンテージ I",
-      "description": "[自身有利]自身のオーラと発動技のオーラ致でクリ率上昇Lv3<br>天候[晴れ]でさらに与ダメ上昇Lv2",
+      "description": "[自身有利]自身のオーラと発動技のオーラ一致でクリ率上昇Lv3<br>天候[晴れ]でさらに与ダメ上昇Lv2",
       "source": "イベント",
       "rarity": "SSR",
       "tags": [
@@ -16561,7 +16561,7 @@
       "cardId": null,
       "sourceName": "ヒマワリ",
       "name": "晴れの日アドバンテージ II",
-      "description": "[自身有利]自身のオーラと発動技のオーラ致でクリ率上昇Lv5<br>天候[晴れ]でさらに与ダメ上昇Lv2",
+      "description": "[自身有利]自身のオーラと発動技のオーラ一致でクリ率上昇Lv5<br>天候[晴れ]でさらに与ダメ上昇Lv2",
       "source": "イベント",
       "rarity": "SSR",
       "tags": [
@@ -17739,7 +17739,7 @@
     {
       "abilityId": "ab-1002",
       "legacyId": 1002,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "天使ストライク I",
       "description": "自身＜オーラ白＞で技が命中したときクリ率上昇Lv3＜２０秒＞",
@@ -17749,15 +17749,15 @@
         "オーラ白",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 5,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1003",
       "legacyId": 1003,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "天使ストライク II",
       "description": "自身＜オーラ白＞で技が命中したときクリ率上昇Lv5＜２０秒＞",
@@ -17767,15 +17767,15 @@
         "オーラ白",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 6,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1004",
       "legacyId": 1004,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "バズラアディション I",
       "description": "[終盤]技発動時、ライフの１０％を攻撃ステータスに加算する",
@@ -17785,15 +17785,15 @@
         "終盤",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 7,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1005",
       "legacyId": 1005,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "バズラアディション II",
       "description": "[終盤]技発動時、ライフの１５％を攻撃ステータスに加算する",
@@ -17803,15 +17803,15 @@
         "終盤",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 8,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1006",
       "legacyId": 1006,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "パムパスアタック I",
       "description": "[終盤]間合いが近距離で技命中時、与ダメ上昇Lv4＜１回＞",
@@ -17821,15 +17821,15 @@
         "終盤",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 9,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1007",
       "legacyId": 1007,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "パムパスアタック II",
       "description": "[終盤]間合いが近距離で技命中時、与ダメ上昇Lv7＜１回＞",
@@ -17839,15 +17839,15 @@
         "終盤",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 10,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1008",
       "legacyId": 1008,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "オイナリカース I",
       "description": "中距離技発動時、相手の命中率減少Lv2＜２０秒＞＜１回＞",
@@ -17856,15 +17856,15 @@
       "tags": [
         "デバフ"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 11,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1009",
       "legacyId": 1009,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "オイナリカース II",
       "description": "中距離技発動時、相手の命中率減少Lv3＜２０秒＞＜１回＞",
@@ -17873,15 +17873,15 @@
       "tags": [
         "デバフ"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 12,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1010",
       "legacyId": 1010,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "九つの目 I",
       "description": "[自身白]＜零距離＞技発動時、発動技と次の技が必中Lv1＜１回＞",
@@ -17891,15 +17891,15 @@
         "オーラ白",
         "必中"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 13,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1011",
       "legacyId": 1011,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "九つの目 II",
       "description": "[自身白]＜零距離＞技発動時、発動技と次の技が必中Lv1かつ与ダメ上昇Lv2＜１回＞",
@@ -17910,15 +17910,15 @@
         "必中",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 14,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1012",
       "legacyId": 1012,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "神獣の刻印 I",
       "description": "＜オーラ白＞技命中時、相手に被ダメ上昇２％＜２０秒＞＜３回まで重複可＞",
@@ -17928,15 +17928,15 @@
         "オーラ白",
         "デバフ"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 15,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1013",
       "legacyId": 1013,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "神獣の刻印 II",
       "description": "＜オーラ白＞技命中時、相手に被ダメ上昇３％＜２０秒＞＜４回まで重複可＞",
@@ -17946,15 +17946,15 @@
         "オーラ白",
         "デバフ"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 16,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1014",
       "legacyId": 1014,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "エレメンタルマスター I",
       "description": "オーラ技発動時、所持しているオーラ技の数だけ与ダメ上昇＜１個につき１％＞＜１５秒＞＜１回＞",
@@ -17963,15 +17963,15 @@
       "tags": [
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 17,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1015",
       "legacyId": 1015,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "エレメンタルマスター II",
       "description": "オーラ技発動時、所持しているオーラ技の数だけ与ダメ上昇＜１個につき１％＞＜２０秒＞＜１回＞",
@@ -17980,18 +17980,18 @@
       "tags": [
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 18,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1016",
       "legacyId": 1016,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "晴れの日アドバンテージ I",
-      "description": "[自身有利]自身のオーラと発動技のオーラ致でクリ率上昇Lv3<br>天候[晴れ]でさらに与ダメ上昇Lv2",
+      "description": "[自身有利]自身のオーラと発動技のオーラ一致でクリ率上昇Lv3<br>天候[晴れ]でさらに与ダメ上昇Lv2",
       "source": "閃き",
       "rarity": "SSR",
       "tags": [
@@ -17999,18 +17999,18 @@
         "クリティカル",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 19,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1017",
       "legacyId": 1017,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "晴れの日アドバンテージ II",
-      "description": "[自身有利]自身のオーラと発動技のオーラ致でクリ率上昇Lv5<br>天候[晴れ]でさらに与ダメ上昇Lv2",
+      "description": "[自身有利]自身のオーラと発動技のオーラ一致でクリ率上昇Lv5<br>天候[晴れ]でさらに与ダメ上昇Lv2",
       "source": "閃き",
       "rarity": "SSR",
       "tags": [
@@ -18018,15 +18018,15 @@
         "クリティカル",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 20,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1018",
       "legacyId": 1018,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "ユニバースレイジー I",
       "description": "＜オーラ白＞技命中時、相手の忠誠度を２０％減少＜２０秒＞＜１回＞",
@@ -18036,15 +18036,15 @@
         "オーラ白",
         "デバフ"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 21,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1019",
       "legacyId": 1019,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "ユニバースレイジー II",
       "description": "＜オーラ白＞技命中時、相手の忠誠度を４０％減少＜２０秒＞＜１回＞",
@@ -18054,15 +18054,15 @@
         "オーラ白",
         "デバフ"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 22,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1020",
       "legacyId": 1020,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "ワンフォーシールド I",
       "description": "[自身白]＜オーラ白＞技発動時、ライフ２５％分の【シールド】を展開する＜２０秒＞＜１回＞",
@@ -18072,15 +18072,15 @@
         "オーラ白",
         "シールド"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 23,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-1021",
       "legacyId": 1021,
-      "cardId": null,
+      "cardId": "e9-SSR-hakuou",
       "sourceName": "白凰(ライバル)",
       "name": "ワンフォーシールド II",
       "description": "[自身白]＜オーラ白＞技発動時、ライフ２５％分の【シールド】を展開する＜２０秒＞＜１回＞、この能力の【シールド】破壊まで与ダメ上昇Lv4",
@@ -18090,8 +18090,8 @@
         "オーラ白",
         "シールド"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 24,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -18502,7 +18502,7 @@
     {
       "abilityId": "ab-1044",
       "legacyId": 1044,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "ビューティシフト I",
       "description": "自身＜小さい＞でオーラ技が命中したとき、回避率上昇Lv3＆クリ率上昇Lv1＜２０秒＞",
@@ -18512,8 +18512,8 @@
         "回避",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 5,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18522,7 +18522,7 @@
     {
       "abilityId": "ab-1045",
       "legacyId": 1045,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "ビューティシフト II",
       "description": "自身＜小さい＞でオーラ技が命中したとき、回避率上昇Lv5＆クリ率上昇Lv2＜２０秒＞",
@@ -18532,8 +18532,8 @@
         "回避",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 6,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18542,7 +18542,7 @@
     {
       "abilityId": "ab-1046",
       "legacyId": 1046,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "マンナンチャージ I",
       "description": "残りライフが５０％以下のとき、かしこさ上昇Lv3＆ちから上昇Lv2＜２０秒＞",
@@ -18552,8 +18552,8 @@
         "不利以外",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 7,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18562,7 +18562,7 @@
     {
       "abilityId": "ab-1047",
       "legacyId": 1047,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "マンナンチャージ II",
       "description": "残りライフが５０％以下のとき、かしこさ上昇Lv5＆ちから上昇Lv4＜２０秒＞",
@@ -18572,8 +18572,8 @@
         "不利以外",
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 8,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18582,7 +18582,7 @@
     {
       "abilityId": "ab-1048",
       "legacyId": 1048,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "シェルシェイヴ I",
       "description": "[序盤]＜オーラ赤＞技発動時、与ダメ上昇Lv4",
@@ -18592,8 +18592,8 @@
         "オーラ赤",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 9,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18602,7 +18602,7 @@
     {
       "abilityId": "ab-1049",
       "legacyId": 1049,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "シェルシェイヴ II",
       "description": "[序盤]＜オーラ赤＞技発動時、与ダメ上昇Lv7",
@@ -18612,8 +18612,8 @@
         "オーラ赤",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 10,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18622,7 +18622,7 @@
     {
       "abilityId": "ab-1050",
       "legacyId": 1050,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "レッドアディション I",
       "description": "オーラ技発動時、丈夫さの８％を攻撃ステータスに加算する",
@@ -18631,8 +18631,8 @@
       "tags": [
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 11,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18641,7 +18641,7 @@
     {
       "abilityId": "ab-1051",
       "legacyId": 1051,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "レッドアディション II",
       "description": "オーラ技発動時、丈夫さの１５％を攻撃ステータスに加算する",
@@ -18650,8 +18650,8 @@
       "tags": [
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 12,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18660,7 +18660,7 @@
     {
       "abilityId": "ab-1052",
       "legacyId": 1052,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "渾身フレイムパワー I",
       "description": "[序盤]ライフが１００％の時、命中率上昇Lv4",
@@ -18670,8 +18670,8 @@
         "命中強化",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 13,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18680,7 +18680,7 @@
     {
       "abilityId": "ab-1053",
       "legacyId": 1053,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "渾身フレイムパワー II",
       "description": "[序盤]ライフが１００％の時、命中率上昇Lv6",
@@ -18690,8 +18690,8 @@
         "命中強化",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 14,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18700,7 +18700,7 @@
     {
       "abilityId": "ab-1054",
       "legacyId": 1054,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "オウリュウストロング I",
       "description": "与ダメージ上昇Lv1",
@@ -18709,8 +18709,8 @@
       "tags": [
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 15,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18719,7 +18719,7 @@
     {
       "abilityId": "ab-1055",
       "legacyId": 1055,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "オウリュウストロング II",
       "description": "与ダメージ上昇Lv2",
@@ -18728,8 +18728,8 @@
       "tags": [
         "攻撃強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 16,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18738,7 +18738,7 @@
     {
       "abilityId": "ab-1056",
       "legacyId": 1056,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "ミヤビシフト I",
       "description": "＜オーラ赤＞技命中時与ダメ上昇Lv3/＜オーラなし＞技命中時クリ率上昇Lv3/どちらか１回＜２０秒＞",
@@ -18749,8 +18749,8 @@
         "攻撃強化",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 17,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18759,7 +18759,7 @@
     {
       "abilityId": "ab-1057",
       "legacyId": 1057,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "ミヤビシフト II",
       "description": "＜オーラ赤＞技命中時与ダメ上昇Lv5/＜オーラなし＞技命中時クリ率上昇Lv5/どちらか１回＜２０秒＞",
@@ -18770,8 +18770,8 @@
         "攻撃強化",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 18,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18780,7 +18780,7 @@
     {
       "abilityId": "ab-1058",
       "legacyId": 1058,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "クイーンエイム I",
       "description": "[自身赤]零距離技発動時、命中率上昇Lv3＜２０秒＞＜１回＞",
@@ -18790,8 +18790,8 @@
         "オーラ赤",
         "命中強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 19,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18800,7 +18800,7 @@
     {
       "abilityId": "ab-1059",
       "legacyId": 1059,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "クイーンエイム II",
       "description": "[自身赤]零距離技発動時、命中率上昇Lv5＜２０秒＞＜１回＞",
@@ -18810,8 +18810,8 @@
         "オーラ赤",
         "命中強化"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 20,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18820,7 +18820,7 @@
     {
       "abilityId": "ab-1060",
       "legacyId": 1060,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "ニシキインパクト I",
       "description": "[自身赤]クリティカルダメージ上昇Lv3",
@@ -18830,8 +18830,8 @@
         "オーラ赤",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 21,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18840,7 +18840,7 @@
     {
       "abilityId": "ab-1061",
       "legacyId": 1061,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "ニシキインパクト II",
       "description": "[自身赤]クリティカルダメージ上昇Lv6",
@@ -18850,8 +18850,8 @@
         "オーラ赤",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 22,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18860,7 +18860,7 @@
     {
       "abilityId": "ab-1062",
       "legacyId": 1062,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "ドラゴンレンジ I",
       "description": "相手より丈夫さステータスが高いとき、命中率上昇Lv2＆クリ率上昇Lv1",
@@ -18870,8 +18870,8 @@
         "命中強化",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 23,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -18880,7 +18880,7 @@
     {
       "abilityId": "ab-1063",
       "legacyId": 1063,
-      "cardId": null,
+      "cardId": "a9-SSR-ban",
       "sourceName": "バン(ライバル)",
       "name": "ドラゴンレンジ II",
       "description": "相手より丈夫さステータスが高いとき、命中率上昇Lv4＆クリ率上昇Lv2",
@@ -18890,8 +18890,8 @@
         "命中強化",
         "クリティカル"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 24,
+      "linkStatus": "resolved",
       "flags": [
         "duplicate-candidate"
       ],
@@ -24477,6 +24477,119 @@
         "無機"
       ],
       "sortOrder": 12,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1383",
+      "legacyId": null,
+      "cardId": "c9-SSR-safin",
+      "sourceName": "サフィン",
+      "name": "インフェルノスマッシュ I",
+      "description": "[前半]オーラ有利時、命中率＆クリ率上昇Lv2",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "クリティカル",
+        "命中強化",
+        "前半",
+        "有利時"
+      ],
+      "sortOrder": 5,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1384",
+      "legacyId": null,
+      "cardId": "c9-SSR-safin",
+      "sourceName": "サフィン",
+      "name": "インフェルノスマッシュ II",
+      "description": "[前半]オーラ有利時、命中率＆クリ率上昇Lv4",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "クリティカル",
+        "命中強化",
+        "前半",
+        "有利時"
+      ],
+      "sortOrder": 6,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1385",
+      "legacyId": null,
+      "cardId": "c9-SSR-safin",
+      "sourceName": "サフィン",
+      "name": "キラーアディション I",
+      "description": "＜オーラ黄＞技発動時、丈夫さの１０％を攻撃ステータスに加算する",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "オーラ黄",
+        "攻撃強化"
+      ],
+      "sortOrder": 21,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1386",
+      "legacyId": null,
+      "cardId": "c9-SSR-safin",
+      "sourceName": "サフィン",
+      "name": "キラーアディション II",
+      "description": "＜オーラ黄＞技発動時、丈夫さの２０％を攻撃ステータスに加算する",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "オーラ黄",
+        "攻撃強化"
+      ],
+      "sortOrder": 22,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1387",
+      "legacyId": null,
+      "cardId": "c9-SSR-safin",
+      "sourceName": "サフィン",
+      "name": "ブラッディバニッシュ I",
+      "description": "＜オーラ黄＞技命中時、シールドを破壊＜１回＞",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "オーラ黄",
+        "シールド"
+      ],
+      "sortOrder": 23,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1388",
+      "legacyId": null,
+      "cardId": "c9-SSR-safin",
+      "sourceName": "サフィン",
+      "name": "ブラッディバニッシュ II",
+      "description": "＜オーラ黄＞技命中時、与ダメ上昇Lv7＆シールドを破壊＜１回＞",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "オーラ黄",
+        "シールド",
+        "命中強化"
+      ],
+      "sortOrder": 24,
       "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
