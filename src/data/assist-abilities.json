@@ -6,9 +6,9 @@
   "generatedAt": null,
   "counts": {
     "abilities": 1388,
-    "resolved": 961,
+    "resolved": 973,
     "ambiguous": 0,
-    "unlinked": 427,
+    "unlinked": 415,
     "duplicateCandidates": 44
   },
   "abilities": [
@@ -12629,7 +12629,7 @@
     {
       "abilityId": "ab-0717",
       "legacyId": 717,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "料理人 I",
       "description": "[怪物]＜有利＞技命中時、次の効果が発動<br>・クリティカル確定<br>・相手に[丈夫さ＜－３０％＞＜２０秒＞]を付与＜１回＞",
@@ -12641,15 +12641,15 @@
         "怪物",
         "有利時"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 1,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0718",
       "legacyId": 718,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "料理人 II",
       "description": "[怪物]＜有利＞技発動時、次の効果が発動<br>・クリティカル確定<br>・相手に[丈夫さ＜－３０％＞＜２０秒＞]を付与＜１回＞<br>・[自身黒]必中Lv1＜１回＞",
@@ -12663,15 +12663,15 @@
         "怪物",
         "有利時"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 2,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0719",
       "legacyId": 719,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "紫克衆 I",
       "description": "[怪物]残りライフ１０％未満時、次の効果が発動＜１回＞<br>・最大ライフ３０％分の【シールド】展開＜２０秒＞",
@@ -12681,15 +12681,15 @@
         "シールド",
         "怪物"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 3,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0720",
       "legacyId": 720,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "紫克衆 II",
       "description": "[怪物]残りライフ２０％未満時、次の効果が発動＜１回＞<br>・最大ライフ５０％分の【シールド】展開＜２０秒＞<br>・[自身黒]時、【シールド】の最大値＜＋３５０＞",
@@ -12700,15 +12700,15 @@
         "シールド",
         "怪物"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 4,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0721",
       "legacyId": 721,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "[黒]剛将",
       "description": "＜オーラ黒＞ちから技発動時、与ダメ上昇Lv4＜２０秒＞＜１回＞",
@@ -12717,60 +12717,60 @@
       "tags": [
         "オーラ黒"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 5,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0722",
       "legacyId": 722,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "[砂漠]闘志",
       "description": "[砂漠]与ダメ上昇Lv3",
       "source": "閃き",
       "rarity": "SSR",
       "tags": [],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 6,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0723",
       "legacyId": 723,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "[海岸]闘志",
       "description": "[海岸]与ダメ上昇Lv3",
       "source": "閃き",
       "rarity": "SSR",
       "tags": [],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 7,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0724",
       "legacyId": 724,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "[悪天候]ちから＋１００",
       "description": "[悪天候]ちからステータス＋１００",
       "source": "閃き",
       "rarity": "SSR",
       "tags": [],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 8,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0725",
       "legacyId": 725,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "[怪物]重撃",
       "description": "[怪物]ちから技命中時、連撃Lv1×１回",
@@ -12780,15 +12780,15 @@
         "連撃",
         "怪物"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 9,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0726",
       "legacyId": 726,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "[自身黒]ちから＋３%",
       "description": "[自身黒]ちからステータスを３％上昇",
@@ -12797,15 +12797,15 @@
       "tags": [
         "オーラ黒"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 10,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0727",
       "legacyId": 727,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "[怪物]ちから＋３%",
       "description": "[怪物]ちからステータスを３％上昇",
@@ -12814,23 +12814,23 @@
       "tags": [
         "怪物"
       ],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 11,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0728",
       "legacyId": 728,
-      "cardId": null,
+      "cardId": "f2k-SSR-shionresort",
       "sourceName": "シオン",
       "name": "[砂漠]ちから＋１００",
       "description": "[砂漠]ちからステータス＋１００",
       "source": "閃き",
       "rarity": "SSR",
       "tags": [],
-      "sortOrder": null,
-      "linkStatus": "unlinked",
+      "sortOrder": 12,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
