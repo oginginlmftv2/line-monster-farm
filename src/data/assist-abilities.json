@@ -24611,7 +24611,7 @@
       "sortOrder": 1,
       "linkStatus": "resolved",
       "flags": [],
-      "status": "draft"
+      "status": "verified"
     },
     {
       "abilityId": "ab-1390",
@@ -24629,7 +24629,7 @@
       "sortOrder": 2,
       "linkStatus": "resolved",
       "flags": [],
-      "status": "draft"
+      "status": "verified"
     },
     {
       "abilityId": "ab-1391",
@@ -24646,7 +24646,7 @@
       "sortOrder": 3,
       "linkStatus": "resolved",
       "flags": [],
-      "status": "draft"
+      "status": "verified"
     },
     {
       "abilityId": "ab-1392",
@@ -24665,7 +24665,7 @@
       "sortOrder": 6,
       "linkStatus": "resolved",
       "flags": [],
-      "status": "draft"
+      "status": "verified"
     },
     {
       "abilityId": "ab-1393",
@@ -24683,7 +24683,7 @@
       "sortOrder": 7,
       "linkStatus": "resolved",
       "flags": [],
-      "status": "draft"
+      "status": "verified"
     }
   ]
 }
