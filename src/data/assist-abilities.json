@@ -5,9 +5,9 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 1383,
-    "resolved": 949,
-    "ambiguous": 7,
+    "abilities": 1388,
+    "resolved": 961,
+    "ambiguous": 0,
     "unlinked": 427,
     "duplicateCandidates": 44
   },
@@ -1100,7 +1100,7 @@
     {
       "abilityId": "ab-0058",
       "legacyId": 58,
-      "cardId": null,
+      "cardId": "a10j-SSR-fureria",
       "sourceName": "フレリア",
       "name": "古代トチカの教え I",
       "description": "[獣族]技発動時、技のRに応じて次の能力を付与＜１回＞<br>・R3以上：[命中率＜＋１０％＞]付与<br>・R4以上：[昂気Lv1（攻撃ステータスとガッツ回復速度＜＋１０％＞）＜２０秒＞]付与",
@@ -1111,15 +1111,15 @@
         "命中強化",
         "獣族"
       ],
-      "sortOrder": null,
-      "linkStatus": "ambiguous",
+      "sortOrder": 4,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0059",
       "legacyId": 59,
-      "cardId": null,
+      "cardId": "a10j-SSR-fureria",
       "sourceName": "フレリア",
       "name": "古代トチカの教え II",
       "description": "[獣族]技発動時、技のRに応じて次の能力を付与＜１回＞<br>・R3以上：[命中率＜＋１０％＞]<br>・R4以上：[昂気Lv1＜２０秒＞]<br>・R5以上：[増強Lv1（ライフ以外の全ステータス＜＋１０％＞）]",
@@ -1129,15 +1129,15 @@
         "命中強化",
         "獣族"
       ],
-      "sortOrder": null,
-      "linkStatus": "ambiguous",
+      "sortOrder": 5,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0060",
       "legacyId": 60,
-      "cardId": null,
+      "cardId": "a10j-SSR-fureria",
       "sourceName": "フレリア",
       "name": "古代トチカのちから・序",
       "description": "バトル開始時、次の効果発動<br>・ライフ以外のステータス＜＋５％＞<br>・一度に２０以上ガッツダメージ受けた時、技ステータス＜＋４＞、[有利]時はダメージ＜１０％＞の追撃を＜１回＞追加＜１０秒＞",
@@ -1148,15 +1148,15 @@
         "獣族",
         "有利時"
       ],
-      "sortOrder": null,
-      "linkStatus": "ambiguous",
+      "sortOrder": 1,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0061",
       "legacyId": 61,
-      "cardId": null,
+      "cardId": "a10j-SSR-fureria",
       "sourceName": "フレリア",
       "name": "古代トチカのちから・破",
       "description": "[獣族]バトル開始時、次の効果発動<br>・被ダメブロック＜＋１５％＞<br>・モン類レベル１０以上の時、自身のモン類レベル×＜２％＞をダメージに乗算する",
@@ -1166,15 +1166,15 @@
         "被ダメ軽減",
         "獣族"
       ],
-      "sortOrder": null,
-      "linkStatus": "ambiguous",
+      "sortOrder": 2,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0062",
       "legacyId": 62,
-      "cardId": null,
+      "cardId": "a10j-SSR-fureria",
       "sourceName": "フレリア",
       "name": "古代トチカのちから・急",
       "description": "バトル開始時、ライフ＜＋２００＞と次の効果を発動<br>・[獣族][古代トチカのちから・序]発動中、相手の攻撃ステータスを＜２０％＞吸収<br>・[獣族][古代トチカのちから・破]発動中<br>・次の発動技を有利オーラに変貌＜３回＞",
@@ -1183,8 +1183,8 @@
       "tags": [
         "獣族"
       ],
-      "sortOrder": null,
-      "linkStatus": "ambiguous",
+      "sortOrder": 3,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -10078,7 +10078,7 @@
     {
       "abilityId": "ab-0574",
       "legacyId": 574,
-      "cardId": null,
+      "cardId": "a10j-MR-fureria",
       "sourceName": "フレリア",
       "name": "フレリアの試練 I",
       "description": "[序盤][獣族]＜オーラ不利以外＞技を受けたとき、次の効果を発動<br>・相手の攻撃ステータスをちからとかしこさの低い方にする<br>・相手の攻撃ステータス減少＜－１５％＞",
@@ -10090,15 +10090,15 @@
         "不利以外",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "ambiguous",
+      "sortOrder": 4,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
     {
       "abilityId": "ab-0575",
       "legacyId": 575,
-      "cardId": null,
+      "cardId": "a10j-MR-fureria",
       "sourceName": "フレリア",
       "name": "フレリアの試練 II",
       "description": "[序盤][獣族]＜オーラ不利以外＞技を受けたとき、次の効果を発動<br>・相手の攻撃ステータスをちからとかしこさの低い方にする<br>・相手の攻撃ステータス減少＜－３０％＞",
@@ -10110,8 +10110,8 @@
         "不利以外",
         "序盤"
       ],
-      "sortOrder": null,
-      "linkStatus": "ambiguous",
+      "sortOrder": 5,
+      "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
     },
@@ -24593,6 +24593,97 @@
       "linkStatus": "resolved",
       "flags": [],
       "status": "verified"
+    },
+    {
+      "abilityId": "ab-1389",
+      "legacyId": null,
+      "cardId": "a10j-MR-fureria",
+      "sourceName": "フレリア",
+      "name": "古代トチカのちから・序",
+      "description": "バトル開始時、次の効果発動<br>・ライフ以外のステータス＜＋５％＞<br>・一度に２０以上ガッツダメージ受けた時、技ステータス＜＋４＞、[有利]時はダメージ＜１０％＞の追撃を＜１回＞追加＜１０秒＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "追撃",
+        "獣族",
+        "有利時"
+      ],
+      "sortOrder": 1,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "draft"
+    },
+    {
+      "abilityId": "ab-1390",
+      "legacyId": null,
+      "cardId": "a10j-MR-fureria",
+      "sourceName": "フレリア",
+      "name": "古代トチカのちから・破",
+      "description": "[獣族]バトル開始時、次の効果発動<br>・被ダメブロック＜＋１５％＞<br>・モン類レベル１０以上の時、自身のモン類レベル×＜２％＞をダメージに乗算する",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "被ダメ軽減",
+        "獣族"
+      ],
+      "sortOrder": 2,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "draft"
+    },
+    {
+      "abilityId": "ab-1391",
+      "legacyId": null,
+      "cardId": "a10j-MR-fureria",
+      "sourceName": "フレリア",
+      "name": "古代トチカのちから・急",
+      "description": "バトル開始時、ライフ＜＋２００＞と次の効果を発動<br>・[獣族][古代トチカのちから・序]発動中、相手の攻撃ステータスを＜２０％＞吸収<br>・[獣族][古代トチカのちから・破]発動中<br>・次の発動技を有利オーラに変貌＜３回＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "獣族"
+      ],
+      "sortOrder": 3,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "draft"
+    },
+    {
+      "abilityId": "ab-1392",
+      "legacyId": null,
+      "cardId": "a10j-MR-fureria",
+      "sourceName": "フレリア",
+      "name": "古代トチカの教え I",
+      "description": "[獣族]技発動時、技のRに応じて次の能力を付与＜１回＞<br>・R3以上：[命中率＜＋１０％＞]付与<br>・R4以上：[昂気Lv1（攻撃ステータスとガッツ回復速度＜＋１０％＞）＜２０秒＞]付与",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "ガッツ回復",
+        "命中強化",
+        "獣族"
+      ],
+      "sortOrder": 6,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "draft"
+    },
+    {
+      "abilityId": "ab-1393",
+      "legacyId": null,
+      "cardId": "a10j-MR-fureria",
+      "sourceName": "フレリア",
+      "name": "古代トチカの教え II",
+      "description": "[獣族]技発動時、技のRに応じて次の能力を付与＜１回＞<br>・R3以上：[命中率＜＋１０％＞]<br>・R4以上：[昂気Lv1＜２０秒＞]<br>・R5以上：[増強Lv1（ライフ以外の全ステータス＜＋１０％＞）]",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "命中強化",
+        "獣族"
+      ],
+      "sortOrder": 7,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "draft"
     }
   ]
 }
