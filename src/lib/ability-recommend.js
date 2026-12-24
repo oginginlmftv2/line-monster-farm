@@ -8,6 +8,8 @@
  *     行ごとの条件（料理人 II の [自身黒]必中 など）が合わない行は点に入れない。
  *     技条件は技DBがあれば実際の技の色・種類・間合い、無ければオーラ一致で代用
  *   - 点はその体に合わせて出し直す（技の色の割合）。基礎データの間合い適性は見ない（2026-09-28。開始時の値は上げられるため）
+ *   - 同名・同説明の能力は1つにまとめる。同じ名前のカードの SSR と MR の両方でもらえるときは、入手先に MR を出す
+ *     （2026-12-24・管理者判断。例：フレリアの古代トチカのちから・急）。別のカードどうしでは入れ替えない
  *   - 点の上位 LIMIT 件を選び、番号は振らずに発売が新しい順に並べる（点と順位はページに出さない）
  */
 
@@ -63,6 +65,24 @@ function monsterContext(ownSkills) {
   return ctx;
 }
 
+/** 同名・同説明のまとまりごとに、入手先として案内する行を1つ選ぶ。先に並んでいるものを使い、同じ名前のカードの MR があればそちらにする */
+function preferredRows(scoreRows, cardById) {
+  const cardOf = row => (row.cardId && cardById.get(row.cardId)) || null;
+  const isMrOfSameCard = (current, row) => {
+    const [from, to] = [cardOf(current), cardOf(row)];
+    return !!from && !!to && from.name === to.name && from.rarity !== 'MR' && to.rarity === 'MR';
+  };
+  const byGroup = new Map();
+  for (const row of scoreRows) {
+    if (row.source !== 'イベント' || row.power == null) continue;
+    const current = byGroup.get(row.group);
+    if (!current) byGroup.set(row.group, { row, orderId: row.abilityId });
+    // orderId は先頭の行のまま持つ。入手先を替えても、選ばれる能力と並び順は変えない
+    else if (isMrOfSameCard(current.row, row)) current.row = row;
+  }
+  return [...byGroup.values()];
+}
+
 /**
  * @param monster      monster-ids.json の1体（aura・mon・blood・id）
  * @param ownSkills    その体が使える技（血統の共通技＋自分の固有技）。技DBが無い血統は []
@@ -73,11 +93,8 @@ function monsterContext(ownSkills) {
  */
 function recommendAbilities({ monster, ownSkills, scoreRows, abilityById, cardById, scorer, parser, limit = LIMIT }) {
   const ctx = monsterContext(ownSkills);
-  const seen = new Set();
   const candidates = [];
-  for (const row of scoreRows) {
-    if (row.source !== 'イベント' || row.power == null || seen.has(row.group)) continue;
-    seen.add(row.group);
+  for (const { row, orderId } of preferredRows(scoreRows, cardById)) {
     const ability = abilityById.get(row.abilityId);
     if (!ability) continue;
     const parsed = parser.parseAbility(ability);
@@ -97,13 +114,14 @@ function recommendAbilities({ monster, ownSkills, scoreRows, abilityById, cardBy
       releasedAt: card && card.releasedAt ? card.releasedAt : null,
       power,
       parsed,
+      orderId,
     });
   }
   // 点の上位から選び、表示は発売が新しい順（発売日の無いものは後ろ。同じ日は abilityId の新しい順）
   return candidates
-    .sort((a, b) => b.power - a.power || a.abilityId.localeCompare(b.abilityId))
+    .sort((a, b) => b.power - a.power || a.orderId.localeCompare(b.orderId))
     .slice(0, limit)
-    .sort((a, b) => String(b.releasedAt || '').localeCompare(String(a.releasedAt || '')) || b.abilityId.localeCompare(a.abilityId));
+    .sort((a, b) => String(b.releasedAt || '').localeCompare(String(a.releasedAt || '')) || b.orderId.localeCompare(a.orderId));
 }
 
 module.exports = { LIMIT, recommendAbilities, applyMatches, skillMatches, monsterContext, isStateChange };

@@ -105,4 +105,28 @@ assert.ok(withGreen.some(item => item.abilityId === greenSkill), '緑の技を�
   assert.deepStrictEqual(Object.keys(monsterContext([])), []);
 }
 
+// --- 同じ名前のカードの SSR と MR の両方にある能力は、入手先を MR にする（2026-12-24）。別のカードの MR には替えない
+{
+  const text = '[獣族]技発動時、完全回避Lv2<1回>';
+  const row = (abilityId, cardId) => ({ abilityId, name: '両方の能力', description: text, source: 'イベント', cardId });
+  const twoCards = [
+    { cardId: 'ssr', name: '師匠', rarity: 'SSR', releasedAt: '2026/02/28' },
+    { cardId: 'mr', name: '師匠', rarity: 'MR', releasedAt: '2026/02/28' },
+    { cardId: 'other-mr', name: '別のカード', rarity: 'MR', releasedAt: '2026/08/01' },
+  ];
+  const pick = list => recommendAbilities({
+    ...base,
+    monster: tamamo,
+    ownSkills: [],
+    scoreRows: computeAbilityScores({ abilities: list, cards: twoCards, rubric, parser }).rows,
+    abilityById: new Map(list.map(a => [a.abilityId, a])),
+    cardById: new Map(twoCards.map(c => [c.cardId, c])),
+  }).map(item => `${item.abilityId}:${item.card && item.card.cardId}`);
+  assert.deepStrictEqual(pick([row('ab-0001', 'ssr'), row('ab-0002', 'mr')]), ['ab-0002:mr']);
+  assert.deepStrictEqual(pick([row('ab-0001', 'mr'), row('ab-0002', 'ssr')]), ['ab-0001:mr']);
+  assert.deepStrictEqual(pick([row('ab-0001', 'ssr')]), ['ab-0001:ssr']);
+  assert.deepStrictEqual(pick([row('ab-0001', 'ssr'), row('ab-0002', 'other-mr')]), ['ab-0001:ssr']);
+  assert.deepStrictEqual(pick([row('ab-0001', 'ssr'), row('ab-0002', 'other-mr'), row('ab-0003', 'mr')]), ['ab-0003:mr']);
+}
+
 console.log('test-ability-recommend: OK');
