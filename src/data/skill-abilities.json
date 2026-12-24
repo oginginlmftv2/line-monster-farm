@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 781
+    "abilities": 798
   },
   "abilities": [
     {
@@ -9611,6 +9611,214 @@
       "tags": [],
       "buffs": [],
       "sortOrder": 781,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0782",
+      "name": "身軽",
+      "version": 1,
+      "baseName": "身軽",
+      "level": null,
+      "description": "対象技発動時、自身に次の効果＜20秒＞＜1回＞\n・消費ガッツ＜-10%＞\n・移動速度＜+10%＞\n・回避率＜+5%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 782,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0783",
+      "name": "風上",
+      "version": 1,
+      "baseName": "風上",
+      "level": null,
+      "description": "対象技発動時、自身に次の効果＜15秒＞＜重複不可＞\n・ちからステータス400ごとに、命中率＜+3%＞＜最大15%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 783,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0784",
+      "name": "闘気",
+      "version": 1,
+      "baseName": "闘気",
+      "level": null,
+      "description": "対象技発動時、自身に次の効果＜15秒＞＜重複不可＞\n・ちからステータス400ごとに、[業物Lv2]＜最大Lv10＞",
+      "tags": [],
+      "buffs": [
+        "bf-0021"
+      ],
+      "sortOrder": 784,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0785",
+      "name": "アイアンクラップ",
+      "version": 1,
+      "baseName": "アイアンクラップ",
+      "level": null,
+      "description": "対象技命中時、次の効果＜1回＞\n・相手のちからステータス＜-10%＞\n・自身のちからステータス＜+10%＞\n・ガッツ回復速度＜+20%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 785,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0786",
+      "name": "瞬撃",
+      "version": 1,
+      "baseName": "瞬撃",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・攻撃ステ＜10%＞の追撃を＜1回＞与える\n・[モン類有利]ちからステータス＜+15%＞\n・自身に[命中率＜+3%＞]付与",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 786,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0787",
+      "name": "ドラゴンキック",
+      "version": 1,
+      "baseName": "ドラゴンキック",
+      "level": null,
+      "description": "対象技発動時、次の効果\n・人気度100を超えた分を命中率に加算＜最大20%＞\n・自身がこれまでに技を発動した回数に応じてクリ率＜+3%＞＜最大30%＞\n・対象技命中時、ダメージ＜10%＞の追撃を＜5回＞与える",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 787,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0788",
+      "name": "超バックナックル",
+      "version": 1,
+      "baseName": "超バックナックル",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・相手に[暗闇Lv1＜20秒＞]を付与\n・攻撃ステータス＜+10%＞\n・[モン類有利]攻撃ステータス＜+15%＞",
+      "tags": [],
+      "buffs": [
+        "bf-0024"
+      ],
+      "sortOrder": 788,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0789",
+      "name": "暗けい",
+      "version": 1,
+      "baseName": "暗けい",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・攻撃ステ＜10%＞の追撃を＜1回＞与える\n・[モン類有利]攻撃ステータス＜+15%＞\n・[有利]有利オーラに変換＜1回＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 789,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0790",
+      "name": "デスファイナル",
+      "version": 1,
+      "baseName": "デスファイナル",
+      "level": null,
+      "description": "対象技発動時、次の効果\n・相手に[恐怖]と[不安]が合計で偶数個付与される毎に、必中Lv1\n・対象技命中時、ダメージ＜10%＞の追撃を＜4回＞与える",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 790,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0791",
+      "name": "ワンダーケイオス",
+      "version": 1,
+      "baseName": "ワンダーケイオス",
+      "level": null,
+      "description": "バトル開始時、自身と相手にそれぞれ次の効果\n・ライフ以外のランダムなステータス3つを＜+5%＞、[有利]なら自身は＜+10%＞\n・ライフ以外のランダムなステータス3つを＜-5%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 791,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0792",
+      "name": "デスゲート",
+      "version": 1,
+      "baseName": "デスゲート",
+      "level": null,
+      "description": "対象技命中時、相手の[恐怖]と[不安]の合計数だけ、次の効果\n・ガッツ＜5＞回復\n・ダメージ＜5%＞の追撃を与える",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 792,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0793",
+      "name": "デスダンス",
+      "version": 1,
+      "baseName": "デスダンス",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・ダメージ＜20%＞の追撃を＜4回＞与える\n・相手の[恐怖]と[不安]の合計数分、攻撃ステータス＜+3%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 793,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0794",
+      "name": "アビススラッシュ",
+      "version": 1,
+      "baseName": "アビススラッシュ",
+      "level": null,
+      "description": "対象技発動時、次の効果\n・[有利]有利オーラに変換＜1回＞\n・残りライフが多いほど全技性能上昇＜最大+10＞\n・対象技命中時、ダメージ＜5%＞の追撃を＜8回＞与える",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 794,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0795",
+      "name": "エクスキューション",
+      "version": 1,
+      "baseName": "エクスキューション",
+      "level": null,
+      "description": "対象技発動時、次の効果\n・自身の残りライフが60%以上の時、命中率＜+15%＞\n・相手の残りライフが65%以下の時、技ダメージ＜+15＞\n・相手の残りライフが50%以下の時、クリティカルダメージ＜+80%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 795,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0796",
+      "name": "メランコリー",
+      "version": 1,
+      "baseName": "メランコリー",
+      "level": null,
+      "description": "対象技発動時、間合い適性がS+以上で次の効果\n・ちからとかしこさの高い方を攻撃ステータスとして使用。攻撃ステータス＜+15%＞をさらに加算\n・命中率＜+10%＞、[間合い適性SS以上]なら＜+20%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 796,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0797",
+      "name": "冥界の炎",
+      "version": 1,
+      "baseName": "冥界の炎",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・技ダメージ＜+10＞\n・ダメージ＜30%＞の追撃を＜1回＞与える\n・残りライフ50%以上の時、攻撃ステータス＜+20%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 797,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0798",
+      "name": "ネクロスラッシュ",
+      "version": 1,
+      "baseName": "ネクロスラッシュ",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・ダメージ＜10%＞の追撃を＜5回＞与える\n・[有利]有利オーラに変換＜1回＞\n・残りライフが50%以上の時、攻撃ステータス＜+20%＞",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 798,
       "status": "verified"
     }
   ]
