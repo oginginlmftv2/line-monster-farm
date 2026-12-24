@@ -440,6 +440,8 @@ def walk(s, find, visit, pitch):
     """枠を上から順に全部まわる。送った量から通しの位置を付けて二重を避け、段の間隔が飛んでいたら撮り漏れとして止まる。
     find は (上端, 下端, 種類) を返す。種類が None の枠は数えるだけで開かない。返り値は開いた件数"""
     off, base, seen = 0, None, []
+    if any(plain('がありません') in plain(t) and 1100 <= y <= 1230 for t, x, y in s.t):
+        return 0        # 「能力がありません」（フレリアSSR。2026-12-24 実機）
     first = find(s.a)
     if not first or first[0][0] > 850:
         raise Stop(f'枠が見つからないか、いちばん上から始まっていない: {s.path}')
@@ -692,7 +694,10 @@ def main():
     log(f'対象 {len(targets)}枚・{len(groups)}組（{",".join(kinds)}）')
     s, matcher, got, why, end, t0 = Session(dev), Matcher(cards), 0, {}, '全部まわった', time.time()
     try:
-        if s.look() != 'list':
+        if s.look() == 'detail':        # 前の回が詳細を開いたまま止まった続き
+            s.tap('詳細をとじる', 414, 1577)
+            s.expect('list')
+        if s.screen != 'list':
             raise Stop(f'「アシストカード一覧」から始める（今は {s.screen}）: {s.path}')
         for g in groups.values():
             n, w = run_group(s, book, matcher, g, kinds, a.max - got)
