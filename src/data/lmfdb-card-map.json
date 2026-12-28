@@ -525,6 +525,16 @@
       "sourceName": "ベル",
       "rarity": "MR",
       "cardId": "c0012-MR"
+    },
+    {
+      "sourceName": "ミカ",
+      "rarity": "MR",
+      "cardId": "c0013-MR"
+    },
+    {
+      "sourceName": "メリーナ",
+      "rarity": "MR",
+      "cardId": "c0014-MR"
     }
   ]
 }
