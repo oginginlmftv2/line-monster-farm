@@ -312,6 +312,38 @@
       "rerollPriority": false,
       "status": "published",
       "publishedAt": "2026-12-20"
+    },
+    {
+      "gachaId": "20261231-1",
+      "name": "新年超スタフェス",
+      "gachaType": "超スタフェス",
+      "image": "gacha-banner/20261231-1.jpg",
+      "startAt": "2026-12-31T15:00+09:00",
+      "endAt": "2027-01-31T14:59+09:00",
+      "explanation": "",
+      "pickupMonsters": [
+        {
+          "id": "1790",
+          "rate": null
+        },
+        {
+          "id": "2655",
+          "rate": null
+        }
+      ],
+      "pickupCards": [
+        {
+          "cardId": "c0013-MR",
+          "rate": null
+        },
+        {
+          "cardId": "c0014-SSR",
+          "rate": null
+        }
+      ],
+      "rerollPriority": true,
+      "status": "published",
+      "publishedAt": "2026-12-28"
     }
   ]
 }
