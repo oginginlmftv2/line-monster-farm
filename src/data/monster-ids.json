@@ -85,7 +85,7 @@
   "ノーブル": 80,
   "ロード種": 90
  },
- "count": 373,
+ "count": 376,
  "monsters": [
   {
    "id": "0101",
@@ -3945,6 +3945,25 @@
    "image": "img/monster/1754.jpg"
   },
   {
+   "id": "1790",
+   "sortOrder": 1790,
+   "isNew": true,
+   "name": "グリムリーパー",
+   "arrayIndex": 374,
+   "mon": "怪物",
+   "monSlug": "kaibutsu",
+   "blood": "ジョーカー",
+   "bloodSlug": "joker",
+   "subBlood": "ロード種",
+   "aura": "黄",
+   "limited": false,
+   "limitedLabel": "",
+   "gwImg": null,
+   "localImg": "1790.jpg",
+   "url": "/monsters/kaibutsu/joker/1790.html",
+   "image": "img/monster/1790.jpg"
+  },
+  {
    "id": "1803",
    "sortOrder": 1803,
    "isNew": false,
@@ -5883,6 +5902,25 @@
    "image": "img/monster/2550.jpg"
   },
   {
+   "id": "2551",
+   "sortOrder": 2551,
+   "isNew": true,
+   "name": "トノサマ",
+   "arrayIndex": 375,
+   "mon": "怪物",
+   "monSlug": "kaibutsu",
+   "blood": "カワズモー",
+   "bloodSlug": "kawazumo",
+   "subBlood": "レアモン",
+   "aura": "黄",
+   "limited": true,
+   "limitedLabel": "イベント限定",
+   "gwImg": null,
+   "localImg": "2551.jpg",
+   "url": "/monsters/kaibutsu/kawazumo/2551.html",
+   "image": "img/monster/2551.jpg"
+  },
+  {
    "id": "2580",
    "sortOrder": 2580,
    "isNew": true,
@@ -6147,6 +6185,25 @@
    "localImg": "S__93200414_0.jpg",
    "url": "/monsters/kemono/kyubi/2654.html",
    "image": "img/monster/2654.jpg"
+  },
+  {
+   "id": "2655",
+   "sortOrder": 2655,
+   "isNew": true,
+   "name": "アリエス",
+   "arrayIndex": 373,
+   "mon": "獣族",
+   "monSlug": "kemono",
+   "blood": "キュービ",
+   "bloodSlug": "kyubi",
+   "subBlood": "レアモン",
+   "aura": "黄",
+   "limited": true,
+   "limitedLabel": "冬限定",
+   "gwImg": null,
+   "localImg": "2655.jpg",
+   "url": "/monsters/kemono/kyubi/2655.html",
+   "image": "img/monster/2655.jpg"
   },
   {
    "id": "2690",
