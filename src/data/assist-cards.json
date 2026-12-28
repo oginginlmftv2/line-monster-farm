@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "cards": 105,
+    "cards": 107,
     "withStats": 72,
     "withExplanation": 105,
     "withFormations": 5
@@ -4772,6 +4772,44 @@
       "author": "ソラシド",
       "createdAt": "2026-12-17",
       "updatedAt": "2026-12-17"
+    },
+    {
+      "cardId": "c0013-MR",
+      "name": "ミカ",
+      "rarity": "MR",
+      "aura": "黄",
+      "cardType": "師匠",
+      "monType": "怪物",
+      "image": "assist-cards/c0013-MR.jpg",
+      "event2": null,
+      "releasedAt": "2026/12/31",
+      "accessoryStatus": "unknown",
+      "stats": [],
+      "limitBreak": null,
+      "ratings": null,
+      "explanation": "",
+      "formations": [],
+      "sapoRef": null,
+      "hidden": true
+    },
+    {
+      "cardId": "c0014-MR",
+      "name": "メリーナ",
+      "rarity": "MR",
+      "aura": "黄",
+      "cardType": "ちから",
+      "monType": "獣族",
+      "image": "assist-cards/c0014-MR.jpg",
+      "event2": null,
+      "releasedAt": "2026/12/31",
+      "accessoryStatus": "yes",
+      "stats": [],
+      "limitBreak": null,
+      "ratings": null,
+      "explanation": "",
+      "formations": [],
+      "sapoRef": null,
+      "hidden": true
     }
   ]
 }
