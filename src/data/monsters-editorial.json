@@ -1,7 +1,7 @@
 {
   "generatedFrom": "CMS spreadsheet via GAS",
-  "exportedAt": "2026-12-24T03:10:56Z",
-  "count": 373,
+  "exportedAt": "2026-12-28T06:46:08Z",
+  "count": 376,
   "monsters": {
     "1001": {
       "id": "1001",
@@ -1157,6 +1157,17 @@
       "author": "ソラシド",
       "createdAt": "2026-04-30",
       "updatedAt": "2026-12-17"
+    },
+    "1790": {
+      "id": "1790",
+      "name": "グリムリーパー",
+      "arrayIndex": 374,
+      "explanation": "",
+      "explanationLength": 0,
+      "formations": [],
+      "updatedAt": "2026-12-28",
+      "releasedAt": "2026-12-31",
+      "hidden": true
     },
     "1803": {
       "id": "1803",
@@ -2411,6 +2422,17 @@
       "createdAt": "2026-12-16",
       "updatedAt": "2026-12-16"
     },
+    "2551": {
+      "id": "2551",
+      "name": "トノサマ",
+      "arrayIndex": 375,
+      "explanation": "",
+      "explanationLength": 0,
+      "formations": [],
+      "updatedAt": "2026-12-28",
+      "releasedAt": "2026-12-31",
+      "hidden": true
+    },
     "2580": {
       "id": "2580",
       "name": "ルートヴィッヒ",
@@ -2593,6 +2615,17 @@
       "author": "ソラシド",
       "createdAt": "2026-12-17",
       "updatedAt": "2026-12-17"
+    },
+    "2655": {
+      "id": "2655",
+      "name": "アリエス",
+      "arrayIndex": 373,
+      "explanation": "",
+      "explanationLength": 0,
+      "formations": [],
+      "updatedAt": "2026-12-28",
+      "releasedAt": "2026-12-31",
+      "hidden": true
     },
     "2690": {
       "id": "2690",

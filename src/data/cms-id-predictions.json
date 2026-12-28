@@ -1,7 +1,7 @@
 {
   "generatedFrom": "CMS spreadsheet via GAS",
-  "exportedAt": "2026-12-24T03:10:56Z",
-  "count": 373,
+  "exportedAt": "2026-12-28T06:46:08Z",
+  "count": 376,
   "monsters": [
     {
       "id": "1922",
@@ -1867,6 +1867,21 @@
       "id": "2180",
       "name": "エーデルロート",
       "arrayIndex": 372
+    },
+    {
+      "id": "2655",
+      "name": "アリエス",
+      "arrayIndex": 373
+    },
+    {
+      "id": "1790",
+      "name": "グリムリーパー",
+      "arrayIndex": 374
+    },
+    {
+      "id": "2551",
+      "name": "トノサマ",
+      "arrayIndex": 375
     }
   ]
 }

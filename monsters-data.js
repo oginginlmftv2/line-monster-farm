@@ -375,4 +375,7 @@ const monstersData = [
   { name: 'ツリーダマシ', aura: '緑', limited: true, limitedLabel: 'イベント限定', gwImg: null, localImg: '2352.jpg', mon: '怪物', mainMon: 'ワーム', subMon: 'レアモン' },
   { name: 'キャロル', aura: '緑', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: '3252.jpg', mon: '無機', mainMon: 'イルミネ', subMon: 'レアモン' },
   { name: 'エーデルロート', aura: '赤', limited: true, limitedLabel: 'クリスマス限定', gwImg: null, localImg: '2180.jpg', mon: '幻霊', mainMon: 'プラント', subMon: 'ノーブル' },
+  { name: 'アリエス', aura: '黄', limited: true, limitedLabel: '冬限定', gwImg: null, localImg: '2655.jpg', mon: '獣族', mainMon: 'キュービ', subMon: 'レアモン' },
+  { name: 'グリムリーパー', aura: '黄', limited: false, limitedLabel: '', gwImg: null, localImg: '1790.jpg', mon: '怪物', mainMon: 'ジョーカー', subMon: 'ロード種' },
+  { name: 'トノサマ', aura: '黄', limited: true, limitedLabel: 'イベント限定', gwImg: null, localImg: '2551.jpg', mon: '怪物', mainMon: 'カワズモー', subMon: 'レアモン' },
 ];

@@ -1018,6 +1018,11 @@
       "sale": "psyche"
     },
     {
+      "id": "1790",
+      "name": "グリムリーパー",
+      "sale": "psyche"
+    },
+    {
       "id": "1803",
       "name": "アモン",
       "sale": "powder"
@@ -1528,6 +1533,11 @@
       "sale": "powder"
     },
     {
+      "id": "2551",
+      "name": "トノサマ",
+      "sale": "psyche"
+    },
+    {
       "id": "2580",
       "name": "ルートヴィッヒ",
       "sale": "psyche"
@@ -1595,6 +1605,11 @@
     {
       "id": "2654",
       "name": "メデューサ",
+      "sale": "psyche"
+    },
+    {
+      "id": "2655",
+      "name": "アリエス",
       "sale": "psyche"
     },
     {
