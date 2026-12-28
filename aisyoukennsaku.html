@@ -172,7 +172,8 @@
     <div class="note-box">
       親祖父母は全てレアモンで計算。相性値上位20組を表示。◎490～、☆614～、王冠660～<br>
       育成モンスターは、親祖父母がレアモンであれば血統内は全て同じ相性値になります。(例：スエコを育成したい場合もピクシーを見ればOK)<br>
-      だから秘伝親はレアモンがおすすめ。ノーブルもロードもレアモン扱いだからおすすめ。
+      だから秘伝親はレアモンがおすすめ。ノーブルもロードもレアモン扱いだからおすすめ。<br>
+      相性値は実機の相性記号から決めた値のため、実際とは多少のブレがあります。
     </div>
 
     <div id="results"></div>
@@ -187,7 +188,7 @@
 
 <script src="data.js"></script>
 <script>
-  // ドロップダウン生成（33血統）
+  // ドロップダウン生成（34血統）
   const sel = document.getElementById('childSelect');
   MONSTER_NAMES.forEach((name, i) => {
     const opt = document.createElement('option');
@@ -205,7 +206,7 @@
     if (score >= 660) return '👑';
     if (score >= 614) return '☆';
     if (score >= 490) return '◎';
-    if (score >= 374) return '○';
+    if (score >= 378) return '○';
     if (score >= 255) return '△';
     return '×';
   }
