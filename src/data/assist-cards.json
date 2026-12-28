@@ -4793,13 +4793,13 @@
       "hidden": true
     },
     {
-      "cardId": "c0014-MR",
+      "cardId": "c0014-SSR",
       "name": "メリーナ",
-      "rarity": "MR",
+      "rarity": "SSR",
       "aura": "黄",
       "cardType": "ちから",
       "monType": "獣族",
-      "image": "assist-cards/c0014-MR.jpg",
+      "image": "",
       "event2": null,
       "releasedAt": "2026/12/31",
       "accessoryStatus": "yes",
