@@ -26,3 +26,12 @@ jobs:
       - run: node scripts/test-verify-assist-cms.js
       - run: node scripts/test-github-app-auth.js
       - run: node scripts/test-sitemap-lastmod.js
+      - run: node scripts/test-skill-build.js
+      - run: node scripts/test-monster-basics.js
+      - run: node scripts/test-monster-zukan.js
+      - run: node scripts/test-monster-hidden-gas.js
+      - run: node scripts/test-assist-hidden-gas.js
+      - run: node scripts/test-gacha-build.js
+      - run: node scripts/test-verify-gacha-cms.js
+      - run: node scripts/test-verify-gacha-source.js
+      - run: node scripts/test-sync-lmfdb-abilities.js

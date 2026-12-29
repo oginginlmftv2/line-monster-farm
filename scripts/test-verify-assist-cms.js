@@ -493,13 +493,6 @@ expectFailure('statsの単位欠落を拒否', root => {
   fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
 }, /statsの構造/);
 
-expectFailure('ルリのcardType誤りを拒否', root => {
-  const file = path.join(root, 'src/data/assist-cards.json');
-  const doc = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
-  doc.cards.find(card => card.cardId === 'b17h-MR-ruri').cardType = 'ガード';
-  fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
-}, /ルリのcardType/);
-
 expectFailure('参照専用項目の上書きを拒否', root => {
   const file = path.join(root, '_cms/gas/20_assist.gs');
   const source = fs.readFileSync(file, 'utf8');

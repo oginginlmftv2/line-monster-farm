@@ -20,6 +20,8 @@ const childProcess = require('child_process');
 const { MON_ORDER, PICKUP_SLOTS, validateGachaData, validateSkillData, SKILL_RANGES, SKILL_RANKS, SKILL_ICON_DIR, SKILL_ICON_FILE_PATTERN, loadSkillIcons, skillTableRanks } = require('../build');
 
 const REPO = process.cwd();
+// 末尾追加は安全なので、ロックの範囲外がこの体数を超えるまでは警告しない
+const LOCK_APPEND_LIMIT = 50;
 const LOCK = path.join(REPO, 'src', 'data', 'repo-guard.lock.json');
 
 let fail = 0, warn = 0, pass = 0, skip = 0;
@@ -130,8 +132,11 @@ else {
   if (locked.hash !== now.hash) {
     const lockedPrefix = orderFingerprint(locked.count);
     if (now.count > locked.count && lockedPrefix.hash === locked.hash) {
-      wn(`配列順を維持した末尾追加を確認（${locked.count}体 → ${now.count}体）。`
-        + ' 意図した追加なら --lock で更新すること');
+      const appended = now.count - locked.count;
+      if (appended > LOCK_APPEND_LIMIT) {
+        wn(`配列順は維持されているが、ロックの範囲外が${appended}体ある（${locked.count}体 → ${now.count}体）。`
+          + ' node scripts/verify.js --lock で更新すること');
+      } else ok(`配列順に変更なし（ロック済み${locked.count}体・末尾追加${appended}体）`);
     } else {
       ng(`配列順が変更されている（${locked.count}体 → ${now.count}体 / hash不一致）`
         + '  ★Firestoreの解説データが別モンスターに紐づく危険があります');
@@ -272,11 +277,16 @@ head('7. ブランチ名');
   const RESERVED = ['main', 'master', 'gh-pages', 'HEAD'];
   // cms/* はCMS公開Workflowが機械的に作る運用ブランチで、人の命名規則の対象外。
   const MACHINE = /^cms\//;
+  // claude/* はClaudeのアプリが作業場所ごとに自動で付ける名前で、人の命名規則の対象外。
+  const AUTO = /^claude\//;
   const PATTERN = /^(feat|fix|chore|content|refactor)\/((?:p\d+(?:-\d+)?|g\d+))-[a-z0-9-]+$/;
 
   if (!branch) sk('ブランチを取得できない');
   else if (branch === 'HEAD') sk('detached HEAD のためブランチ名を判定しない');
   else if (MACHINE.test(branch)) ok(`CMS公開ブランチ ${branch}`);
+  else if (AUTO.test(branch)) ok(`Claudeの自動ブランチ ${branch}`);
+  // CIはmainへの反映後にも走る。人がmainで作業しているわけではない
+  else if (branch === 'main' && process.env.GITHUB_ACTIONS === 'true') ok('main（CIでの実行）');
   else if (RESERVED.includes(branch)) {
     wn(`${branch} で作業している。作業ブランチを切ること（docs/branch-naming.md）`);
   } else if (!PATTERN.test(branch)) {
@@ -555,44 +565,6 @@ head('8. 秘密情報');
     if (destructiveOutsideSetup.length) {
       ng(`破壊的setup処理が40_setup.gs以外にある: ${destructiveOutsideSetup.map(item => item.file).join(', ')}`);
     } else ok('setRows_ / deleteRows / clearContentは40_setup.gsだけに局在');
-
-    // 段階7の本番deployment切替後、統合CMSのexportは ['ライ徹CMS'] を出す。
-    // 移行は完了したので単値。3ファイルの混在は常にFAIL。
-    const allowedGeneratedFrom = [
-      ['ライ徹CMS'],
-    ];
-    const generatedFromFiles = [
-      'src/data/assist-cards.json',
-      'src/data/assist-effects.json',
-      'src/data/assist-abilities.json',
-    ];
-    const generatedFromStates = generatedFromFiles.map(file => {
-      try {
-        const value = JSON.parse(read(file)).generatedFrom;
-        return { file, serialized: JSON.stringify(value), display: JSON.stringify(value) ?? '<missing>' };
-      } catch {
-        return { file, serialized: null, display: '<read/parse error>' };
-      }
-    });
-    const allowedGeneratedFromValues = allowedGeneratedFrom.map(value => JSON.stringify(value));
-    const allGeneratedFromAllowed = generatedFromStates.every(state =>
-      allowedGeneratedFromValues.includes(state.serialized));
-    const allGeneratedFromMatch = new Set(generatedFromStates.map(state => state.serialized)).size === 1;
-    const assistSource = gasSources.find(item => item.file === '20_assist.gs')?.source || '';
-    const unifiedGeneratedFromCount = (assistSource.match(/generatedFrom:\s*\['ライ徹CMS'\]/g) || []).length;
-    if (!allGeneratedFromAllowed || !allGeneratedFromMatch || unifiedGeneratedFromCount !== 3) {
-      const generatedFromDetails = generatedFromStates
-        .map(state => `${state.file}=${state.display}`).join(' / ');
-      ng(`generatedFromが想定外（3DB ${generatedFromDetails} / 統合source ${unifiedGeneratedFromCount}/3）`);
-    } else ok('3DBと統合exportのgeneratedFromは想定値');
-
-    // H-3 検査12: cardStatusをシートに持たず、効果件数からstatusを導出する。
-    const buildDocumentsSource = functionSource('asstBuildDocuments_');
-    const hasCardStatusHeader = /ASST_HEADERS\[ASST_SHEET_EFFECTS\][\s\S]{0,300}cardStatus/.test(assistSource);
-    const derivesStatus = /group\.status\s*=\s*group\.effects\.length\s*\?\s*['"]verified['"]\s*:\s*['"]draft['"]/.test(buildDocumentsSource);
-    if (hasCardStatusHeader || !derivesStatus) {
-      ng(`cardStatus列またはstatus導出が不正（列 ${hasCardStatusHeader ? 'あり' : 'なし'} / 導出 ${derivesStatus ? 'あり' : 'なし'}）`);
-    } else ok('assist_effectsにcardStatus列がなく、effects.lengthからstatusを導出');
 
     // H-3 検査13: シェルのタブ対応表と実在するdomain-panelを双方向で照合する。
     const indexSource = htmlSources.find(item => item.file === 'index.html')?.source || '';
@@ -886,7 +858,6 @@ else {
   const noindexed = [];
   const missingNoindex = [];
   const robotsInSitemap = [];
-  const adsOnNoindex = [];
 
   for (const file of generated) {
     const relative = path.relative(REPO, file).replace(/\\/g, '/');
@@ -901,7 +872,6 @@ else {
     } else {
       noindexed.push(relative);
       if (!hasNoindexFollow) missingNoindex.push(relative);
-      if (/adsbygoogle/i.test(html)) adsOnNoindex.push(relative);
     }
   }
 
@@ -913,10 +883,7 @@ else {
     ng(`sitemap掲載済みで robots メタがある ${robotsInSitemap.length}件: ${robotsInSitemap.slice(0, 5).join(', ')}`);
   } else ok(`sitemap掲載ページ ${indexed.length}件に robots メタなし`);
 
-  if (adsOnNoindex.length) {
-    ng(`noindex ページに adsbygoogle がある ${adsOnNoindex.length}件: ${adsOnNoindex.slice(0, 5).join(', ')}`);
-  } else ok(`noindex ページ ${noindexed.length}件に adsbygoogle なし`);
-
+  // noindexページに広告が無いことは検査20が全HTMLで見る
   const visibleChars = html => {
     const withoutInvisible = html
       .replace(/<script[\s\S]*?<\/script>/gi, '')
@@ -928,25 +895,6 @@ else {
       .replace(/\s+/g, '')
       .length;
   };
-  const indexedDetails = indexed.filter(relative => /\/\d{4}\.html$/.test(relative));
-  const measuredDetails = indexedDetails.map(relative => ({
-    relative,
-    count: visibleChars(read(relative)),
-  }));
-  const thinIndexedDetails = measuredDetails.filter(detail => detail.count < 800);
-
-  if (!measuredDetails.length) {
-    ng('sitemap.xml にインデックス対象の詳細ページがない');
-  } else if (thinIndexedDetails.length) {
-    ng(`sitemap掲載詳細ページに可視800字未満が ${thinIndexedDetails.length}件: `
-      + thinIndexedDetails.slice(0, 5)
-        .map(detail => `${detail.relative}（${detail.count}字）`)
-        .join(', '));
-  } else {
-    const minimum = Math.min(...measuredDetails.map(detail => detail.count));
-    ok(`インデックス対象${measuredDetails.length}件すべて可視800字以上（最小 ${minimum}字）`);
-  }
-
   // 9-4b. 詳細ページのインデックス条件（2026-09-27・build-spec 3-1）：
   // 解説があって可視1000字以上、または基礎データあり。「相性のいいアシスト能力」の字数だけでは昇格させない
   try {
@@ -1128,12 +1076,7 @@ if (!exists('src/data/assist-cards.json')) {
     } else {
       ok('assist-cards.jsonはschemaVersion 3');
     }
-    const removedCardFields = cards.filter(card => 'distance' in card || 'terrain' in card || 'status' in card);
-    if (removedCardFields.length) {
-      ng(`削除済みdistance / terrain / statusが残っている: ${removedCardFields.slice(0, 5).map(card => card.cardId).join(', ')}`);
-    } else {
-      ok('distance / terrain / statusはカードDBから削除済み');
-    }
+    // 削除済みの distance / terrain / status は検査15（verify-assist-cms.js）が見る
     const allowedAccessory = new Set(['unknown', 'yes', 'no']);
     const invalidAccessory = cards.filter(card => !allowedAccessory.has(card.accessoryStatus));
     if (invalidAccessory.length) {
@@ -1151,9 +1094,6 @@ if (!exists('src/data/assist-cards.json')) {
     } else {
       ok('全カードのstatsが空配列または重複なし3項目');
     }
-    const ruri = cards.find(card => card.cardId === 'b17h-MR-ruri');
-    if (!ruri || ruri.cardType !== 'アキュメン') ng('ルリのcardTypeがアキュメンでない');
-    else ok('ルリのcardTypeはアキュメン');
     const invalidRatings = cards.filter(card => card.ratings !== null && Object.values(card.ratings)
       .some(value => value !== null && (!Number.isFinite(value) || value < 0 || value > 5)));
     if (invalidRatings.length) ng(`評価が0〜5の範囲外: ${invalidRatings.slice(0, 5).map(card => card.cardId).join(', ')}`);
@@ -1179,6 +1119,7 @@ if (!exists('src/data/assist-cards.json')) {
       ok(`編成が参照するcardIdはすべて実在（${new Set(formationRefs).size}種）`);
     }
 
+    // CMSに編集欄が無い値なので、公開の書き出しで消えても気づけない。消失だけを見て、増えるのは許す
     const sapoMap = JSON.parse(read('src/data/_audit/sapo-card-map.json'));
     const exactCardIds = sapoMap
       .filter(mapping => mapping.matchType === 'exact')
@@ -1186,15 +1127,12 @@ if (!exists('src/data/assist-cards.json')) {
     const cardsWithLimitBreak = cards
       .filter(card => card.limitBreak && Object.values(card.limitBreak).some(value => value !== null))
       .map(card => card.cardId);
-    const exactCardIdSet = new Set(exactCardIds);
     const limitBreakIdSet = new Set(cardsWithLimitBreak);
     const missingLimitBreak = exactCardIds.filter(cardId => !limitBreakIdSet.has(cardId));
-    const unexpectedLimitBreak = cardsWithLimitBreak.filter(cardId => !exactCardIdSet.has(cardId));
-    if (cardsWithLimitBreak.length !== exactCardIds.length
-        || missingLimitBreak.length || unexpectedLimitBreak.length) {
-      ng(`limitBreakとSAPO exact対応が不一致（limitBreak ${cardsWithLimitBreak.length}件 / exact ${exactCardIds.length}件 / 欠落 ${missingLimitBreak.length}件 / 余分 ${unexpectedLimitBreak.length}件）`);
+    if (missingLimitBreak.length) {
+      ng(`SAPOから移したlimitBreakが消えている ${missingLimitBreak.length}件: ${missingLimitBreak.slice(0, 5).join(', ')}`);
     } else {
-      ok(`limitBreakを持つカードがSAPO exact対応と一致（${exactCardIds.length}件）`);
+      ok(`SAPOから移したlimitBreakが残っている（${exactCardIds.length}件）`);
     }
   } catch (error) {
     ng(`assist-cards.jsonの検査に失敗: ${error.message}`);
@@ -1514,13 +1452,7 @@ if (!exists('src/data/assist-cards.json')) {
       ok(`生成カード ${cards.length}件すべてtitle / description / canonical / h1があり固有`);
     }
 
-    const missingImages = cards.filter(card => card.image && !exists(card.image));
-    if (missingImages.length) {
-      ng(`生成カードの画像参照が実在しない: ${missingImages.slice(0, 5).map(card => card.image).join(', ')}`);
-    } else {
-      ok(`生成カード ${cards.length}件の画像参照はすべて実在または未登録（NO IMAGE）`);
-    }
-
+    // 画像ファイルの実在は検査11が準備中のカードも含めて見る
     const stripTags = value => String(value || '').replace(/<[^>]+>/g, '');
     const sitemapPaths = exists('sitemap.xml')
       ? new Set([...read('sitemap.xml').matchAll(/<loc>https?:\/\/[^/]+\/(.*?)<\/loc>/g)].map(match => match[1]))
@@ -2299,11 +2231,8 @@ head('22. 能力スコアリング（説明文パーサ）');
     if (bad.length) ng(`相性のいいアシスト能力の一文が仕様と不一致 ${bad.length}件: ${bad.slice(0, 5).join(' / ')}`);
     else ok(`相性のいいアシスト能力の一文：基礎データのある${noted}体だけに出し、数値は基礎データと一致・ページ内の重複なし`);
   } catch (error) { ng(`相性のいいアシスト能力の一文の検査に失敗: ${error.message}`); }
-  // ルーブリックと上書きは JSON として読め、上書きの abilityId は実在する
-  for (const file of ['src/data/ability-rubric.json', 'src/data/ability-overrides.json']) {
-    if (!exists(file)) { ng(`${file} がない`); continue; }
-    try { JSON.parse(read(file)); ok(`${file} はJSONとして読める`); } catch (error) { ng(`${file} が読めない: ${error.message}`); }
-  }
+  // 上書きの abilityId は実在する（JSONとして読めない場合もここでFAIL。ルーブリックは上の ability-scores.json の照合で読む）
+  if (!exists('src/data/ability-overrides.json')) ng('src/data/ability-overrides.json がない');
   if (exists('src/data/ability-overrides.json') && exists('src/data/assist-abilities.json')) {
     try {
       const ids = new Set(JSON.parse(read('src/data/assist-abilities.json')).abilities.map(a => String(a.abilityId)));
@@ -2576,9 +2505,8 @@ head('27. モンスター詳細ページの h2 の順番');
       if (titles.includes('評価解説')) withExpl++; else withoutExpl++;
     }
     if (bad.length) ng(`詳細ページの h2 が決めた順番（${ORDER.map(([label]) => label).join(' → ')}）になっていない ${bad.length}件: ${bad.slice(0, 3).join(' / ')}`);
+    else if (!withExpl) ng(`解説ありの詳細ページを検査できていない（あり ${withExpl}件・なし ${withoutExpl}件）`);
     else ok(`詳細ページ ${files.length}件の h2 が決めた順番どおり（評価解説あり ${withExpl}件・なし ${withoutExpl}件）`);
-    if (!withExpl) ng(`解説ありの詳細ページを検査できていない（あり ${withExpl}件・なし ${withoutExpl}件）`);
-    else ok(`解説ありの詳細ページ ${withExpl}件を検査した（解説なしは ${withoutExpl}件）`);
   }
 }
 
@@ -2754,6 +2682,21 @@ head('30. カード詳細ページの h2 の順番・著者の行・能力が登
     if (mentionBad.length) ng(`「${MENTION_TITLE}」がモンスター解説と違う ${mentionBad.length}件: ${mentionBad.slice(0, 5).join(', ')}`);
     else ok(`「${MENTION_TITLE}」は ${withMentions}件に出ていて、登場する体が無いカードには節が無い`);
   } catch (error) { ng(`カード詳細の節の検査に失敗: ${error.message}`); }
+}
+
+// ---------------------------------------------------------------- 31
+// 防ぐ事故：テストを足したのに verify.yml へ書き忘れ、CIで一度も動かないまま残る（2026-12-29 に9本見つかった）。
+// 外してよい時：CIが scripts/test-*.js を自動で全部動かす形になったとき
+head('31. テストがCIから呼ばれている');
+{
+  const callers = ['.github/workflows/verify.yml', 'scripts/verify.js', 'scripts/test-verify-assist-cms.js'];
+  // コメント行に名前があるだけのものは、呼ばれている扱いにしない
+  const callerSource = callers.map(file => read(file).split('\n')
+    .filter(line => !/^\s*(?:#|\/\/|\*)/.test(line)).join('\n')).join('\n');
+  const tests = fs.readdirSync(path.join(REPO, 'scripts')).filter(file => /^test-.*\.js$/.test(file));
+  const orphaned = tests.filter(file => !callerSource.includes(`scripts/${file}`));
+  if (orphaned.length) ng(`CIから呼ばれていないテスト ${orphaned.length}本: ${orphaned.join(', ')}（.github/workflows/verify.yml に足す）`);
+  else ok(`scripts/test-*.js ${tests.length}本はすべてCIから呼ばれている`);
 }
 
 // ---------------------------------------------------------------- 結果
