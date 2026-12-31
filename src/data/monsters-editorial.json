@@ -1,6 +1,6 @@
 {
   "generatedFrom": "CMS spreadsheet via GAS",
-  "exportedAt": "2026-12-28T06:46:08Z",
+  "exportedAt": "2026-12-31T06:21:55Z",
   "count": 376,
   "monsters": {
     "1001": {
@@ -1165,9 +1165,9 @@
       "explanation": "",
       "explanationLength": 0,
       "formations": [],
-      "updatedAt": "2026-12-28",
-      "releasedAt": "2026-12-31",
-      "hidden": true
+      "author": "ソラシド",
+      "updatedAt": "2026-12-31",
+      "releasedAt": "2026-12-31"
     },
     "1803": {
       "id": "1803",
@@ -2429,9 +2429,9 @@
       "explanation": "",
       "explanationLength": 0,
       "formations": [],
-      "updatedAt": "2026-12-28",
-      "releasedAt": "2026-12-31",
-      "hidden": true
+      "author": "ソラシド",
+      "updatedAt": "2026-12-31",
+      "releasedAt": "2026-12-31"
     },
     "2580": {
       "id": "2580",
@@ -2623,9 +2623,9 @@
       "explanation": "",
       "explanationLength": 0,
       "formations": [],
-      "updatedAt": "2026-12-28",
-      "releasedAt": "2026-12-31",
-      "hidden": true
+      "author": "ソラシド",
+      "updatedAt": "2026-12-31",
+      "releasedAt": "2026-12-31"
     },
     "2690": {
       "id": "2690",
