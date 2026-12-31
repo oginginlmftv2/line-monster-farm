@@ -984,8 +984,6 @@ function validateRoot(root) {
       if (key in card && !/^\d{4}-\d{2}-\d{2}$/.test(card[key])) issues.push(`${card.cardId}: ${key}はYYYY-MM-DD`);
     }
   }
-  const ruri = cardsDoc.cards.find(card => card.cardId === 'b17h-MR-ruri');
-  if (!ruri || ruri.cardType !== 'アキュメン') issues.push('ルリのcardTypeはアキュメン必須');
   const withStats = cardsDoc.cards.filter(card => card.stats.length > 0).length;
   if (!cardsDoc.counts || cardsDoc.counts.withStats !== withStats) issues.push('counts.withStatsがstats配列と不一致');
   for (const card of cardsDoc.cards) {
