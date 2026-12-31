@@ -4046,5 +4046,29 @@
     "dim": false,
     "framed": true,
     "added_at": "2026-11-30"
+  },
+  "sk-0841": {
+    "name": "王冥拳",
+    "blood": "ジョーカー",
+    "source": "bafc4ded-image.png",
+    "cell": [
+      1,
+      4
+    ],
+    "dim": false,
+    "framed": true,
+    "added_at": "2026-12-31"
+  },
+  "sk-0843": {
+    "name": "山吹蹴り",
+    "blood": "キュービ",
+    "source": "4748decc-image.png",
+    "cell": [
+      2,
+      3
+    ],
+    "dim": false,
+    "framed": true,
+    "added_at": "2026-12-31"
   }
 }
