@@ -4070,5 +4070,17 @@
     "dim": false,
     "framed": true,
     "added_at": "2026-12-31"
+  },
+  "sk-0844": {
+    "name": "かわず甚句",
+    "blood": "カワズモー",
+    "source": "15668ed3-image.png",
+    "cell": [
+      2,
+      1
+    ],
+    "dim": false,
+    "framed": true,
+    "added_at": "2026-12-31"
   }
 }

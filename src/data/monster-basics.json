@@ -9489,6 +9489,37 @@
       "capturedAt": "2026-09-28"
     },
     {
+      "id": "2551",
+      "name": "トノサマ",
+      "talent": {
+        "life": 5,
+        "power": 10,
+        "wisdom": 0,
+        "accuracy": 5,
+        "evasion": -15,
+        "defense": 15
+      },
+      "gutsRecovery": "C",
+      "moveSpeed": "C",
+      "growthType": "晩成",
+      "goodEvil": "ヨイ",
+      "size": "ふつう",
+      "terrain": {
+        "砂漠": "B",
+        "森林": "F",
+        "海岸": "C",
+        "雪山": "F",
+        "火山": "C"
+      },
+      "range": {
+        "far": "E",
+        "mid": "B",
+        "near": "D",
+        "zero": "C"
+      },
+      "capturedAt": "2026-12-31"
+    },
+    {
       "id": "2580",
       "name": "ルートヴィッヒ",
       "talent": {
