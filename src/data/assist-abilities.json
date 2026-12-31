@@ -5,8 +5,8 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 1388,
-    "resolved": 973,
+    "abilities": 1394,
+    "resolved": 979,
     "ambiguous": 0,
     "unlinked": 415,
     "duplicateCandidates": 44
@@ -24681,6 +24681,109 @@
         "獣族"
       ],
       "sortOrder": 7,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1394",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "黄泉路への導き II",
+      "description": "[前半][黄または怪物]自身に次の効果<br>・被クリティカル率＜－４０％＞、[怪物][モン類有利]時はクリティカル無効<br>・[怪物][モン類有利]追撃無効",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "オーラ黄",
+        "怪物"
+      ],
+      "sortOrder": 1,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1395",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "冥府の道化師 I",
+      "description": "[怪物]バトル中、自身に次の効果<br>・命中率＜＋１０％＞<br>・[有利]技発動時、[業物Lv4]",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "怪物",
+        "有利時"
+      ],
+      "sortOrder": 2,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1396",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "冥府の道化師 II",
+      "description": "[怪物]バトル中、自身に次の効果<br>・命中率＜＋１５％＞<br>・[有利]技発動時、[業物Lv8]<br>・[モン類有利]技発動時、必中Lv5＜２回＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "怪物",
+        "有利時"
+      ],
+      "sortOrder": 3,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1397",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "黒衣の指南・序",
+      "description": "バトル開始時、次の効果発動<br>・ライフ以外のステータス＜＋５％＞<br>・[前半]技発動時、命中率＜＋８％＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [],
+      "sortOrder": 4,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1398",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "黒衣の指南・破",
+      "description": "[怪物]バトル開始時、次の効果<br>・相手の攻撃ステータス＜－１０％＞<br>・[モン類Lv10以上]技命中時、相手のいずれかの間合いの技が使用不可＜１０秒＞＜１回＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "怪物"
+      ],
+      "sortOrder": 5,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1399",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "黒衣の指南・急",
+      "description": "バトル開始時、ライフ＜＋２００＞、[怪物]次の効果発動<br>・[前半][同名能力・序]中、被ダメブロック＜３０％＞<br>・[後半][同名能力・破]中、攻撃ステ＜＋３０％＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "怪物"
+      ],
+      "sortOrder": 6,
       "linkStatus": "resolved",
       "flags": [],
       "status": "verified"

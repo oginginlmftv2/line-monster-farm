@@ -6,7 +6,7 @@
   "generatedAt": null,
   "counts": {
     "cards": 107,
-    "withStats": 72,
+    "withStats": 73,
     "withExplanation": 105,
     "withFormations": 5
   },
@@ -4784,7 +4784,20 @@
       "event2": null,
       "releasedAt": "2026/12/31",
       "accessoryStatus": "unknown",
-      "stats": [],
+      "stats": [
+        {
+          "label": "体力上限",
+          "value": "+10"
+        },
+        {
+          "label": "全ステ上限アップ",
+          "value": "+60"
+        },
+        {
+          "label": "チャレンジ効果アップ",
+          "value": "+7"
+        }
+      ],
       "limitBreak": null,
       "ratings": null,
       "explanation": "",
