@@ -8340,9 +8340,9 @@
       "createdAt": "",
       "updatedAt": "2026-12-31",
       "releasedAt": "2026-12-31",
-      "baseline": 591,
-      "current": 591,
-      "indexable": false
+      "baseline": 1324,
+      "current": 1324,
+      "indexable": true
     },
     {
       "id": "2580",
@@ -8739,8 +8739,8 @@
       "createdAt": "",
       "updatedAt": "2026-12-31",
       "releasedAt": "2026-12-31",
-      "baseline": 1150,
-      "current": 1150,
+      "baseline": 1314,
+      "current": 1314,
       "indexable": true
     },
     {

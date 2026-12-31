@@ -1840,9 +1840,9 @@
     },
     {
       "id": "2551",
-      "baseline": 591,
-      "current": 591,
-      "indexable": false
+      "baseline": 1324,
+      "current": 1324,
+      "indexable": true
     },
     {
       "id": "2580",
@@ -1930,8 +1930,8 @@
     },
     {
       "id": "2655",
-      "baseline": 1150,
-      "current": 1150,
+      "baseline": 1314,
+      "current": 1314,
       "indexable": true
     },
     {
