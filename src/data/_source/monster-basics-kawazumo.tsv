@@ -9,3 +9,4 @@ name	life	power	wisdom	accuracy	evasion	defense	gutsRecovery	moveSpeed	growthTyp
 ナリキロッグ	5	10	-5	5	0	5	B	E	早熟	ふつう	ふつう	C	F	E	C	C	C	D	C	D	2026-09-28
 マグフロッグ	10	10	0	0	-10	10	B	F	晩成	ややワル	ふつう	C	C	F	F	B	B	D	B	E	2026-09-28
 ルートヴィッヒ	5	0	-5	15	5	10	B	E	ふつう	ヨイ	ふつう	E	C	B	B	E	C	B	E	B	2026-09-28
+トノサマ	5	10	0	5	-15	15	C	C	晩成	ヨイ	ふつう	B	F	C	F	C	E	B	D	C	2026-12-31

@@ -13,3 +13,4 @@ name	life	power	wisdom	accuracy	evasion	defense	gutsRecovery	moveSpeed	growthTyp
 恐山アンナ	0	5	10	10	0	-5	A	B	ふつう	ふつう	小さい	B	C	D	E	B	D	B	D	B	2026-09-28
 オリヒメ	5	0	10	5	0	0	A	A	晩成	ヨイ	小さい	C	C	C	B	F	B	E	B	C	2026-09-28
 シュナ・リゾート	0	0	10	10	10	-10	A	A	ふつう	ふつう	小さい	F	C	B	C	C	B	B	C	E	2026-09-28
+アリエス	0	-10	10	10	0	10	A	C	晩成	ふつう	小さい	B	B	E	D	F	E	D	B	B	2026-12-31

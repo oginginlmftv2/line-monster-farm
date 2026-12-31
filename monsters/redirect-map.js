@@ -372,5 +372,8 @@ window.LMF_REDIRECT_MAP = {
   "369": "mazoku/suezo/1554.html",
   "370": "kaibutsu/worm/2352.html",
   "371": "muki/illumine/3252.html",
-  "372": "genrei/plant/2180.html"
+  "372": "genrei/plant/2180.html",
+  "373": "kemono/kyubi/2655.html",
+  "374": "kaibutsu/joker/1790.html",
+  "375": "kaibutsu/kawazumo/2551.html"
 };

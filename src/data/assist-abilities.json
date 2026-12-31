@@ -5,8 +5,8 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 1388,
-    "resolved": 973,
+    "abilities": 1406,
+    "resolved": 991,
     "ambiguous": 0,
     "unlinked": 415,
     "duplicateCandidates": 44
@@ -24681,6 +24681,315 @@
         "獣族"
       ],
       "sortOrder": 7,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1394",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "黄泉路への導き II",
+      "description": "[前半][黄または怪物]自身に次の効果<br>・被クリティカル率＜－４０％＞、[怪物][モン類有利]時はクリティカル無効<br>・[怪物][モン類有利]追撃無効",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "オーラ黄",
+        "怪物",
+        "前半"
+      ],
+      "sortOrder": 1,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1395",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "冥府の道化師 I",
+      "description": "[怪物]バトル中、自身に次の効果<br>・命中率＜＋１０％＞<br>・[有利]技発動時、[業物Lv4]",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "怪物",
+        "有利時"
+      ],
+      "sortOrder": 2,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1396",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "冥府の道化師 II",
+      "description": "[怪物]バトル中、自身に次の効果<br>・命中率＜＋１５％＞<br>・[有利]技発動時、[業物Lv8]<br>・[モン類有利]技発動時、必中Lv5＜２回＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "怪物",
+        "有利時"
+      ],
+      "sortOrder": 3,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1397",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "黒衣の指南・序",
+      "description": "バトル開始時、次の効果発動<br>・ライフ以外のステータス＜＋５％＞<br>・[前半]技発動時、命中率＜＋８％＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [],
+      "sortOrder": 4,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1398",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "黒衣の指南・破",
+      "description": "[怪物]バトル開始時、次の効果<br>・相手の攻撃ステータス＜－１０％＞<br>・[モン類Lv10以上]技命中時、相手のいずれかの間合いの技が使用不可＜１０秒＞＜１回＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "怪物"
+      ],
+      "sortOrder": 5,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1399",
+      "legacyId": null,
+      "cardId": "c0013-MR",
+      "sourceName": "ミカ",
+      "name": "黒衣の指南・急",
+      "description": "バトル開始時、ライフ＜＋２００＞、[怪物]次の効果発動<br>・[前半][同名能力・序]中、被ダメブロック＜３０％＞<br>・[後半][同名能力・破]中、攻撃ステ＜＋３０％＞",
+      "source": "イベント",
+      "rarity": "MR",
+      "tags": [
+        "怪物"
+      ],
+      "sortOrder": 6,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1400",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "メリーナファティーグ I",
+      "description": "[前半][自身黄]自身に次の効果<br>・相手のガッツ回復速度＜－１５％＞<br>・[有利]技の消費ガッツ＜－１５％＞＜２回＞",
+      "source": "イベント",
+      "rarity": "SSR",
+      "tags": [
+        "前半",
+        "自身黄",
+        "有利時"
+      ],
+      "sortOrder": 1,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1401",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "メリーナファティーグ II",
+      "description": "[前半][自身黄]自身に次の効果<br>・相手のガッツ回復速度＜－３０％＞<br>・相手の移動速度＜－２＞<br>・[有利]技の消費ガッツ＜－３０％＞＜２回＞",
+      "source": "イベント",
+      "rarity": "SSR",
+      "tags": [
+        "前半",
+        "自身黄",
+        "有利時"
+      ],
+      "sortOrder": 2,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1402",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "メリーナアディション I",
+      "description": "[前半][自身黄]自身に次の効果<br>・オーラ技命中時、相手の回避ステ＜５％＞を攻撃ステに加算<br>・[有利]相手の回避率と命中率＜－１０％＞",
+      "source": "イベント",
+      "rarity": "SSR",
+      "tags": [
+        "前半",
+        "自身黄",
+        "有利時"
+      ],
+      "sortOrder": 3,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1403",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "メリーナアディション II",
+      "description": "[前半][自身黄]自身に次の効果<br>・オーラ技命中時、相手の回避ステ＜１０％＞を攻撃ステに加算<br>・[有利]相手の回避率と命中率＜－２０％＞<br>・[有利]相手の地形適性効果＜－２０％＞",
+      "source": "イベント",
+      "rarity": "SSR",
+      "tags": [
+        "前半",
+        "自身黄",
+        "有利時"
+      ],
+      "sortOrder": 4,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1404",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "[黄]剛将",
+      "description": "＜オーラ黄＞ちから技発動時、与ダメ上昇Lv4＜２０秒＞＜１回＞",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "オーラ黄"
+      ],
+      "sortOrder": 5,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1405",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "[自身黄]ちから＋３%",
+      "description": "[自身黄]ちからステータスを３％上昇",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "オーラ黄"
+      ],
+      "sortOrder": 6,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1406",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "[獣族]ちから＋３%",
+      "description": "[獣族]ちからステータスを３％上昇",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "獣族"
+      ],
+      "sortOrder": 7,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1407",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "[砂漠]闘志",
+      "description": "[砂漠]与ダメ上昇Lv3",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [],
+      "sortOrder": 8,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1408",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "[森林]闘志",
+      "description": "[森林]与ダメ上昇Lv3",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [],
+      "sortOrder": 9,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1409",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "[砂漠]ちから＋１００",
+      "description": "[砂漠]ちからステータス＋１００",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [],
+      "sortOrder": 10,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1410",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "[晴れ]ちから＋１００",
+      "description": "[晴れ]ちからステータス＋１００",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [],
+      "sortOrder": 11,
+      "linkStatus": "resolved",
+      "flags": [],
+      "status": "verified"
+    },
+    {
+      "abilityId": "ab-1411",
+      "legacyId": null,
+      "cardId": "c0014-SSR",
+      "sourceName": "メリーナ",
+      "name": "[獣族]重撃",
+      "description": "[獣族]ちから技命中時、連撃Lv1×１回",
+      "source": "閃き",
+      "rarity": "SSR",
+      "tags": [
+        "連撃",
+        "獣族"
+      ],
+      "sortOrder": 12,
       "linkStatus": "resolved",
       "flags": [],
       "status": "verified"

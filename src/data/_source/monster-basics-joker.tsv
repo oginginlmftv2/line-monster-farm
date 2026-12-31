@@ -8,3 +8,4 @@ name	life	power	wisdom	accuracy	evasion	defense	gutsRecovery	moveSpeed	growthTyp
 ガウェイン	0	-5	15	5	5	0	D	F	晩成	ふつう	大きい	F	B	C	C	C	B	B	C	E	2026-10-07
 ジョーカー	0	0	20	15	-5	-10	D	D	晩成	ワル	大きい	D	D	C	F	B	B	D	D	D	2026-10-07
 サクラチル	0	-5	10	10	5	0	C	D	ふつう	ややワル	大きい	F	E	F	C	C	D	D	E	D	2026-10-07
+グリムリーパー	0	0	0	0	0	0	B	B	ふつう	ワル	大きい	A	C	D	C	C	B	A	C	B	2026-12-31

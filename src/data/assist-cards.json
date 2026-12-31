@@ -6,7 +6,7 @@
   "generatedAt": null,
   "counts": {
     "cards": 107,
-    "withStats": 72,
+    "withStats": 74,
     "withExplanation": 105,
     "withFormations": 5
   },
@@ -4784,13 +4784,25 @@
       "event2": null,
       "releasedAt": "2026/12/31",
       "accessoryStatus": "unknown",
-      "stats": [],
+      "stats": [
+        {
+          "label": "体力上限",
+          "value": "+10"
+        },
+        {
+          "label": "全ステ上限アップ",
+          "value": "+60"
+        },
+        {
+          "label": "チャレンジ効果アップ",
+          "value": "+7"
+        }
+      ],
       "limitBreak": null,
       "ratings": null,
       "explanation": "",
       "formations": [],
-      "sapoRef": null,
-      "hidden": true
+      "sapoRef": null
     },
     {
       "cardId": "c0014-SSR",
@@ -4803,13 +4815,25 @@
       "event2": null,
       "releasedAt": "2026/12/31",
       "accessoryStatus": "yes",
-      "stats": [],
+      "stats": [
+        {
+          "label": "応援効果",
+          "value": "+25%"
+        },
+        {
+          "value": "+35%",
+          "label": "得意率"
+        },
+        {
+          "label": "初期ちから",
+          "value": "+23"
+        }
+      ],
       "limitBreak": null,
       "ratings": null,
       "explanation": "",
       "formations": [],
-      "sapoRef": null,
-      "hidden": true
+      "sapoRef": null
     }
   ]
 }

@@ -6296,6 +6296,37 @@
       "capturedAt": "2026-10-07"
     },
     {
+      "id": "1790",
+      "name": "グリムリーパー",
+      "talent": {
+        "life": 0,
+        "power": 0,
+        "wisdom": 0,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 0
+      },
+      "gutsRecovery": "B",
+      "moveSpeed": "B",
+      "growthType": "ふつう",
+      "goodEvil": "ワル",
+      "size": "大きい",
+      "terrain": {
+        "砂漠": "A",
+        "森林": "C",
+        "海岸": "D",
+        "雪山": "C",
+        "火山": "C"
+      },
+      "range": {
+        "far": "B",
+        "mid": "A",
+        "near": "C",
+        "zero": "B"
+      },
+      "capturedAt": "2026-12-31"
+    },
+    {
       "id": "1803",
       "name": "アモン",
       "talent": {
@@ -9458,6 +9489,37 @@
       "capturedAt": "2026-09-28"
     },
     {
+      "id": "2551",
+      "name": "トノサマ",
+      "talent": {
+        "life": 5,
+        "power": 10,
+        "wisdom": 0,
+        "accuracy": 5,
+        "evasion": -15,
+        "defense": 15
+      },
+      "gutsRecovery": "C",
+      "moveSpeed": "C",
+      "growthType": "晩成",
+      "goodEvil": "ヨイ",
+      "size": "ふつう",
+      "terrain": {
+        "砂漠": "B",
+        "森林": "F",
+        "海岸": "C",
+        "雪山": "F",
+        "火山": "C"
+      },
+      "range": {
+        "far": "E",
+        "mid": "B",
+        "near": "D",
+        "zero": "C"
+      },
+      "capturedAt": "2026-12-31"
+    },
+    {
       "id": "2580",
       "name": "ルートヴィッヒ",
       "talent": {
@@ -9890,6 +9952,37 @@
         "zero": "D"
       },
       "capturedAt": "2026-09-28"
+    },
+    {
+      "id": "2655",
+      "name": "アリエス",
+      "talent": {
+        "life": 0,
+        "power": -10,
+        "wisdom": 10,
+        "accuracy": 10,
+        "evasion": 0,
+        "defense": 10
+      },
+      "gutsRecovery": "A",
+      "moveSpeed": "C",
+      "growthType": "晩成",
+      "goodEvil": "ふつう",
+      "size": "小さい",
+      "terrain": {
+        "砂漠": "B",
+        "森林": "B",
+        "海岸": "E",
+        "雪山": "D",
+        "火山": "F"
+      },
+      "range": {
+        "far": "E",
+        "mid": "D",
+        "near": "B",
+        "zero": "B"
+      },
+      "capturedAt": "2026-12-31"
     },
     {
       "id": "2690",

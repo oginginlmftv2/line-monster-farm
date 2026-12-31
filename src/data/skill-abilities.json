@@ -5,7 +5,7 @@
   ],
   "generatedAt": null,
   "counts": {
-    "abilities": 798
+    "abilities": 804
   },
   "abilities": [
     {
@@ -9819,6 +9819,81 @@
       "tags": [],
       "buffs": [],
       "sortOrder": 798,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0799",
+      "name": "王冥拳",
+      "version": 1,
+      "baseName": "王冥拳",
+      "level": null,
+      "description": "対象技命中時、次の効果＜30秒＞＜1回＞\n・相手の命中率＜-10%＞\n・相手の被ダメと追撃被ダメ＜+6%＞\n・[モン類有利]この能力の効果量2倍",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 799,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0800",
+      "name": "王冥怨魂",
+      "version": 1,
+      "baseName": "王冥怨魂",
+      "level": null,
+      "description": "対象技命中時、次の効果＜30秒＞＜1回＞\n・相手のガッツ回復速度＜-20%＞\n・[モン類有利]相手の攻撃ステ＜-10%＞と自身の攻撃ステ＜+10%＞\n・[王冥拳]中、この能力の効果量2倍",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 800,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0801",
+      "name": "連撃：王冥怨魂",
+      "version": 1,
+      "baseName": "連撃：王冥怨魂",
+      "level": null,
+      "description": "対象技命中時、次の効果\n・ダメージ＜50%＞の追撃を＜2回＞与える\n・[王冥拳]中、ダメージ＜30%＞の追撃を＜1回＞与える",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 801,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0802",
+      "name": "かわず甚句",
+      "version": 1,
+      "baseName": "かわず甚句",
+      "level": null,
+      "description": "対象技命中時、次の効果＜20秒＞＜1回＞\n・相手の被ガッツダウン上昇＜+30%＞\n・相手の追撃回数＜-2＞\n・[モン類有利]相手の追撃を無効",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 802,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0803",
+      "name": "仁王突き",
+      "version": 1,
+      "baseName": "仁王突き",
+      "level": null,
+      "description": "対象技発動時、次の効果＜1回＞\n・[業物Lv6]\n・与ダメ上昇＜+30%＞\n・相手に[虚弱Lv3]付与",
+      "tags": [],
+      "buffs": [
+        "bf-0021",
+        "bf-0028"
+      ],
+      "sortOrder": 803,
+      "status": "verified"
+    },
+    {
+      "abilityId": "sab-0804",
+      "name": "連撃：仁王突き",
+      "version": 1,
+      "baseName": "連撃：仁王突き",
+      "level": null,
+      "description": "対象技命中時、ダメージ＜100%＞の追撃を＜1回＞与える",
+      "tags": [],
+      "buffs": [],
+      "sortOrder": 804,
       "status": "verified"
     }
   ]
