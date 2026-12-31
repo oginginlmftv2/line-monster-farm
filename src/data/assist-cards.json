@@ -4789,8 +4789,7 @@
       "ratings": null,
       "explanation": "",
       "formations": [],
-      "sapoRef": null,
-      "hidden": true
+      "sapoRef": null
     },
     {
       "cardId": "c0014-SSR",
@@ -4808,8 +4807,7 @@
       "ratings": null,
       "explanation": "",
       "formations": [],
-      "sapoRef": null,
-      "hidden": true
+      "sapoRef": null
     }
   ]
 }
